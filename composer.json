@@ -1,0 +1,10 @@
+{
+    "require": {
+        "africastalking/africastalking": "^3.0",
+        "tecnickcom/tcpdf": "^6.6",
+        "phpoffice/phpspreadsheet": "^1.8",
+        "phpmailer/phpmailer": "^6.10",
+        "sendgrid/sendgrid": "^8.1",
+        "sendinblue/api-v3-sdk": "^8.4"
+    }
+}
