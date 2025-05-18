@@ -1,6 +1,16 @@
 <?php
 session_start();
 
+// Verify if user has a client_id (coming from registration)
+if (!isset($_SESSION['client_id'])) {
+    // Redirect back to registration if client_id doesn't exist
+    header('Location: clients_register.php');
+    exit;
+}
+
+// Store client_id for use in queries
+$client_id = $_SESSION['client_id'];
+
 // Unganisho la database
 $servername = "localhost";
 $username = "root";
@@ -55,6 +65,7 @@ try {
                     }
 
                     // Hifadhi data kwenye database
+                    // Store client_id in session but don't use it in the query since the column doesn't exist
                     $stmt = $conn->prepare("INSERT INTO clients2 (id_type, occupation, address, id_number, id_attachment, passport_photo)
                                             VALUES (:id_type, :occupation, :address, :id_number, :id_attachment, :passport_photo)");
                     $stmt->bindParam(':id_type', $id_type);
@@ -66,6 +77,18 @@ try {
 
                     $stmt->execute();
                     $_SESSION['upload_success'] = true;
+                    $_SESSION['show_success_modal'] = true;
+                    // Keep client_id in session but mark documents as completed
+                    $_SESSION['documents_completed'] = true;
+                    
+                    // Uncomment this line to bypass the modal and redirect directly
+                    // header('Location: clients_kin_inf.php'); exit;
+                    
+                    echo "<script>
+                        window.onload = function() {
+                            showSuccessModal();
+                        };
+                    </script>";
                 } else {
                     $_SESSION['message'] = "<div class='text-center'><p class='text-danger fw-bold fst-italic'>Failed to upload the ID attachment.</p></div>";
                 }
@@ -286,24 +309,6 @@ $conn = null;
     </style>
 </head>
 <body>
-    <?php if (isset($_SESSION['upload_success'])): ?>
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Application Submitted Successfully!',
-                text: 'Your information has been securely saved in our system. We will review your application and get back to you soon.',
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#00008B'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    window.location.href = 'client_dashboard.php';
-                }
-            });
-        </script>
-        <?php
-            unset($_SESSION['upload_success']);
-        endif;
-        ?>
 
     <div class="container d-flex justify-content-center">
         <div class="form-container">
@@ -387,5 +392,42 @@ $conn = null;
             </form>
         </div>
     </div>
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 139, 0.2);">
+                <div class="modal-header" style="background: #000080; color: white; border: none;">
+                    <h5 class="modal-title" id="successModalLabel">Success</h5>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Well Done!</h4>
+                    <p>You have successfully filled additional information and required documents.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="clients_kin_inf.php" class="btn btn-primary px-5 py-2" style="background-color: #000080; color: white; font-weight: bold; border: none;">
+                        <i class="fas fa-arrow-right me-2"></i> OK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showSuccessModal() {
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+        }
+        
+        <?php if(isset($_SESSION['upload_success']) && $_SESSION['upload_success']): ?>
+        // Show modal if session indicates success
+        document.addEventListener('DOMContentLoaded', function() {
+            showSuccessModal();
+            <?php unset($_SESSION['upload_success']); ?>
+        });
+        <?php endif; ?>
+    </script>
 </body>
 </html>

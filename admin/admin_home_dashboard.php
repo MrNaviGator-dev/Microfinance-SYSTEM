@@ -409,7 +409,7 @@ if (!empty($_SESSION['Admin'])) {
         <div class="sidebar">
             <ul class="sidebar-menu">
                 <li><a href="#"><i class="fas fa-home icon"></i> Dashboard</a></li>
-                <li><a href="view_applications.php"><i class="fas fa-users icon"></i> Remote Applications</a></li>
+                <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Remote Applications</a></li>
                 
                 <li class="loan-menu">
                     <a href="#"><i class="fas fa-address-book icon"></i> Team members <i class="fas fa-chevron-down"></i></a>

@@ -309,7 +309,7 @@ $formattedAmount = number_format($totalDisbursed, 2);
       <ul class="navbar-nav">
         <li class="nav-item"><a class="nav-link" href="home_loan_dashboard.php"><i class="bi bi-house-door me-2"></i>Home</a></li>
         <li class="nav-item"><a class="nav-link" href="#" onclick="showRegisterConfirmation(); return false;"><i class="bi bi-cash-coin me-2"></i>Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-hourglass-split me-2"></i>Application Status</a></li>
+        <li class="nav-item"><a class="nav-link" href="application_status.php"><i class="bi bi-hourglass-split me-2"></i>Application Status</a></li>
         <li class="nav-item"><a class="nav-link" href="#" onclick="showPDF(); return false;"><i class="bi bi-file-earmark-arrow-down me-2"></i>Download Form</a></li>
         <li class="nav-item"><a class="nav-link" href="#" onclick="loadAboutUs(); return false;"><i class="bi bi-info-circle me-2"></i>About Us</a></li>
         <li class="nav-item"><a class="nav-link" href="#" onclick="loadContactUs(); return false;"><i class="bi bi-envelope me-2"></i>Contact Us</a></li>

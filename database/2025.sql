@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 17, 2025 at 02:03 AM
+-- Generation Time: May 19, 2025 at 01:46 AM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 7.3.33
 
@@ -92,24 +92,22 @@ CREATE TABLE `clients1` (
   `region` varchar(55) NOT NULL,
   `district` varchar(55) NOT NULL,
   `street` varchar(55) NOT NULL,
-  `application_status` enum('pending','approved','rejected') DEFAULT 'pending',
-  `admin_remarks` text DEFAULT NULL
+  `admin_remarks` text DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'Pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `clients1`
 --
 
-INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`, `email`, `gender`, `region`, `district`, `street`, `application_status`, `admin_remarks`) VALUES
-(47, 'Alex', 'Silvester', 'Chalamila', '0716294829', '2004-10-12', 'alexchalamila@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Mpemba', 'approved', ''),
-(48, 'Anna', 'J', 'Hamisi', '0778129215', '2002-10-14', 'annahamisi@gmail.com', 'Female', 'Kilimanjaro', 'Same', 'Boma', 'approved', ''),
-(49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'approved', ''),
-(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'rejected', ''),
-(51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'approved', ''),
-(53, 'Noel', 'Boniface', 'Mwansembo', '654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'pending', NULL),
-(54, 'Peter', 'J', 'Kibona', '716294829', '2000-06-20', 'peterkibona12@gmail.com', 'Male', 'Dar es Salaam', 'Temeke', 'Temeke', 'pending', NULL),
-(55, 'Paul', 'M', 'Paul', '789988939', '2025-05-14', 'paulmarcopaul@gmail.com', 'Male', 'Kilimanjaro', 'Moshi', 'Moshi', 'pending', NULL),
-(56, 'Taki', 'T', 'Rumba', '654323111', '2025-05-14', 'takiotakir@gmail.com', 'Female', 'KASKAZINI UNGUJA', 'KASKAZINI B', 'B', 'approved', 'Approved');
+INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`, `email`, `gender`, `region`, `district`, `street`, `admin_remarks`, `status`, `created_at`) VALUES
+(47, 'Alex', 'Silvester', 'Chalamila', '0716294829', '2004-10-12', 'alexchalamila@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Mpemba', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(48, 'Anna', 'J', 'Hamisi', '0778129215', '2002-10-14', 'annahamisi@gmail.com', 'Female', 'Kilimanjaro', 'Same', 'Boma', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(53, 'Noel', 'Boniface', 'Mwansembo', '654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'under review', 'Pending', '2025-05-18 21:23:50');
 
 -- --------------------------------------------------------
 
@@ -137,11 +135,7 @@ INSERT INTO `clients2` (`id`, `id_type`, `occupation`, `address`, `id_number`, `
 (49, 'National ID', 'Laboratory Scientist', '12, ARUSHA', '19991004512210000128', 'uploads/681df4c333eba.pdf', 'uploads/6826ae00dc649_photo.jpeg'),
 (50, 'Voter ID', 'Daily worker ', 'P.O.BOX 33, KINONDONI', 'T-2231-2222-2221-21', 'uploads/681f4b77f2ea3.pdf', 'uploads/681f4b77f36bb.jpeg'),
 (51, 'Voter ID', 'Day worker', '44, MOSHI', 'T-2231-2222-2221-21', 'uploads/681fe2f797bc3.pdf', 'uploads/681fe2f797e87.jpg'),
-(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/682262682a7bc.pdf', 'uploads/682262682aa84.png'),
-(54, 'National ID', 'Laboratory Scientist', 'P.O.BOX 172, TEMEKE', '20001010020200101010', 'uploads/6827bf815803a.pdf', 'uploads/6827bf815890f.png'),
-(55, 'National ID', 'Laboratory Scientist', 'P.O.BOX 172, TEMEKE', '20001010020200101010', 'uploads/6827c046bb8ac.pdf', 'uploads/6827c046bbd0c.png'),
-(56, 'Passport', 'Network administrator', '12, MOSHI', '20051004412210000128', 'uploads/6827c14c86d42.pdf', 'uploads/6827c14c87374.png'),
-(57, 'National ID', 'PEASANT(MKULIMA)', '112, TAKI', '20001010020200101010', 'uploads/6827c3bbcf1da.pdf', 'uploads/6827c3bbcf692.png');
+(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/682262682a7bc.pdf', 'uploads/682262682aa84.png');
 
 -- --------------------------------------------------------
 
@@ -210,7 +204,9 @@ CREATE TABLE `filled_applications` (
 --
 
 INSERT INTO `filled_applications` (`id`, `name`, `phone`, `email`, `form_path`, `submission_date`, `status`, `admin_remarks`) VALUES
-(1, 'NaviGator Pro', '0716294829', 'navigator@gmail.com', 'uploads/filled_forms/6827c4062a369_NaviGator Pro.pdf', '2025-05-16 23:02:30', 'rejected', '');
+(1, 'NaviGator Pro', '0716294829', 'navigator@gmail.com', 'uploads/filled_forms/6827c4062a369_NaviGator Pro.pdf', '2025-05-16 23:02:30', 'approved', 'Good, Welcome At Mianzini office'),
+(2, 'PETER MKUMBO', '0716294829', 'petermkumbo11@gmail.com', 'uploads/filled_forms/682a5f3cb2675_PETER MKUMBO.pdf', '2025-05-18 22:29:16', 'approved', 'Good reference welcome to our office as directed on the map'),
+(3, 'Agent Of Router', '2457689499444', 'agentofrouter@gmail.com', 'uploads/filled_forms/682a61759c47d_Agent Of Router.pdf', '2025-05-18 22:38:45', 'rejected', 'You are not Tanzanian');
 
 -- --------------------------------------------------------
 
@@ -238,7 +234,9 @@ INSERT INTO `guarantor` (`id`, `kin1_first_name`, `kin1_last_name`, `kin1_relati
 (48, 'Stamina', 'Sholobwenzi', 'Community leader', '255716289900', 'Lindi', 'Ruangwa', 'Ruangwa'),
 (49, 'Huruma', 'Mwansembo', 'Brother', '2556784877484', 'Kilimanjaro', 'Moshi', 'Moshi'),
 (50, 'Hemed', 'Mwaimu', 'Brother', '255678484884', 'Tanga', 'Lushoto', 'Lushoto'),
-(51, 'Abel', 'Chapuga', 'Uncle', '0734256677', 'Morogoro', 'Morogoro', 'Lushoto');
+(51, 'Abel', 'Chapuga', 'Uncle', '0734256677', 'Morogoro', 'Morogoro', 'Lushoto'),
+(52, 'Watson ', 'Boniface', 'Uncle', '255728833994', 'Morogoro', 'Kilombero', 'Kilombero'),
+(53, 'Guara', 'Gant', 'Community leader', '25571635454', 'Katavi', 'Tanganyika', 'Katavi');
 
 -- --------------------------------------------------------
 
@@ -334,7 +332,15 @@ INSERT INTO `payments` (`id`, `receipt_number`, `amount`, `payment_date`, `payme
 (45, 'RCP-20250517-0001', '20000.00', '2025-05-17 00:30:01', 'At Office', 49),
 (46, 'RCP-20250517-0002', '8000.00', '2025-05-17 00:30:31', 'At Office', 47),
 (47, 'RCP-20250517-0003', '4000.00', '2025-05-17 00:31:02', 'At Office', 48),
-(48, 'RCP-20250517-0004', '2143.00', '2025-05-17 00:31:25', 'At Office', 51);
+(48, 'RCP-20250517-0004', '2143.00', '2025-05-17 00:31:25', 'At Office', 51),
+(49, 'RCP-20250518-0001', '4000.00', '2025-05-18 16:58:24', 'At Office', 48),
+(50, 'RCP-20250518-0002', '20000.00', '2025-05-18 20:41:30', 'At Office', 49),
+(51, 'RCP-20250518-0003', '2143.00', '2025-05-18 20:41:39', 'At Office', 51),
+(52, 'RCP-20250518-0004', '8000.00', '2025-05-18 20:41:54', 'At Office', 47),
+(53, 'RCP-20250519-0001', '20000.00', '2025-05-19 02:42:13', 'At Office', 49),
+(54, 'RCP-20250519-0002', '8000.00', '2025-05-19 02:42:23', 'At Office', 47),
+(55, 'RCP-20250519-0003', '4000.00', '2025-05-19 02:42:33', 'At Office', 48),
+(56, 'RCP-20250519-0004', '2143.00', '2025-05-19 02:42:42', 'At Office', 51);
 
 -- --------------------------------------------------------
 
@@ -632,13 +638,13 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `clients1`
 --
 ALTER TABLE `clients1`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
 -- AUTO_INCREMENT for table `clients2`
 --
 ALTER TABLE `clients2`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
 -- AUTO_INCREMENT for table `collateral`
@@ -656,13 +662,13 @@ ALTER TABLE `contact_messages`
 -- AUTO_INCREMENT for table `filled_applications`
 --
 ALTER TABLE `filled_applications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `guarantor`
 --
 ALTER TABLE `guarantor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
 
 --
 -- AUTO_INCREMENT for table `loan_applications`
@@ -686,7 +692,7 @@ ALTER TABLE `manual_payments`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `reset_codes`

@@ -1,4 +1,14 @@
 <?php
+// Start session to track user progress through registration steps
+session_start();
+
+// Reset any existing client registration data if user is starting fresh
+if (!isset($_POST["btn"])) {
+    // Clear previous registration data but preserve login state
+    $worker = isset($_SESSION['worker']) ? $_SESSION['worker'] : null;
+    session_unset();
+    if ($worker) $_SESSION['worker'] = $worker;
+}
 
 error_reporting(0);
 require_once("connect.php");
@@ -7,7 +17,28 @@ if(isset($_POST["btn"])) {
     $first = $_POST['first'];
     $middle = $_POST['middle'];
     $last = $_POST['last'];
+    
+    // Process phone number to ensure it has +255 prefix
     $phone = $_POST['phone'];
+    // Remove any spaces, dashes or other non-digit characters except +
+    $phone = preg_replace('/[^0-9+]/', '', $phone);
+    
+    // Check if phone already starts with +255
+    if (strpos($phone, '+255') !== 0) {
+        // If number starts with 0, remove it and add +255
+        if (strpos($phone, '0') === 0) {
+            $phone = '+255' . substr($phone, 1);
+        } 
+        // If number starts with 255, add a + sign
+        else if (strpos($phone, '255') === 0) {
+            $phone = '+' . $phone;
+        }
+        // Otherwise just add +255 prefix
+        else {
+            $phone = '+255' . $phone;
+        }
+    }
+    
     $date = $_POST['date'];
     $email = $_POST['email'];
     $gender = $_POST['gender'];
@@ -31,8 +62,12 @@ if(isset($_POST["btn"])) {
         if($sql) {
             $client_id = mysqli_insert_id($conn);
             $_SESSION['client_id'] = $client_id;
-            header('Location: clients_upload.php');
-            exit;
+            // Set success message to display
+            echo "<script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    showSuccessModal();
+                });
+            </script>";
         } else {
             echo "<script>alert('Error occurred, please try again.');</script>";
         }
@@ -442,5 +477,64 @@ if(isset($_POST["btn"])) {
         </form>
     </div>
 </div>
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,139,0.2);">
+                <div class="modal-header" style="background: linear-gradient(135deg, #000080, #0000CD); border: none; padding: 20px;">
+                    <h5 class="modal-title text-white fw-bold" id="successModalLabel" style="font-size: 1.3rem;"><i class="fas fa-check-circle me-2"></i>Registration Complete</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-5">
+                    <div class="success-animation">
+                        <div class="checkmark-circle">
+                            <i class="fas fa-check-circle text-success" style="font-size: 5rem; animation: scale-up 0.5s ease-in-out;"></i>
+                        </div>
+                    </div>
+                    <h4 class="mt-4 fw-bold" style="color: #000080;">Congratulations!</h4>
+                    <p class="my-3" style="font-size: 1.1rem;">Your personal information has been successfully saved.</p>
+                    <p class="mb-0 text-muted">Please click the button below to continue with document uploads.</p>
+                </div>
+                <div class="modal-footer d-flex justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-primary px-5 py-2 fw-bold" 
+                            style="background: #000080; border: none; border-radius: 8px; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,139,0.2); transition: all 0.3s ease;"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,139,0.3)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,139,0.2)';"
+                            onclick="window.location.href='clients_upload.php';">
+                        <i class="fas fa-arrow-right me-2"></i>Continue to Documents
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+    @keyframes scale-up {
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.2); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .success-animation {
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .checkmark-circle {
+        animation: scale-up 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0s forwards;
+    }
+    </style>
+
+    <!-- Bootstrap & jQuery Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showSuccessModal() {
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+        }
+    </script>
 </body>
 </html>

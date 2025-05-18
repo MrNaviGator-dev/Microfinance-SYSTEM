@@ -13,7 +13,7 @@ if(isset($_POST["btn"])) {
     $first = $_POST['first'];
     $middle = $_POST['middle'];
     $last = $_POST['last'];
-    $phone = $_POST['phone'];
+    $phone = '+255' . $_POST['phone'];
     $date = $_POST['date'];
     $email = $_POST['email'];
     $gender = $_POST['gender'];
@@ -291,7 +291,7 @@ if(isset($_POST["btn"])) {
                     <label for="phone" class="form-label">Phone Number</label>
                     <div class="input-group">
                         <span class="input-group-text">+255</span>
-                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="712345678" pattern="[0-9]{9}" required>
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="712345678" pattern="[0-9]{9}" title="Please enter 9 digits without the country code" required>
                     </div>
                 </div>
                 <div class="col-md-4">
