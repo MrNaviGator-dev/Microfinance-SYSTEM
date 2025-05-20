@@ -1,14 +1,4 @@
 <?php
-session_start();
-
-// Ensure user is logged in
-if (!isset($_SESSION['id'])) {
-    // Save the current page as the intended destination
-    $_SESSION['redirect_after_login'] = 'collateral.php';
-    header("Location: index.php");
-    exit();
-}
-
 require_once 'connect.php';
 
 // Create collateral table if it doesn't exist
