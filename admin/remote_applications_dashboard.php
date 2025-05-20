@@ -44,7 +44,7 @@ if ($formsResult && $formsResult->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Remote Applications Dashboard - Admin</title>
+    <title>Clients Applications Dashboard - Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -536,7 +536,7 @@ if ($formsResult && $formsResult->num_rows > 0) {
             <i class="fas fa-arrow-left"></i> Back to Dashboard
         </a>
         <div class="title">
-            <h1>Remote Applications Dashboard</h1>
+            <h1>Clients Applications Dashboard</h1>
         </div>
         <div style="width: 115px;"></div>
     </header>

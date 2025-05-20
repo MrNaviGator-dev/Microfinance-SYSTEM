@@ -418,13 +418,16 @@ if (!empty($_SESSION['Admin'])) {
                         <li><a href="adm_register.php"><i class="fas fa-user-shield icon"></i> Extra admin</a></li>
                     </ul>
                 </li>
-                <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Remote Applications</a></li>
+                <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Clients Applications</a></li>
+                <li><a href="view_collaterals.php"><i class="fas fa-shield-alt icon"></i> View Collaterals</a></li>
 
 
                 <!-- ✅ New Loan Applications Button -->
                 <li><a href="admin_approval.php"><i class="fas fa-file-signature icon"></i> Loan Applications</a></li>
 
                 <li><a href="#"><i class="fas fa-calendar-alt icon"></i> Payment Schedule</a></li>
+                <li><a href="tracking_delays.php"><i class="fas fa-clock icon"></i> Tracking Delays</a></li>
+                <li><a href="remaining_balance.php"><i class="fas fa-money-bill-wave icon"></i> Remaining Balance</a></li>
                 <li><a href="#"><i class="fas fa-print icon"></i> Generate Report</a></li>
                 <li><a href="edit_about_us.php"><i class="fas fa-info-circle icon"></i> About Us</a></li>
                 <li><a href="view claims.php"><i class="fas fa-envelope icon"></i> View Claims</a></li>
