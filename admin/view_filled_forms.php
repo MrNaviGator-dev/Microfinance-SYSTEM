@@ -89,19 +89,34 @@ if (!empty($_SESSION['Admin'])) {
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css" rel="stylesheet">
     <style>
         :root {
+            /* Dark blue color palette */
             --primary-color: #00008B;
             --primary-dark: #000066;
             --primary-light: rgba(0, 0, 139, 0.1);
-            --secondary-color: #4361ee;
-            --text-dark: #333333;
-            --text-light: #555555;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
+            --secondary-color: #3f37c9;
+            --text-dark: #2b2d42;
+            --text-light: #6c757d;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
             --white: #ffffff;
-            --light-bg: #f5f5f5;
-            --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --light-bg: #f8fafc;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             --transition: all 0.2s ease;
+            
+            /* Modern spacing system */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            
+            /* Modern border radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
         }
         
         /* Form Preview Overlay Styles */
@@ -326,28 +341,29 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .card {
-            background-color: white;
-            border-radius: 8px;
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
             box-shadow: var(--card-shadow);
-            margin-bottom: 2rem;
+            margin-bottom: var(--space-xl);
             overflow: hidden;
-            border: 1px solid #e5e5e5;
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         
         .card:hover {
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
         .card-header {
-            padding: 1.25rem 1.5rem;
+            padding: var(--space-lg) var(--space-xl);
             font-weight: 600;
-            color: var(--primary-color);
-            font-size: 1.2rem;
-            border-bottom: 1px solid #e5e5e5;
+            color: var(--text-dark);
+            font-size: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            background-color: #f9f9f9;
+            gap: var(--space-sm);
+            background-color: var(--white);
         }
         
         .card-header i {
@@ -358,27 +374,37 @@ if (!empty($_SESSION['Admin'])) {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
+            margin-bottom: var(--space-lg);
         }
 
         .table th {
-            background-color: #f0f0f0;
-            color: var(--text-dark);
+            background-color: var(--white);
+            color: var(--text-light);
             font-weight: 600;
             text-align: left;
-            padding: 0.75rem 1rem;
-            font-size: 0.9rem;
+            padding: var(--space-md) var(--space-lg);
+            font-size: 0.8rem;
             text-transform: uppercase;
-            position: relative; /* Changed from sticky to relative */
+            letter-spacing: 0.05em;
+            position: relative;
             z-index: 10;
-            border-bottom: 2px solid #ddd;
+            border-bottom: 2px solid var(--light-bg);
         }
 
         .table td {
-            padding: 0.75rem 1rem;
+            padding: var(--space-md) var(--space-lg);
             vertical-align: middle;
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid var(--light-bg);
             font-size: 0.95rem;
-            color: #333;
+            color: var(--text-dark);
+        }
+        
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        
+        .table tbody tr:hover {
+            background-color: var(--light-bg);
         }
 
         .empty-state {
@@ -415,22 +441,52 @@ if (!empty($_SESSION['Admin'])) {
             line-height: 1.6;
         }
 
-        .btn-view {
+        .btn-primary {
             background-color: var(--primary-color);
             color: white;
             border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s;
+            justify-content: center;
+            gap: var(--space-sm);
+            transition: all 0.2s;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            font-size: 0.875rem;
+            line-height: 1.5;
         }
 
-        .btn-view:hover {
+        .btn-primary:hover {
             background-color: var(--primary-dark);
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            transition: all 0.2s;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
         
         .btn-sm {
@@ -439,32 +495,102 @@ if (!empty($_SESSION['Admin'])) {
         }
         
         .badge {
-            padding: 0.5rem 0.75rem;
+            padding: var(--space-xs) var(--space-md);
             font-weight: 500;
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: var(--space-xs);
+            border-radius: var(--radius-full);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            line-height: 1.5;
+        }
+        
+        .badge i {
+            font-size: 0.875em;
         }
         
         .bg-warning {
             background-color: var(--warning) !important;
+            color: #4b3800 !important;
         }
         
         .bg-success {
             background-color: var(--success) !important;
+            color: white !important;
         }
         
         .bg-danger {
             background-color: var(--danger) !important;
+            color: white !important;
         }
         
         .modal-header {
             border-bottom: 0;
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--space-lg) var(--space-xl);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .btn-close-white {
+            color: white;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            padding: var(--space-xs);
+            transition: background 0.2s ease;
+        }
+        
+        .btn-close-white:hover {
+            background: rgba(255, 255, 255, 0.2);
         }
         
         .modal-footer {
             border-top: 0;
+            padding: var(--space-md) var(--space-xl) var(--space-lg);
+            background-color: #f8fafc;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            gap: var(--space-md);
+        }
+        
+        .modal-content {
+            border: none;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        
+        .modal-body {
+            padding: var(--space-lg) var(--space-xl);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+            font-size: 0.875rem;
+        }
+        
+        .form-select, .form-control {
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.95rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+            outline: none;
         }
         
         .form-select:focus, .form-control:focus {
@@ -477,10 +603,19 @@ if (!empty($_SESSION['Admin'])) {
         .badge-date {
             background-color: var(--primary-light);
             color: var(--primary-color);
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            line-height: 1.5;
+        }
+        
+        .badge-date i {
+            font-size: 0.875em;
         }
 
         @media (max-width: 768px) {

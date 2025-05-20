@@ -45,53 +45,60 @@ if ($formsResult && $formsResult->num_rows > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Remote Applications Dashboard - Admin</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #00008B;
-            --primary-dark: #000066;
-            --primary-gradient: linear-gradient(135deg, #00008B, #4361ee);
-            --primary-light: rgba(0, 0, 139, 0.1);
-            --secondary-color: #4361ee;
-            --text-dark: #333333;
-            --text-light: #555555;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
+            --primary-color: #3a36e0;
+            --primary-dark: #2a28a7;
+            --primary-gradient: linear-gradient(135deg, #3a36e0, #5d65f6);
+            --primary-light: rgba(58, 54, 224, 0.1);
+            --secondary-color: #5d65f6;
+            --text-dark: #1a1a2e;
+            --text-light: #4a4a68;
+            --success: #00c896;
+            --warning: #ffb74d;
+            --danger: #ff5e7d;
             --white: #ffffff;
-            --light-bg: #f5f5f5;
-            --card-shadow: 0 10px 30px rgba(0, 0, 139, 0.1);
-            --hover-shadow: 0 15px 35px rgba(0, 0, 139, 0.2);
+            --light-bg: #f8f9fc;
+            --card-shadow: 0 10px 25px rgba(58, 54, 224, 0.08);
+            --hover-shadow: 0 15px 35px rgba(58, 54, 224, 0.12);
             --border-radius: 16px;
+            --transition-fast: all 0.3s ease;
+            --transition-medium: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         * { 
             margin: 0; 
             padding: 0; 
             box-sizing: border-box; 
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
         
         body {
-            background-color: #f8fafc;
-            background-image: radial-gradient(rgba(0, 0, 139, 0.03) 2px, transparent 2px);
-            background-size: 30px 30px;
+            background-color: var(--light-bg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%233a36e0' fill-opacity='0.03'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
             color: var(--text-dark);
             min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
 
         .header {
-            background: var(--primary-gradient);
-            color: white;
+            background: var(--white);
+            color: var(--text-dark);
             padding: 1.25rem 2.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 20px rgba(58, 54, 224, 0.06);
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid rgba(58, 54, 224, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
         
         .header::before {
@@ -100,8 +107,8 @@ if ($formsResult && $formsResult->num_rows > 0) {
             top: 0;
             left: 0;
             right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
+            height: 3px;
+            background: var(--primary-gradient);
             z-index: 1;
         }
         
@@ -111,32 +118,33 @@ if ($formsResult && $formsResult->num_rows > 0) {
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 30%;
-            background: rgba(255, 255, 255, 0.05);
-            z-index: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(58, 54, 224, 0.03) 0%, rgba(93, 101, 246, 0.02) 100%);
+            z-index: -1;
         }
 
         .back-btn {
             display: inline-flex;
             align-items: center;
             padding: 10px 18px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border: 1px solid rgba(58, 54, 224, 0.15);
+            border-radius: 12px;
             text-decoration: none;
-            transition: all 0.3s;
-            font-weight: 500;
-            backdrop-filter: blur(5px);
+            transition: var(--transition-fast);
+            font-weight: 600;
+            font-size: 0.9rem;
             position: relative;
             z-index: 2;
+            box-shadow: 0 2px 10px rgba(58, 54, 224, 0.05);
         }
 
         .back-btn:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: var(--primary-color);
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 20px rgba(58, 54, 224, 0.15);
         }
 
         .back-btn i {
@@ -158,9 +166,28 @@ if ($formsResult && $formsResult->num_rows > 0) {
         .title h1 {
             margin: 0;
             font-size: 1.75rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 3px;
         }
 
         .container {
@@ -171,13 +198,23 @@ if ($formsResult && $formsResult->num_rows > 0) {
 
         .welcome-message {
             text-align: center;
-            margin-bottom: 2rem;
-            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
             background-color: white;
             border-radius: var(--border-radius);
             box-shadow: var(--card-shadow);
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(58, 54, 224, 0.05);
+            transition: var(--transition-fast);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .welcome-message:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
         }
         
         .welcome-message::before {
@@ -185,30 +222,68 @@ if ($formsResult && $formsResult->num_rows > 0) {
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 5px;
+            width: 4px;
+            height: 100%;
             background: var(--primary-gradient);
+        }
+        
+        .welcome-message::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%233a36e0' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
         }
 
         .welcome-message h2 {
-            color: var(--primary-color);
+            color: var(--text-dark);
             margin-bottom: 0.5rem;
             font-weight: 700;
-            font-size: 1.6rem;
+            font-size: 1.4rem;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .welcome-message h2 span {
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .welcome-message h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary-light);
+            z-index: -1;
+            border-radius: 8px;
         }
 
         .welcome-message p {
             color: var(--text-light);
-            font-size: 1rem;
+            font-size: 0.9rem;
             max-width: 600px;
             margin: 0 auto;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
         }
 
         .options-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.5rem;
             margin-top: 1.5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .option-card {
@@ -216,47 +291,63 @@ if ($formsResult && $formsResult->num_rows > 0) {
             border-radius: var(--border-radius);
             overflow: hidden;
             box-shadow: var(--card-shadow);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: var(--transition-medium);
             text-decoration: none;
             color: var(--text-dark);
             display: flex;
             flex-direction: column;
             height: 100%;
-            border: 1px solid rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(58, 54, 224, 0.05);
             position: relative;
+            min-height: 240px;
         }
 
         .option-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-10px) scale(1.02);
             box-shadow: var(--hover-shadow);
             color: var(--text-dark);
+            border-color: rgba(58, 54, 224, 0.1);
+        }
+        
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--primary-gradient);
+            transition: height 0.4s ease;
+            z-index: 1;
+        }
+        
+        .option-card:hover::before {
+            height: 100%;
         }
         
         .option-card::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 0;
-            width: 100%;
+            right: 0;
+            width: 0;
             height: 5px;
             background: var(--primary-gradient);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.4s ease;
+            transition: width 0.4s ease 0.1s;
         }
         
         .option-card:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
+            width: 100%;
         }
 
         .option-card .card-header {
-            background: var(--primary-gradient);
-            color: white;
-            padding: 1rem 0.75rem;
+            background: white;
+            color: var(--text-dark);
+            padding: 1rem 1rem 0.75rem;
             text-align: center;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid rgba(58, 54, 224, 0.05);
         }
         
         .option-card .card-header::before {
@@ -266,123 +357,171 @@ if ($formsResult && $formsResult->num_rows > 0) {
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMCkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
-            opacity: 0.3;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%233a36e0' fill-opacity='0.03' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
         }
 
         .option-card .card-header .icon {
-            font-size: 2rem;
+            font-size: 1.8rem;
             margin-bottom: 0.5rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            transition: transform 0.5s ease;
+            color: var(--primary-color);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+            background: var(--primary-light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            box-shadow: 0 6px 15px rgba(58, 54, 224, 0.12);
         }
         
         .option-card:hover .card-header .icon {
-            transform: scale(1.1) rotate(5deg);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(58, 54, 224, 0.2);
+            color: white;
+            background: var(--primary-gradient);
         }
 
         .option-card .card-header h3 {
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin: 0;
             font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             position: relative;
             z-index: 1;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
         }
 
         .option-card .card-body {
-            padding: 0.75rem;
+            padding: 1rem;
             flex: 1;
             display: flex;
             flex-direction: column;
             position: relative;
             z-index: 1;
+            background-color: white;
         }
 
         .option-card .card-body p {
-            margin-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
             color: var(--text-light);
             flex: 1;
-            font-size: 0.8rem;
-            line-height: 1.3;
+            font-size: 0.95rem;
+            line-height: 1.6;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        
+        .count-display {
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background-color: var(--primary-light);
+            border-radius: 8px;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 3px 8px rgba(58, 54, 224, 0.1);
+            transition: var(--transition-fast);
+        }
+        
+        .option-card:hover .count-display {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(58, 54, 224, 0.2);
+        }
+        
+        .count-display span {
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 0.15rem;
+        }
 
         .option-card .badge-count {
             position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            background-color: white;
-            color: var(--primary-color);
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
+            top: -10px;
+            right: -10px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 10px;
+            min-width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 0.75rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(58, 54, 224, 0.25);
             z-index: 2;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
+            border: 2px solid white;
+            transition: var(--transition-fast);
+            font-family: 'Montserrat', sans-serif;
+            padding: 0 8px;
         }
         
         .option-card:hover .badge-count {
-            transform: scale(1.1);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 54, 224, 0.3);
         }
 
         .btn-view {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
-            background: var(--primary-gradient);
-            color: white;
-            padding: 0.5rem 0.75rem;
-            border-radius: 50px;
+            gap: 0.4rem;
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
             text-decoration: none;
             text-align: center;
             font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
+            transition: var(--transition-fast);
+            border: 1px solid rgba(58, 54, 224, 0.15);
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 139, 0.2);
+            box-shadow: 0 3px 8px rgba(58, 54, 224, 0.08);
             position: relative;
             overflow: hidden;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             width: 100%;
             margin-top: auto;
+            font-family: 'Inter', sans-serif;
+            z-index: 1;
         }
         
         .btn-view::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
+            left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.7s ease;
+            background: var(--primary-gradient);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .btn-view:hover {
-            background: var(--primary-dark);
             color: white;
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 139, 0.3);
+            box-shadow: 0 10px 25px rgba(58, 54, 224, 0.2);
+            border-color: transparent;
         }
         
         .btn-view:hover::before {
-            left: 100%;
+            opacity: 1;
         }
         
         .btn-view i {
-            font-size: 0.75rem;
+            font-size: 0.9rem;
             transition: transform 0.3s ease;
         }
         
@@ -404,7 +543,7 @@ if ($formsResult && $formsResult->num_rows > 0) {
 
     <div class="container">
         <div class="welcome-message">
-            <h2>Welcome, <?php echo htmlspecialchars($adminName); ?>! 👋</h2>
+            <h2>Welcome, <span><?php echo htmlspecialchars($adminName); ?></span>! 👋</h2>
             <p>Manage all remote client applications from this centralized dashboard. Choose an option below to get started.</p>
         </div>
 
@@ -419,6 +558,10 @@ if ($formsResult && $formsResult->num_rows > 0) {
                     <h3>New Client Applications</h3>
                 </div>
                 <div class="card-body">
+                    <div class="count-display">
+                        Total Clients Registered
+                        <span><?php echo $newClientsCount; ?></span>
+                    </div>
                     <p>View and manage new client applications. Approve, reject, or set applications as pending.</p>
                     <button class="btn-view">
                         <i class="fas fa-eye"></i> View Applications
@@ -436,6 +579,10 @@ if ($formsResult && $formsResult->num_rows > 0) {
                     <h3>Clients with Uploaded Forms</h3>
                 </div>
                 <div class="card-body">
+                    <div class="count-display">
+                        Total Forms Uploaded
+                        <span><?php echo $formsCount; ?></span>
+                    </div>
                     <p>View clients who have uploaded their filled application forms. Review and process submitted documents.</p>
                     <button class="btn-view">
                         <i class="fas fa-file-pdf"></i> View Uploaded Forms

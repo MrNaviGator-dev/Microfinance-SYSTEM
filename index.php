@@ -1,7 +1,15 @@
 <?php
+session_start();
 require_once("connect.php");
 
 $errorMessage = "";
+$successMessage = "";
+
+// Check if coming from password reset
+if(isset($_SESSION['password_reset_success'])) {
+    $successMessage = "Password reset successful. You can now login with your new password.";
+    unset($_SESSION['password_reset_success']);
+}
 
 if(isset($_POST["login"])){
     $email = $_POST['email'];
@@ -20,16 +28,17 @@ if(isset($_POST["login"])){
             $user_id = $result['id']; // Fetch user ID
 
             if(password_verify($password, $pass)){
-                session_start();
-                if($utype == "Admin"){
-                    $_SESSION['Admin'] = $email;
-                    header("location:admin/admin_home_dashboard.php");
-                    die();
-                } elseif($utype == "worker"){
-                    $_SESSION['worker'] = $user_id; // Set session with user ID
-                    header("location:main_dashboard.php");
-                    die();
-                }
+                // Store user information in temporary session variables
+                $_SESSION['temp_user_id'] = $user_id;
+                $_SESSION['temp_user_type'] = $utype;
+                $_SESSION['temp_user_email'] = $email;
+                
+                // Reset OTP sent flag to ensure a new OTP is generated
+                unset($_SESSION['otp_sent']);
+                
+                // Redirect to verification page
+                header("location:verify_otp.php");
+                die();
             } else {
                 $errorMessage = "Wrong username or password";
             }
@@ -138,6 +147,24 @@ if(isset($_POST["login"])){
             font-size: 0.9rem;
             border: 1px solid #fecaca;
         }
+        .success-message {
+            background-color: #d1fae5;
+            color: #047857;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            border: 1px solid #a7f3d0;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 10;
+            color: #6b7280;
+        }
     </style>
 </head>
 <body>
@@ -153,6 +180,13 @@ if(isset($_POST["login"])){
             </div>
         <?php endif; ?>
         
+        <?php if($successMessage != ""): ?>
+            <div class="success-message">
+                <i class="bi bi-check-circle me-2"></i>
+                <?php echo $successMessage; ?>
+            </div>
+        <?php endif; ?>
+        
         <form action="index.php" method="POST">
             <div class="input-group">
                 <span class="input-group-text">
@@ -160,20 +194,40 @@ if(isset($_POST["login"])){
                 </span>
                 <input type="text" class="form-control" placeholder="Enter your username" name="email" required>
             </div>
-            <div class="input-group">
+            <div class="input-group position-relative">
                 <span class="input-group-text">
                     <i class="bi bi-lock"></i>
                 </span>
-                <input type="password" class="form-control" placeholder="Enter your password" name="password" required>
+                <input type="password" class="form-control" id="password" placeholder="Enter your password" name="password" required>
+                <span class="password-toggle" onclick="togglePasswordVisibility()">
+                    <i class="bi bi-eye-slash" id="togglePassword"></i>
+                </span>
             </div>
             <button type="submit" class="btn btn-primary w-100" name="login">
                 <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
             </button>
             <div class="forgot-password">
                 <span>Forgot your password? </span>
-                <a href="reset_password.php">Reset here</a>
+                <a href="resert_password.php">Reset here</a>
             </div>
         </form>
     </div>
+    
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('togglePassword');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            }
+        }
+    </script>
 </body>
 </html>

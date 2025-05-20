@@ -1,4 +1,4 @@
-no<?php
+<?php
 session_start();
 if (empty($_SESSION['Admin'])) {
     header("location:../home_loan_dashboard.php");
@@ -135,7 +135,9 @@ if (!empty($_SESSION['Admin'])) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root {
+            /* Dark blue color palette */
             --primary-color: #00008B;
+            --primary-dark: #000066;
             --primary-light: rgba(0, 0, 139, 0.1);
             --secondary-color: #4361ee;
             --text-dark: #1f2937;
@@ -143,7 +145,21 @@ if (!empty($_SESSION['Admin'])) {
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --white: #ffffff;
             --light-bg: #f3f4f6;
+            
+            /* Spacing system */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 0.75rem;
+            --space-lg: 1rem;
+            --space-xl: 1.5rem;
+            
+            /* Border radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-full: 9999px;
         }
 
         * { 
@@ -182,20 +198,24 @@ if (!empty($_SESSION['Admin'])) {
         .back-btn {
             display: inline-flex;
             align-items: center;
-            padding: 8px 16px;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
             background-color: transparent;
             color: white;
             border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 6px;
+            border-radius: var(--radius-md);
             text-decoration: none;
-            transition: all 0.3s;
+            transition: all 0.2s;
             font-weight: 500;
             font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
 
         .back-btn:hover {
             background-color: rgba(255,255,255,0.1);
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
 
         .back-btn i {
@@ -300,36 +320,41 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .table {
-            margin-bottom: 0;
-            --bs-table-hover-bg: rgba(67, 97, 238, 0.03);
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: var(--space-lg);
+            --bs-table-hover-bg: rgba(0, 0, 139, 0.03);
         }
 
         .table th {
+            background-color: var(--white);
+            color: var(--text-light);
             font-weight: 600;
-            color: var(--text-dark);
-            background: linear-gradient(145deg, #f8f9fa, #ffffff);
+            text-align: left;
+            padding: var(--space-md) var(--space-lg);
             font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
-            padding: 0.75rem 1rem;
-            border-bottom: 2px solid rgba(0,0,139,0.1);
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 10;
+            border-bottom: 2px solid var(--light-bg);
         }
 
         .table td {
-            padding: 0.75rem 1rem;
+            padding: var(--space-md) var(--space-lg);
             vertical-align: middle;
-            border-bottom: 1px solid rgba(0,0,139,0.05);
-            font-size: 0.9rem;
-        }
-
-        .table tbody tr:hover {
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-        }
-
-        .table td {
-            vertical-align: middle;
+            border-bottom: 1px solid var(--light-bg);
+            font-size: 0.95rem;
             color: var(--text-dark);
-            font-size: 0.875rem;
+        }
+        
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        
+        .table tbody tr:hover {
+            background-color: var(--light-bg);
         }
 
         .action-dropdown .dropdown-toggle::after {
@@ -337,23 +362,48 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .action-dropdown .dropdown-toggle {
-            background: none;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
             border: none;
-            padding: 0.25rem 0.5rem;
-            color: var(--secondary-color);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            transition: all 0.2s;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-size: 0.875rem;
+        }
+        
+        .action-dropdown .dropdown-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
 
         .action-dropdown .dropdown-menu {
-            min-width: 8rem;
-            padding: 0.5rem 0;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            min-width: 10rem;
+            padding: 0.75rem 0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: none;
+            border-radius: var(--radius-lg);
+            margin-top: 0.5rem;
         }
 
         .action-dropdown .dropdown-item {
-            padding: 0.5rem 1rem;
+            padding: var(--space-md) var(--space-lg);
             font-size: 0.875rem;
             display: flex;
             align-items: center;
+            transition: background-color 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .action-dropdown .dropdown-item:hover {
+            background-color: var(--primary-light);
         }
 
         .action-dropdown .dropdown-item i {
@@ -375,17 +425,18 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .badge {
-            padding: 0.4em 0.8em;
-            font-size: 0.8em;
+            padding: var(--space-xs) var(--space-md);
+            font-size: 0.75rem;
             font-weight: 500;
-            border-radius: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            min-width: 85px;
-            text-align: center;
             display: inline-flex;
             align-items: center;
+            gap: var(--space-xs);
+            border-radius: var(--radius-full);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            line-height: 1.5;
+            min-width: 85px;
+            text-align: center;
             justify-content: center;
-            gap: 0.25rem;
         }
 
         .badge i {
@@ -393,18 +444,18 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .badge-approved {
-            background: linear-gradient(145deg, #198754, #15b06e);
-            color: white;
+            background-color: var(--success) !important;
+            color: white !important;
         }
 
         .badge-rejected {
-            background: linear-gradient(145deg, #dc3545, #e84c3d);
-            color: white;
+            background-color: var(--danger) !important;
+            color: white !important;
         }
 
         .badge-pending {
-            background: linear-gradient(145deg, #ffc107, #ffac07);
-            color: #000;
+            background-color: var(--warning) !important;
+            color: #4b3800 !important;
         }
 
         .empty-state {
@@ -579,37 +630,16 @@ if (!empty($_SESSION['Admin'])) {
                                             }
                                             ?>
                                         </td>
-                                        <td class="d-flex align-items-center">
+                                        <td style="white-space: nowrap;">
                                             <!-- View Details Button -->
-                                            <a href="view_application_details.php?id=<?php echo $row['id']; ?>" class="btn btn-sm btn-primary view-button">
-                                                <i class="fas fa-eye"></i> Details
+                                            <a href="view_application_details.php?id=<?php echo $row['id']; ?>" class="btn btn-sm" style="background-color: #4361ee; color: white; min-width: 100px; margin-right: 8px;">
+                                                <i class="fas fa-eye"></i> View
                                             </a>
                                             
-                                            <!-- Status Actions -->
-                                            <div class="dropdown action-dropdown">
-                                                <button class="btn dropdown-toggle" type="button" id="actionDropdown<?php echo $row['id']; ?>" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    <i class="fas fa-ellipsis-v"></i>
-                                                </button>
-                                                <ul class="dropdown-menu" aria-labelledby="actionDropdown<?php echo $row['id']; ?>">
-                                                    <li>
-                                                        <button type="button" class="dropdown-item approve" onclick="showActionModal('approve', <?php echo $row['id']; ?>)">
-                                                            <i class="fas fa-check-circle"></i> Approved
-                                                        </button>
-                                                    </li>
-                                                    <li>
-                                                        <button type="button" class="dropdown-item reject" onclick="showActionModal('reject', <?php echo $row['id']; ?>)">
-                                                            <i class="fas fa-times-circle"></i> Rejected
-                                                        </button>
-                                                    </li>
-                                                    <li>
-                                                        <button type="button" class="dropdown-item pending" onclick="showActionModal('pending', <?php echo $row['id']; ?>)">
-                                                            <i class="fas fa-clock"></i> Mark as Pending
-                                                        </button>
-                                                    </li>
-                                                    
-                                                    
-                                                </ul>
-                                            </div>
+                                            <!-- Update Status Button -->
+                                            <button class="btn btn-sm" style="background-color: #4361ee; color: white; min-width: 100px;" onclick="showActionModal('pending', <?php echo $row['id']; ?>)">
+                                                <i class="fas fa-edit"></i> Update
+                                            </button>
                                         </td>
                                     </tr>
                                 <?php endif; endwhile; ?>
@@ -680,13 +710,10 @@ if (!empty($_SESSION['Admin'])) {
                                             }
                                             ?>
                                         </td>
-                                        <td class="d-flex align-items-center gap-2">
-                                             <button class="btn btn-sm btn-primary" onclick="showSimpleActionModal(<?php echo $row['id']; ?>, '<?php echo $row['status']; ?>')">
+                                        <td>
+                                             <button class="btn btn-sm" style="background-color: #4361ee; color: white; white-space: nowrap;" onclick="showSimpleActionModal(<?php echo $row['id']; ?>, '<?php echo $row['status']; ?>')">
                                                  <i class="fas fa-edit"></i> Change Status
                                              </button>
-                                             <a href="view_application_details.php?id=<?php echo $row['id']; ?>" class="btn btn-sm btn-secondary view-button">
-                                                 <i class="fas fa-eye"></i> View
-                                             </a>
                                          </td>
                                     </tr>
                                 <?php endif; endwhile; ?>

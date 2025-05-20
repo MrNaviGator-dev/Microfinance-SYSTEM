@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 19, 2025 at 01:46 AM
+-- Generation Time: May 20, 2025 at 01:45 AM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 7.3.33
 
@@ -65,14 +65,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `fname`, `lname`, `phoneNumber`, `email`, `gender`, `position`, `region`, `district`, `street`, `password`) VALUES
-(1, 'Watson', 'Boniface', '+25567838337', 'gradywatson20@gmail.com', 'Male', 'chairman', 'Dar es Salaam', 'ilala', 'LAMI', '$2y$10$hyhODfdnD4OXmW5C26EDl.bvBoicoNKsD1ZfIZdVLHOpNNtStHgx.'),
-(2, 'Godfrey', 'B', 'Mwansembo', 'godfreymwansembo@gmail.com', 'Male', 'manager', 'Arusha', 'meru', 'MAJALIWA', '$2y$10$I5plwYnBBYgF03M9sPEv8OnRfcu/dsKQ2eIoaG6zgJZzOgHmCfU5q'),
-(3, 'Anna', 'Diana', '0718397989', 'mwinukaratifa@gmail.com', 'Female', 'chairman', 'Kilimanjaro', 'rombo', 'NYANZA', '$2y$10$WpZEpa925F3W57oz8UWDzelaHqNZ4BY8KwwUPcVpUq2Pg8kpfVae.'),
-(4, 'Baraka', 'Mgala', '0778129215', 'barakamgala@gmail.com', 'Male', 'chairman', 'Kagera', 'karagwe', 'LAMI', '$2y$10$qvdZj66xfD2OOLsp3i/vmO53dbFr.Svc72WwVFOY5xqfo5TCkRQP.'),
-(5, 'Jackline', 'Mtemu', '+25567838337', 'jacklinemtemu@gmail.com', 'Female', 'chairwoman', 'Arusha', 'arusha city', 'LAMI', '$2y$10$Fa7VxAtgqYNpNSEoRiQ2yuhCyEDzp3HUqdFt7mVv4Srf2ZUyBH9LS'),
-(6, 'Oliva', 'Boniface', '+25567838337', 'olivaboniface@gmail.com', 'Female', 'chairwoman', 'Mbeya', 'mbeya urban', 'Sebama', '$2y$10$Wt7TjDRG9bf7JpzpBrEKQefP0CwOrCQaJtpxDyzoWL2tg.YMjxgIW'),
-(7, 'Anna', 'Hamisi', '+25567838337', 'anna2001@gmail.com', 'Female', 'chairwoman', 'Kilimanjaro', 'siha', 'Siaha', '$2y$10$A078IYXFovuLL0N2X3H/zO7TGsgXOeyf6LV416CdP2udWuGteoXFy'),
-(8, 'Godfrey', 'Boniface', '0716294829', 'godfreyboniface11@gmail.com', 'Male', 'manager', 'Mbeya', 'mbeya urban', 'Mbeya', '$2y$10$OySTdIfadompXkQBKEtYvud870uony9tjxHm6c3r7/NX/OiwRELjy');
+(8, 'Godfrey', 'Boniface', '+255716294829', 'godfreyboniface11@gmail.com', 'Male', 'manager', 'Mbeya', 'mbeya urban', 'Mbeya', '$2y$10$OySTdIfadompXkQBKEtYvud870uony9tjxHm6c3r7/NX/OiwRELjy');
 
 -- --------------------------------------------------------
 
@@ -105,7 +98,7 @@ INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`,
 (47, 'Alex', 'Silvester', 'Chalamila', '0716294829', '2004-10-12', 'alexchalamila@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Mpemba', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (48, 'Anna', 'J', 'Hamisi', '0778129215', '2002-10-14', 'annahamisi@gmail.com', 'Female', 'Kilimanjaro', 'Same', 'Boma', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
+(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'under review', 'Pending', '2025-05-18 21:23:50'),
 (51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (53, 'Noel', 'Boniface', 'Mwansembo', '654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'under review', 'Pending', '2025-05-18 21:23:50');
 
@@ -136,6 +129,56 @@ INSERT INTO `clients2` (`id`, `id_type`, `occupation`, `address`, `id_number`, `
 (50, 'Voter ID', 'Daily worker ', 'P.O.BOX 33, KINONDONI', 'T-2231-2222-2221-21', 'uploads/681f4b77f2ea3.pdf', 'uploads/681f4b77f36bb.jpeg'),
 (51, 'Voter ID', 'Day worker', '44, MOSHI', 'T-2231-2222-2221-21', 'uploads/681fe2f797bc3.pdf', 'uploads/681fe2f797e87.jpg'),
 (53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/682262682a7bc.pdf', 'uploads/682262682aa84.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clients_additional_info`
+--
+
+CREATE TABLE `clients_additional_info` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `marital_status` varchar(50) DEFAULT NULL,
+  `employment_status` varchar(50) DEFAULT NULL,
+  `employer_name` varchar(100) DEFAULT NULL,
+  `employment_duration` varchar(50) DEFAULT NULL,
+  `monthly_income` decimal(10,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clients_kin`
+--
+
+CREATE TABLE `clients_kin` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `relationship` varchar(50) NOT NULL,
+  `phone` varchar(20) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `kin_order` int(1) DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `clients_uploads`
+--
+
+CREATE TABLE `clients_uploads` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `id_front` varchar(255) DEFAULT NULL,
+  `id_back` varchar(255) DEFAULT NULL,
+  `passport_photo` varchar(255) DEFAULT NULL,
+  `other_document` varchar(255) DEFAULT NULL,
+  `upload_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -340,7 +383,11 @@ INSERT INTO `payments` (`id`, `receipt_number`, `amount`, `payment_date`, `payme
 (53, 'RCP-20250519-0001', '20000.00', '2025-05-19 02:42:13', 'At Office', 49),
 (54, 'RCP-20250519-0002', '8000.00', '2025-05-19 02:42:23', 'At Office', 47),
 (55, 'RCP-20250519-0003', '4000.00', '2025-05-19 02:42:33', 'At Office', 48),
-(56, 'RCP-20250519-0004', '2143.00', '2025-05-19 02:42:42', 'At Office', 51);
+(56, 'RCP-20250519-0004', '2143.00', '2025-05-19 02:42:42', 'At Office', 51),
+(57, 'RCP-20250520-0001', '8000.00', '2025-05-20 02:40:55', 'At Office', 47),
+(58, 'RCP-20250520-0002', '4000.00', '2025-05-20 02:41:03', 'At Office', 48),
+(59, 'RCP-20250520-0003', '20000.00', '2025-05-20 02:41:11', 'At Office', 49),
+(60, 'RCP-20250520-0004', '2143.00', '2025-05-20 02:41:20', 'At Office', 51);
 
 -- --------------------------------------------------------
 
@@ -360,7 +407,7 @@ CREATE TABLE `reset_codes` (
 --
 
 INSERT INTO `reset_codes` (`id`, `user_id`, `code`, `created_at`) VALUES
-(7, 13, '593149', '2025-05-16 15:31:42');
+(12, 12, '327934', '2025-05-19 17:50:18');
 
 -- --------------------------------------------------------
 
@@ -409,8 +456,23 @@ CREATE TABLE `staffs` (
 --
 
 INSERT INTO `staffs` (`id`, `fname`, `mname`, `lname`, `phoneNumber`, `DOB`, `email`, `gender`, `region`, `district`, `position`, `password`) VALUES
-(10, 'Germana', 'D', 'Sully', '255624618721', '2015-06-15', 'germanasully@gmail.com', 'Female', 'Manyara', 'Hanang\\\'', 'secretary', '$2y$10$PgJFgrHUbs2PqoTGYaxwaenm76ZJuCE/3v1ee1znfPEUs2XdYhoLa'),
+(10, 'Germana', 'D', 'Sully', '+255624618721', '2015-06-15', 'germanasully1@gmail.com', 'Female', 'Manyara', 'Hanang\\\'', 'secretary', '$2y$10$PgJFgrHUbs2PqoTGYaxwaenm76ZJuCE/3v1ee1znfPEUs2XdYhoLa'),
 (11, 'Watson', 'Boniface', 'Mwansembo', '0718397989', '1999-10-04', 'watsonhuruma14@gmail.com', 'Male', 'Lindi', 'Nachingwea', 'agent', '$2y$10$esDbfIL.SKOPVWIqYLhhQeGjbGwA6ps14WpqPgUgtCjck03ODcZ0e');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `status_history`
+--
+
+CREATE TABLE `status_history` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `status` varchar(50) NOT NULL,
+  `remarks` text DEFAULT NULL,
+  `admin_username` varchar(100) DEFAULT NULL,
+  `timestamp` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -432,9 +494,9 @@ CREATE TABLE `team_members` (
 --
 
 INSERT INTO `team_members` (`id`, `fname`, `lname`, `email`, `password`, `utype`) VALUES
-(10, 'Germana', 'Sully', 'germanasully@gmail.com', '$2y$10$LRtgMigJ2Ikvgm4IBEf/8e5giUj1hb3OSw9IqyNEiX3u7xuETDXbi', 'worker'),
+(10, 'Germana', 'Sully', 'germanasully1@gmail.com', '$2y$10$Cxu8gNoLb0qNBqhp5i0iTeAcj/jSeA0NqcZ2r3ODREzzV4SvsDcdu', 'worker'),
 (12, 'Godfrey', 'Boniface', 'godfreyboniface11@gmail.com', '$2y$10$OySTdIfadompXkQBKEtYvud870uony9tjxHm6c3r7/NX/OiwRELjy', 'Admin'),
-(13, 'Watson', 'Mwansembo', 'watsonhuruma14@gmail.com', '$2y$10$esDbfIL.SKOPVWIqYLhhQeGjbGwA6ps14WpqPgUgtCjck03ODcZ0e', 'worker');
+(13, 'Watson', 'Mwansembo', 'watsonhuruma14@gmail.com', '$2y$10$iOyzCkPMUd.dbnBT5sgbCOUQOqHc7fYKDIId7kD3LXiw..ZMRVAQu', 'worker');
 
 -- --------------------------------------------------------
 
@@ -484,13 +546,6 @@ CREATE TABLE `verification_codes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
--- Dumping data for table `verification_codes`
---
-
-INSERT INTO `verification_codes` (`id`, `user_id`, `code`, `created_at`) VALUES
-(5, 10, '222510', '2025-05-16 15:11:56');
-
---
 -- Indexes for dumped tables
 --
 
@@ -517,6 +572,27 @@ ALTER TABLE `clients1`
 --
 ALTER TABLE `clients2`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `clients_additional_info`
+--
+ALTER TABLE `clients_additional_info`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `client_id` (`client_id`);
+
+--
+-- Indexes for table `clients_kin`
+--
+ALTER TABLE `clients_kin`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `client_id` (`client_id`);
+
+--
+-- Indexes for table `clients_uploads`
+--
+ALTER TABLE `clients_uploads`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `client_id` (`client_id`);
 
 --
 -- Indexes for table `collateral`
@@ -594,6 +670,13 @@ ALTER TABLE `staffs`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `status_history`
+--
+ALTER TABLE `status_history`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `client_id` (`client_id`);
+
+--
 -- Indexes for table `team_members`
 --
 ALTER TABLE `team_members`
@@ -647,6 +730,24 @@ ALTER TABLE `clients2`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
+-- AUTO_INCREMENT for table `clients_additional_info`
+--
+ALTER TABLE `clients_additional_info`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `clients_kin`
+--
+ALTER TABLE `clients_kin`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `clients_uploads`
+--
+ALTER TABLE `clients_uploads`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `collateral`
 --
 ALTER TABLE `collateral`
@@ -692,13 +793,13 @@ ALTER TABLE `manual_payments`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `reset_codes`
 --
 ALTER TABLE `reset_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `sms_logs`
@@ -710,7 +811,13 @@ ALTER TABLE `sms_logs`
 -- AUTO_INCREMENT for table `staffs`
 --
 ALTER TABLE `staffs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `status_history`
+--
+ALTER TABLE `status_history`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `team_members`
@@ -734,7 +841,7 @@ ALTER TABLE `upload`
 -- AUTO_INCREMENT for table `verification_codes`
 --
 ALTER TABLE `verification_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- Constraints for dumped tables

@@ -470,7 +470,7 @@ if (isset($_POST['search'])) {
             <h2 class="text-center mb-4">Check Your Application Status</h2>
             <form method="POST" class="search-form">
                 <div class="mb-4">
-                    <label for="full_name" class="form-label">Enter Your Full Name</label>
+                    <label for="full_name" class="form-label">Enter Your Name</label>
                     <div class="input-group">
                         <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Enter your full name as in application" required value="<?php echo isset($_POST['full_name']) ? htmlspecialchars($_POST['full_name']) : ''; ?>">
                         <button type="submit" name="search" class="btn btn-primary" style="height: 100%;">

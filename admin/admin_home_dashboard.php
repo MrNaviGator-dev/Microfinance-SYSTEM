@@ -409,7 +409,6 @@ if (!empty($_SESSION['Admin'])) {
         <div class="sidebar">
             <ul class="sidebar-menu">
                 <li><a href="#"><i class="fas fa-home icon"></i> Dashboard</a></li>
-                <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Remote Applications</a></li>
                 
                 <li class="loan-menu">
                     <a href="#"><i class="fas fa-address-book icon"></i> Team members <i class="fas fa-chevron-down"></i></a>
@@ -419,6 +418,8 @@ if (!empty($_SESSION['Admin'])) {
                         <li><a href="adm_register.php"><i class="fas fa-user-shield icon"></i> Extra admin</a></li>
                     </ul>
                 </li>
+                <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Remote Applications</a></li>
+
 
                 <!-- ✅ New Loan Applications Button -->
                 <li><a href="admin_approval.php"><i class="fas fa-file-signature icon"></i> Loan Applications</a></li>

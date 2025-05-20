@@ -171,7 +171,7 @@ if(isset($_POST["login"])){
             </button>
             <div class="forgot-password">
                 <span>Forgot your password? </span>
-                <a href="reset_password.php">Reset here</a>
+                <a href="../resert_password.php">Reset here</a>
             </div>
         </form>
     </div>
