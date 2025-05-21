@@ -677,10 +677,8 @@ if (isset($_POST['make_payment'])) {
                     </div>
                 </div>
                 <div class="header-buttons">
-                    <a href="javascript:history.back()" class="back-button">
-                        <i class="fas fa-arrow-left"></i>
-                        <span>Back</span>
-                    </a>
+                    
+                    
                     <a href="main_dashboard.php" class="dashboard-button">
                         <i class="fas fa-th-large"></i>
                         <span>Dashboard</span>
