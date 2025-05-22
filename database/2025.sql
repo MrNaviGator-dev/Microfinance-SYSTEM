@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 20, 2025 at 01:45 AM
+-- Generation Time: May 23, 2025 at 01:25 AM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 7.3.33
 
@@ -98,9 +98,9 @@ INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`,
 (47, 'Alex', 'Silvester', 'Chalamila', '0716294829', '2004-10-12', 'alexchalamila@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Mpemba', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (48, 'Anna', 'J', 'Hamisi', '0778129215', '2002-10-14', 'annahamisi@gmail.com', 'Female', 'Kilimanjaro', 'Same', 'Boma', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'under review', 'Pending', '2025-05-18 21:23:50'),
+(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Dear, Amani J Moshi reveal your attachment and try again to apply.', 'Rejected', '2025-05-18 21:23:50'),
 (51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(53, 'Noel', 'Boniface', 'Mwansembo', '654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'under review', 'Pending', '2025-05-18 21:23:50');
+(53, 'Noel', 'Boniface', 'Mwansembo', '0654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'under review', 'Pending', '2025-05-18 21:23:50');
 
 -- --------------------------------------------------------
 
@@ -208,7 +208,8 @@ INSERT INTO `collateral` (`id`, `item_name`, `item_value`, `item_description`, `
 (2, 'House', '10000000.00', 'Bond for loan', 'Excellent', '2025-05-10 16:06:13', 'uploads/collateral/681f4f4554b52.jpg', 48, 48, 'uploads/collateral/proofs/681f7be72be61.pdf'),
 (3, 'Plot of land', '20000000.00', 'Plot for Bond', 'Excellent', '2025-05-10 16:11:58', 'uploads/collateral/681f509e4662a.jpg', 49, 49, 'uploads/collateral/proofs/6820647267097.pdf'),
 (13, 'Car-Suzuki', '12000000.00', 'Bond', 'Good', '2025-05-10 19:12:28', 'uploads/collateral/photos/681f7aecc5ea4.jpg', 50, 50, 'uploads/collateral/proofs/681f7aecc618c.pdf'),
-(14, 'Car', '50000.00', 'Bond', 'Fair', '2025-05-17 00:35:33', 'uploads/collateral/photos/6827afa561767.png', 51, 51, 'uploads/collateral/proofs/6827afa561ab5.pdf');
+(14, 'Car', '50000.00', 'Bond', 'Fair', '2025-05-17 00:35:33', 'uploads/collateral/photos/6827afa561767.png', 51, 51, 'uploads/collateral/proofs/6827afa561ab5.pdf'),
+(16, 'Plot', '6000000.00', 'Loan Bond', 'Excellent', '2025-05-22 15:13:55', 'uploads/collateral/photos/682f150391d5d.jpg', 53, 53, 'uploads/collateral/proofs/682f150397de9.pdf');
 
 -- --------------------------------------------------------
 
@@ -249,7 +250,8 @@ CREATE TABLE `filled_applications` (
 INSERT INTO `filled_applications` (`id`, `name`, `phone`, `email`, `form_path`, `submission_date`, `status`, `admin_remarks`) VALUES
 (1, 'NaviGator Pro', '0716294829', 'navigator@gmail.com', 'uploads/filled_forms/6827c4062a369_NaviGator Pro.pdf', '2025-05-16 23:02:30', 'approved', 'Good, Welcome At Mianzini office'),
 (2, 'PETER MKUMBO', '0716294829', 'petermkumbo11@gmail.com', 'uploads/filled_forms/682a5f3cb2675_PETER MKUMBO.pdf', '2025-05-18 22:29:16', 'approved', 'Good reference welcome to our office as directed on the map'),
-(3, 'Agent Of Router', '2457689499444', 'agentofrouter@gmail.com', 'uploads/filled_forms/682a61759c47d_Agent Of Router.pdf', '2025-05-18 22:38:45', 'rejected', 'You are not Tanzanian');
+(3, 'Agent Of Router', '2457689499444', 'agentofrouter@gmail.com', 'uploads/filled_forms/682a61759c47d_Agent Of Router.pdf', '2025-05-18 22:38:45', 'rejected', 'You are not Tanzanian'),
+(5, 'Marry Mshubi', '0712435666', 'marrymshubi@gmail.com', 'uploads/filled_forms/682c6204186cc_Marry Mshubi.pdf', '2025-05-20 11:05:40', 'approved', 'Dear, Marry Mshubi congratulations to complete applications, please visit our office directed in map');
 
 -- --------------------------------------------------------
 
@@ -308,7 +310,7 @@ INSERT INTO `loan_applications` (`client_id`, `staff_registrar_id`, `loan_type`,
 (47, 10, 'Education', '200000.00', 25, 'tution fee', '203000', '8000', 'Approved', '2025-05-09 15:43:54'),
 (48, 10, 'Business', '100000.00', 25, 'Business activities', '101500', '4000', 'Approved', '2025-05-09 15:57:47'),
 (49, 10, 'Education', '500000.00', 25, 'fees', '507500', '20000', 'Approved', '2025-05-13 01:39:47'),
-(50, 10, 'Business', '50000.00', 25, 'business', '50750', '2000', 'Rejected', '2025-05-13 01:50:07'),
+(50, 10, 'Business', '50000.00', 25, 'business', '50750', '2000', 'Pending', '2025-05-13 01:50:07'),
 (51, 10, 'Business', '60000.00', 28, 'Business', '60900', '2143', 'Approved', '2025-05-13 02:17:49');
 
 -- --------------------------------------------------------
@@ -387,7 +389,19 @@ INSERT INTO `payments` (`id`, `receipt_number`, `amount`, `payment_date`, `payme
 (57, 'RCP-20250520-0001', '8000.00', '2025-05-20 02:40:55', 'At Office', 47),
 (58, 'RCP-20250520-0002', '4000.00', '2025-05-20 02:41:03', 'At Office', 48),
 (59, 'RCP-20250520-0003', '20000.00', '2025-05-20 02:41:11', 'At Office', 49),
-(60, 'RCP-20250520-0004', '2143.00', '2025-05-20 02:41:20', 'At Office', 51);
+(60, 'RCP-20250520-0004', '2143.00', '2025-05-20 02:41:20', 'At Office', 51),
+(61, 'RCP-20250521-0001', '20000.00', '2025-05-21 23:36:55', 'At Office', 49),
+(62, 'RCP-20250521-0002', '8000.00', '2025-05-21 23:37:19', 'At Office', 47),
+(63, 'RCP-20250521-0003', '4000.00', '2025-05-21 23:37:30', 'At Office', 48),
+(64, 'RCP-20250521-0004', '2143.00', '2025-05-21 23:37:40', 'At Office', 51),
+(65, 'RCP-20250522-0001', '2143.00', '2025-05-22 00:06:14', 'At Office', 51),
+(66, 'RCP-20250522-0002', '8000.00', '2025-05-22 00:06:42', 'At Office', 47),
+(67, 'RCP-20250522-0003', '4000.00', '2025-05-22 00:06:50', 'At Office', 48),
+(68, 'RCP-20250522-0004', '20000.00', '2025-05-22 00:07:32', 'At Office', 49),
+(69, 'RCP-20250523-0001', '4000.00', '2025-05-23 00:17:58', 'At Office', 48),
+(70, 'RCP-20250523-0002', '8000.00', '2025-05-23 00:18:24', 'At Office', 47),
+(71, 'RCP-20250523-0003', '20000.00', '2025-05-23 00:18:31', 'At Office', 49),
+(72, 'RCP-20250523-0004', '2143.00', '2025-05-23 00:18:40', 'At Office', 51);
 
 -- --------------------------------------------------------
 
@@ -544,6 +558,13 @@ CREATE TABLE `verification_codes` (
   `code` varchar(6) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `verification_codes`
+--
+
+INSERT INTO `verification_codes` (`id`, `user_id`, `code`, `created_at`) VALUES
+(44, 10, '364879', '2025-05-22 23:23:28');
 
 --
 -- Indexes for dumped tables
@@ -751,7 +772,7 @@ ALTER TABLE `clients_uploads`
 -- AUTO_INCREMENT for table `collateral`
 --
 ALTER TABLE `collateral`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
@@ -763,7 +784,7 @@ ALTER TABLE `contact_messages`
 -- AUTO_INCREMENT for table `filled_applications`
 --
 ALTER TABLE `filled_applications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `guarantor`
@@ -793,7 +814,7 @@ ALTER TABLE `manual_payments`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
 
 --
 -- AUTO_INCREMENT for table `reset_codes`
@@ -841,7 +862,7 @@ ALTER TABLE `upload`
 -- AUTO_INCREMENT for table `verification_codes`
 --
 ALTER TABLE `verification_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- Constraints for dumped tables

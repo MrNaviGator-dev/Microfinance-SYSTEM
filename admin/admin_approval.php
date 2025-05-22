@@ -4,7 +4,6 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// Approve or Reject Logic
 if (isset($_POST['approve']) || isset($_POST['reject'])) {
     $client_id = $_POST['client_id'];
     $status = isset($_POST['approve']) ? 'Approved' : 'Rejected';
@@ -17,7 +16,6 @@ if (isset($_POST['approve']) || isset($_POST['reject'])) {
     $stmt->close();
 }
 
-// Update Status via Dropdown
 if (isset($_POST['update_status'])) {
     $client_id = $_POST['client_id'];
     $new_status = $_POST['new_status'];
@@ -30,7 +28,6 @@ if (isset($_POST['update_status'])) {
     $stmt->close();
 }
 
-// Fetch loan applications
 $pending = $conn->query("SELECT loan_applications.*, clients1.fname AS client_fname, clients1.surname AS client_lname, staffs.fname AS staff_fname, staffs.lname AS staff_lname FROM loan_applications JOIN clients1 ON loan_applications.client_id = clients1.id JOIN staffs ON loan_applications.staff_registrar_id = staffs.id WHERE loan_applications.status = 'Pending'");
 $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS client_fname, clients1.surname AS client_lname, staffs.fname AS staff_fname, staffs.lname AS staff_lname FROM loan_applications JOIN clients1 ON loan_applications.client_id = clients1.id JOIN staffs ON loan_applications.staff_registrar_id = staffs.id WHERE loan_applications.status != 'Pending'");
 ?>
@@ -41,267 +38,390 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
     <meta charset="UTF-8">
     <title>Loan Approvals - Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Bootstrap + Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #2c699a;
-            --secondary: #48829e;
-            --success: #54b192;
-            --danger: #e76f51;
-            --warning: #f4a261;
-            --info: #48829e;
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #00b4d8;
+            --danger: #ef233c;
+            --warning: #fb8500;
+            --info: #4cc9f0;
             --light: #f8f9fa;
-            --dark: #1b263b;
-            --gradient: linear-gradient(135deg, #2c699a, #48829e);
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, #4361ee, #3f37c9);
         }
 
         body {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e3e8ec 100%);
+            background: #f0f2f5;
             min-height: 100vh;
-            color: var(--dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        .back-btn-container {
-            padding: 20px;
-            background: transparent;
-            margin-bottom: 1rem;
+        .dashboard-header {
+            background: var(--gradient);
+            margin-bottom: 2rem;
+            padding: 1.5rem 0;
+            color: white;
+            position: relative;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .page-title i {
+            font-size: 1.5rem;
         }
 
         .back-btn {
-            background-color: white;
-            color: var(--primary);
-            padding: 10px 24px;
-            border: 2px solid var(--primary);
-            border-radius: 12px;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .back-btn:hover {
-            background: var(--gradient);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(44, 105, 154, 0.2);
-            border-color: transparent;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(44, 105, 154, 0.1);
-            animation: fadeIn 0.6s ease-in-out;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(72, 130, 158, 0.15);
-        }
-        h2 {
-            color: var(--primary);
-            font-weight: 700;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-            position: relative;
-            font-size: 1.75rem;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 80px;
-            height: 4px;
-            background: var(--gradient);
-            border-radius: 2px;
-        }
-        .btn-sm {
-            font-size: 0.85rem;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-sm:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-outline-danger {
-            border-width: 2px;
-            color: var(--danger);
-            border-color: var(--danger);
-        }
-
-        .btn-outline-danger:hover {
-            background: var(--danger);
+            background: rgba(255, 255, 255, 0.2);
             color: white;
         }
 
-        .btn-outline-success {
-            border-width: 2px;
-            color: var(--success);
-            border-color: var(--success);
-        }
-
-        .btn-outline-success:hover {
-            background: var(--success);
-            color: white;
-        }
-        .table {
+        .main-container {
+            background: white;
+            padding: 2rem;
             border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(44, 105, 154, 0.1);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
         }
 
-        .table th {
-            background: var(--gradient);
-            color: white;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            padding: 1rem;
+        .table thead th {
+            color: #000;
+            font-weight: 700;
             border: none;
         }
 
-        .table td {
-            padding: 1rem;
+        h2 {
+            color: var(--dark);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2 i {
+            color: var(--primary);
+        }
+
+        .dashboard-header .container {
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        .table {
+            margin-bottom: 0;
             vertical-align: middle;
-            border-color: rgba(67, 97, 238, 0.1);
+            font-size: 0.875rem;
         }
-        .table-hover tbody tr:hover {
-            background-color: rgba(44, 105, 154, 0.05);
-            transform: scale(1.01);
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(44, 105, 154, 0.1);
+
+        .table th {
+            font-weight: 600;
+            background: #f8f9fa;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c757d;
         }
+
+        .table td {
+            padding: 0.75rem;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .table td > span {
+            display: inline-block;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+        }
+
+        td .loan-purpose {
+            max-width: 180px;
+        }
+
+        .table th {
+            white-space: nowrap;
+        }
+
+        .client-name, .staff-name {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .loan-purpose {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5em 0.75em;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .btn {
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        .form-select {
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            font-size: 0.875rem;
+            padding: 0.375rem 2rem 0.375rem 0.75rem;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+        }
+
         .alert {
-            animation: fadeIn 0.6s ease-in-out;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 1rem;
+            margin-bottom: 1rem;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .alert-success {
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--success);
         }
+
+        .alert-danger {
+            background: rgba(239, 35, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .alert-warning {
+            background: rgba(251, 133, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .table-responsive {
+            border-radius: 12px;
+            background: white;
+        }
+
         .fade-out {
             opacity: 0 !important;
-            transition: opacity 0.6s ease-out;
+            transition: opacity 0.3s ease-out;
         }
     </style>
 </head>
 <body>
 
-<div class="back-btn-container">
+<div class="dashboard-header">
     <div class="container">
-        <a href="admin_home_dashboard.php" class="back-btn">
-            <i class="bi bi-arrow-left"></i> Back to Dashboard
-        </a>
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="bi bi-file-earmark-text"></i>
+                Loan Applications Management
+            </h1>
+            <a href="admin_home_dashboard.php" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
     </div>
 </div>
 
-<div class="container mb-5">
-    <h2><i class="bi bi-clock-history"></i> Pending Loan Applications</h2>
+<div class="container">
+    <div class="main-container">
+        <h2><i class="bi bi-clock-history"></i> Pending Applications</h2>
 
-    <div class="d-flex justify-content-end gap-2 mb-3">
-        <a href="export_loans_pdf.php" class="btn btn-outline-danger btn-sm" data-bs-toggle="tooltip" title="Download PDF">
-            <i class="bi bi-file-earmark-pdf"></i> Export to PDF
-        </a>
-        <a href="export_loans_csv.php" class="btn btn-outline-success btn-sm" data-bs-toggle="tooltip" title="Download Excel CSV">
-            <i class="bi bi-file-earmark-excel"></i> Export to CSV
-        </a>
-    </div>
+        <div class="d-flex justify-content-end gap-2 mb-3">
+            <a href="export_loans_pdf.php" class="btn btn-outline-danger btn-sm" data-bs-toggle="tooltip" title="Download PDF">
+                <i class="bi bi-file-earmark-pdf"></i> Export to PDF
+            </a>
+            <a href="export_loans_csv.php" class="btn btn-outline-success btn-sm" data-bs-toggle="tooltip" title="Download Excel CSV">
+                <i class="bi bi-file-earmark-excel"></i> Export to CSV
+            </a>
+        </div>
 
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover text-center">
-            <thead>
-                <tr>
-                    <th>S/NO</th>
-                    <th>Client Name</th>
-                    <th>Registrar</th>
-                    <th>Loan Type</th>
-                    <th>Amount</th>
-                    <th>Repayment</th>
-                    <th>Purpose</th>
-                    <th>Total</th>
-                    <th>Daily</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php $count = 1; if ($pending->num_rows): while($row = $pending->fetch_assoc()): ?>
-                <tr>
-                    <td><?= $count++ ?></td>
-                    <td><?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?></td>
-                    <td><?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?></td>
-                    <td><?= htmlspecialchars($row['loan_type']) ?></td>
-                    <td><?= number_format($row['amount'], 2) ?> TZS</td>
-                    <td><?= htmlspecialchars($row['repayment_period']) ?> days</td>
-                    <td><?= htmlspecialchars($row['purpose']) ?></td>
-                    <td><?= number_format($row['total_repayment'], 2) ?> TZS</td>
-                    <td><?= number_format($row['daily_payment'], 2) ?> TZS</td>
-                    <td><span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> <?= $row['status'] ?></span></td>
-                    <td>
-                        <form method="POST" class="d-grid gap-1">
-                            <input type="hidden" name="client_id" value="<?= $row['client_id'] ?>">
-                            <button type="submit" name="approve" class="btn btn-success btn-sm" data-bs-toggle="tooltip" title="Approve Loan">
-                                <i class="bi bi-check2-circle"></i> Approve
-                            </button>
-                            <button type="submit" name="reject" class="btn btn-danger btn-sm" data-bs-toggle="tooltip" title="Reject Loan">
-                                <i class="bi bi-x-circle"></i> Reject
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                <?php endwhile; else: ?>
-              <tr><td colspan="11" class="text-center"><strong><em>No pending applications.</em></strong></td></tr>
-
-
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>S/NO</th>
+                        <th>Client Name</th>
+                        <th>Registrar</th>
+                        <th>Loan Type</th>
+                        <th>Amount(Tshs)</th>
+                        <th>Repayment</th>
+                        <th>Purpose</th>
+                        <th>Total</th>
+                        <th>Daily</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $count = 1; if ($pending->num_rows): while($row = $pending->fetch_assoc()): ?>
+                    <tr>
+                        <td><?= $count++ ?></td>
+                        <td><span class="client-name" title="<?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?>"><?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?></span></td>
+                        <td><span class="staff-name" title="<?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?>"><?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?></span></td>
+                        <td><?= htmlspecialchars($row['loan_type']) ?></td>
+                        <td><?= number_format($row['amount'], 2) ?></td>
+                        <td><?= htmlspecialchars($row['repayment_period']) ?> days</td>
+                        <td><span class="loan-purpose" title="<?= htmlspecialchars($row['purpose']) ?>"><?= htmlspecialchars($row['purpose']) ?></span></td>
+                        <td><?= number_format($row['total_repayment'], 2) ?></td>
+                        <td><?= number_format($row['daily_payment'], 2) ?></td>
+                        <td><span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> <?= $row['status'] ?></span></td>
+                        <td>
+                            <form method="POST" class="d-grid gap-1">
+                                <input type="hidden" name="client_id" value="<?= $row['client_id'] ?>">
+                                <button type="submit" name="approve" class="btn btn-success btn-sm" data-bs-toggle="tooltip" title="Approve Loan">
+                                    <i class="bi bi-check2-circle"></i> Approve
+                                </button>
+                                <button type="submit" name="reject" class="btn btn-danger btn-sm" data-bs-toggle="tooltip" title="Reject Loan">
+                                    <i class="bi bi-x-circle"></i> Reject
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <?php endwhile; else: ?>
+                  <tr><td colspan="11" class="text-center"><strong><em>No pending applications.</em></strong></td></tr>
 
 
-                <?php endif; ?>
-            </tbody>
-        </table>
+
+
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+
     </div>
 
     <hr class="my-5">
 
-    <h2><i class="bi bi-pencil-square"></i> Manage Existing Applications</h2>
+    <div class="main-container">
+        <h2><i class="bi bi-list-check"></i> Reviewed Loan Applications</h2>
 
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover text-center">
-            <thead>
-                <tr>
-                    <th>S/NO</th>
-                    <th>Client</th>
-                    <th>Registrar</th>
-                    <th>Loan Type</th>
-                    <th>Amount</th>
-                    <th>Repayment</th>
-                    <th>Total</th>
-                    <th>Daily</th>
-                    <th>Status</th>
-                    <th>Update</th>
-                </tr>
-            </thead>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>S/NO</th>
+                        <th>Client Name</th>
+                        <th>Registrar</th>
+                        <th>Loan Type</th>
+                        <th>Amount(Tshs)</th>
+                        <th>Repayment</th>
+                        <th>Total</th>
+                        <th>Daily</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $num = 1; if ($non_pending->num_rows): while($row = $non_pending->fetch_assoc()): ?>
+                    <tr>
+                        <td><?= $num++ ?></td>
+                        <td><span class="client-name" title="<?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?>"><?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?></span></td>
+                        <td><span class="staff-name" title="<?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?>"><?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?></span></td>
+                        <td><?= htmlspecialchars($row['loan_type']) ?></td>
+                        <td><?= number_format($row['amount'], 2) ?></td>
+                        <td><?= htmlspecialchars($row['repayment_period']) ?> days</td>
+                        <td><?= number_format($row['total_repayment'], 2) ?></td>
+                        <td><?= number_format($row['daily_payment'], 2) ?></td>
+                        <td>
+                            <span class="badge 
+                                <?= $row['status'] == 'Approved' ? 'bg-success' : 
+                                    ($row['status'] == 'Rejected' ? 'bg-danger' : 'bg-warning text-dark') ?>">
+                                <i class="bi 
+                                    <?= $row['status'] == 'Approved' ? 'bi-check-circle-fill' : 
+                                        ($row['status'] == 'Rejected' ? 'bi-x-circle-fill' : 'bi-hourglass-split') ?>"></i> 
+                                <?= $row['status'] ?>
+                            </span>
+                        </td>
+                        <td>
+                            <form method="POST" class="d-flex flex-column align-items-center">
+                                <input type="hidden" name="client_id" value="<?= $row['client_id'] ?>">
+                                <select name="new_status" class="form-select form-select-sm mb-1">
+                                    <option value="Approved" <?= $row['status']=='Approved'?'selected':'' ?>>Approved</option>
+                                    <option value="Rejected" <?= $row['status']=='Rejected'?'selected':'' ?>>Rejected</option>
+                                    <option value="Pending" <?= $row['status']=='Pending'?'selected':'' ?>>Pending</option>
+                                </select>
+                                <button type="submit" name="update_status" class="btn btn-primary btn-sm" data-bs-toggle="tooltip" title="Save status">
+                                    <i class="bi bi-save"></i> Update
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <?php endwhile; else: ?>
+                    <tr><td colspan="10" class="text-center"><em>No records found.</em></td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+
             <tbody>
                 <?php $num = 1; if ($non_pending->num_rows): while($row = $non_pending->fetch_assoc()): ?>
                 <tr>
                     <td><?= $num++ ?></td>
-                    <td><?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?></td>
-                    <td><?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?></td>
+                    <td><span class="client-name" title="<?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?>"><?= htmlspecialchars($row['client_fname'] . ' ' . $row['client_lname']) ?></span></td>
+                    <td><span class="staff-name" title="<?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?>"><?= htmlspecialchars($row['staff_fname'] . ' ' . $row['staff_lname']) ?></span></td>
                     <td><?= htmlspecialchars($row['loan_type']) ?></td>
-                    <td><?= number_format($row['amount'], 2) ?> TZS</td>
+                    <td><?= number_format($row['amount'], 2) ?></td>
                     <td><?= htmlspecialchars($row['repayment_period']) ?> days</td>
-                    <td><?= number_format($row['total_repayment'], 2) ?> TZS</td>
-                    <td><?= number_format($row['daily_payment'], 2) ?> TZS</td>
+                    <td><?= number_format($row['total_repayment'], 2) ?></td>
+                    <td><?= number_format($row['daily_payment'], 2) ?></td>
                     <td>
                         <span class="badge 
                             <?= $row['status'] == 'Approved' ? 'bg-success' : 
@@ -336,7 +456,6 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
 
 </div>
 
-<!-- Bootstrap JS + Tooltip + Auto-dismiss alerts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))

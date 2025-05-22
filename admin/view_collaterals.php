@@ -1,7 +1,6 @@
 <?php
 require_once 'connect.php';
 
-// Create collateral table if it doesn't exist
 $create_table_sql = "CREATE TABLE IF NOT EXISTS collateral (
     id INT AUTO_INCREMENT PRIMARY KEY,
     item_name VARCHAR(255) NOT NULL,
@@ -16,15 +15,12 @@ $create_table_sql = "CREATE TABLE IF NOT EXISTS collateral (
     CONSTRAINT fk_guarantor FOREIGN KEY (guarantor_id) REFERENCES guarantor(id) ON DELETE SET NULL
 )";
 
-// Try to create table, if it fails due to existing table, alter it
 if (!$conn->query($create_table_sql)) {
-    // If table exists, try to add columns
     $alter_table_sql = "ALTER TABLE collateral 
         MODIFY COLUMN client_id INT,
         MODIFY COLUMN guarantor_id INT";
     $conn->query($alter_table_sql);
 
-    // Add ownership_proof column if it doesn't exist
     $check_column_sql = "SHOW COLUMNS FROM collateral LIKE 'ownership_proof'";
     $column_result = $conn->query($check_column_sql);
     if ($column_result->num_rows == 0) {
@@ -37,14 +33,12 @@ if (!$conn->query($create_table_sql)) {
     }
     $conn->query($alter_table_sql);
     
-    // Add foreign key constraints if they don't exist
     $add_constraints_sql = "ALTER TABLE collateral 
         ADD CONSTRAINT fk_client FOREIGN KEY (client_id) REFERENCES clients1(id) ON DELETE SET NULL,
         ADD CONSTRAINT fk_guarantor FOREIGN KEY (guarantor_id) REFERENCES guarantor(id) ON DELETE SET NULL";
     $conn->query($add_constraints_sql);
 }
 
-// Handle search
 $search_condition = "";
 if (isset($_GET['search']) && !empty($_GET['search'])) {
     $search = mysqli_real_escape_string($conn, $_GET['search']);
@@ -57,7 +51,6 @@ if (isset($_GET['search']) && !empty($_GET['search'])) {
                          OR g.kin1_last_name LIKE '%$search%'";
 }
 
-// Get all clients first
 $clients_sql = "SELECT id, fname, mname, surname FROM clients1";
 $clients_result = $conn->query($clients_sql);
 $clients = [];
@@ -65,7 +58,6 @@ while ($row = $clients_result->fetch_assoc()) {
     $clients[] = $row;
 }
 
-// Get all guarantors
 $guarantors_sql = "SELECT id, kin1_first_name, kin1_last_name FROM guarantor";
 $guarantors_result = $conn->query($guarantors_sql);
 $guarantors = [];
@@ -73,7 +65,6 @@ while ($row = $guarantors_result->fetch_assoc()) {
     $guarantors[] = $row;
 }
 
-// Get collateral items with client and guarantor information
 $sql = "SELECT c.id, c.item_name, c.item_value, c.item_condition, c.date_registered, c.item_photo, c.ownership_proof, c.client_id, c.guarantor_id, c.item_description, 
                cl.fname as client_first_name, 
                cl.surname as client_last_name,
@@ -383,19 +374,12 @@ if (!$result) {
                     </div>
                 </form>
             </div>
-            <div class="col-md-8 col-lg-9 text-md-end mt-3 mt-md-0">
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCollateralModal">
-                    <i class="fas fa-plus"></i> Add New Item
-                </button>
-            </div>
+
         </div>
 
-        <!-- Direct Form for Testing -->
         <div class="card mb-4">
             <div class="card-body">
-                <h4>Add New Collateral Item</h4>
-                <form action="save_collateral.php" method="POST" enctype="multipart/form-data">
-                    <div class="row">
+                <h4>Collateral Items</h4>
                 </form>
             </div>
         </div>
@@ -441,7 +425,6 @@ if (!$result) {
                             echo "</td>";
                             echo "<td class='text-end actions-cell'>";
                             echo "<button class='btn btn-sm btn-info' title='View Details' onclick='viewDetails(" . json_encode($row) . ")'><i class='fas fa-eye'></i></button>";
-                            echo "<button class='btn btn-sm btn-primary' title='Edit Item' onclick='editItem(" . json_encode($row) . ")'><i class='fas fa-edit'></i></button>";
                             echo "<button class='btn btn-sm btn-danger' title='Delete Item' onclick='deleteItem(" . $row["id"] . ")'><i class='fas fa-trash'></i></button>";
                             echo "</td>";
                             echo "</tr>";
@@ -458,112 +441,12 @@ if (!$result) {
     </div>
 </div>
 
-<!-- Add Collateral Modal -->
-<div class="modal fade" id="addCollateralModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add New Collateral Item</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form id="collateralForm" action="save_collateral.php" method="POST" enctype="multipart/form-data" onsubmit="return confirmAndValidate();">
-                    <div class="mb-3">
-                        <label class="form-label">Select Client</label>
-                        <select class="form-control" name="client_id" required>
-                            <option value="">---Select Client---</option>
-                            <?php foreach($clients as $client): ?>
-                                <option value="<?php echo $client['id']; ?>">
-                                    <?php echo htmlspecialchars($client['fname'] . ' ' . $client['mname'] . ' ' . $client['surname']); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Select Guarantor</label>
-                        <select class="form-control" name="guarantor_id" required>
-                            <option value="">---Select Guarantor---</option>
-                            <?php foreach($guarantors as $guarantor): ?>
-                                <option value="<?php echo $guarantor['id']; ?>">
-                                    <?php echo htmlspecialchars($guarantor['kin1_first_name'] . ' ' . $guarantor['kin1_last_name']); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Item Name</label>
-                        <input type="text" class="form-control" name="item_name" required>
-                    </div>
-               
-                    <div class="mb-3">
-                        <label class="form-label">Item Photo</label>
-                        <input type="file" class="form-control" name="item_photo" accept="image/*">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Ownership Proof (PDF)</label>
-                        <input type="file" class="form-control" name="ownership_proof" accept=".pdf">
-                        <div class="form-text">Upload proof of ownership document in PDF format</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Value (Tshs)</label>
-                        <input type="number" class="form-control" name="item_value" step="0.01" required>
-                        <div class="form-text">Enter amount in TZS (Tanzanian Shillings)</div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Description</label>
-                        <textarea class="form-control" name="item_description" rows="3"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Condition</label>
-                        <select class="form-control" name="item_condition" required>
-                            <option value="Excellent">Excellent</option>
-                            <option value="Good">Good</option>
-                            <option value="Fair">Fair</option>
-                            <option value="Poor">Poor</option>
-                        </select>
-                    </div>
-                    
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" form="collateralForm" class="btn btn-primary">Save Item</button>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <script>
-// Edit item function
-function editItem(item) {
-    // Populate form fields
-    document.querySelector('select[name="client_id"]').value = item.client_id;
-    document.querySelector('select[name="guarantor_id"]').value = item.guarantor_id;
-    document.querySelector('input[name="item_name"]').value = item.item_name;
-    document.querySelector('input[name="item_value"]').value = item.item_value;
-    document.querySelector('textarea[name="item_description"]').value = item.item_description;
-    document.querySelector('select[name="item_condition"]').value = item.item_condition;
-    
-    // Add item ID to form
-    let idInput = document.querySelector('input[name="item_id"]');
-    if (!idInput) {
-        idInput = document.createElement('input');
-        idInput.type = 'hidden';
-        idInput.name = 'item_id';
-        document.getElementById('collateralForm').appendChild(idInput);
-    }
-    idInput.value = item.id;
-    
-    // Update modal title
-    document.querySelector('#addCollateralModal .modal-title').textContent = 'Edit Collateral Item';
-    
-    // Show modal
-    $('#addCollateralModal').modal('show');
-}
 
-// Delete item function
+
 function deleteItem(id) {
-    // Show custom confirmation dialog
     $('#deleteConfirmModal').modal('show');
     document.getElementById('confirmDelete').onclick = function() {
         window.location.href = 'delete_collateral.php?id=' + id;
@@ -605,7 +488,6 @@ function confirmAndValidate() {
 }
 </script>
 
-<!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -628,7 +510,7 @@ function confirmAndValidate() {
     </div>
 </div>
 
-<!-- View Image Modal -->
+
 <div class="modal fade" id="imageModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -647,142 +529,22 @@ function confirmAndValidate() {
     </div>
 </div>
 
-<!-- Edit Modal -->
-<div class="modal fade" id="editModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Edit Collateral Item</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form id="editForm" enctype="multipart/form-data">
-                    <input type="hidden" name="id" id="editId">
-                    <div class="mb-3">
-                        <label class="form-label">Item Name</label>
-                        <input type="text" class="form-control" name="item_name" id="editName" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Value (Tshs)</label>
-                        <input type="number" class="form-control" name="item_value" id="editValue" step="0.01" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Description</label>
-                        <textarea class="form-control" name="item_description" id="editDescription" rows="3"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Condition</label>
-                        <select class="form-control" name="item_condition" id="editCondition" required>
-                            <option value="Excellent">Excellent</option>
-                            <option value="Good">Good</option>
-                            <option value="Fair">Fair</option>
-                            <option value="Poor">Poor</option>
-                        </select>
-                    </div>
-                    
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" id="updateCollateral">Update Item</button>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
 <script>
 $(document).ready(function() {
-    // View image in modal
     window.viewImage = function(imagePath) {
         $('#modalImage').attr('src', imagePath);
         $('#imageModal').modal('show');
     };
 
-    // Add new collateral item
-    $('#addCollateralForm').on('submit', function(e) {
-        e.preventDefault(); // Prevent default form submission
-        
-        // Get form data
-        var formData = new FormData(this);
-        
-        // Log form data for debugging
-        console.log('Form data:');
-        for (var pair of formData.entries()) {
-            console.log(pair[0] + ': ' + pair[1]);
-        }
-        
-        // Validate required fields
-        var itemName = formData.get('item_name');
-        var itemValue = formData.get('item_value');
-        
-        if (!itemName || !itemValue) {
-            Swal.fire('Error', 'Please fill in all required fields', 'error');
-            return false;
-        }
-        
-        // Send AJAX request
-        $.ajax({
-            url: 'save_collateral.php',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                console.log('Server response:', response);
-                try {
-                    var result = JSON.parse(response);
-                    if (result.success) {
-                        Swal.fire('Success', 'Item added successfully!', 'success')
-                            .then(() => location.reload());
-                    } else {
-                        Swal.fire('Error', result.message || 'Failed to add item', 'error');
-                    }
-                } catch (e) {
-                    console.error('Parse error:', e);
-                    console.error('Raw response:', response);
-                    Swal.fire('Error', 'Server returned invalid response', 'error');
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error('Ajax error:', error);
-                console.error('Status:', status);
-                console.error('Response:', xhr.responseText);
-                Swal.fire('Error', 'Failed to communicate with server', 'error');
-            }
-        });
-    });
 
-    // Edit collateral item
-    $('.edit-item').click(function() {
-        var id = $(this).data('id');
-        
-        $.ajax({
-            url: 'get_collateral.php',
-            type: 'GET',
-            data: { id: id },
-            success: function(response) {
-                var item = JSON.parse(response);
-                $('#editId').val(item.id);
-                $('#editName').val(item.item_name);
-                $('#editValue').val(item.item_value);
-                $('#editDescription').val(item.item_description);
-                $('#editCondition').val(item.item_condition);
-                // Show current proof document if exists
-                if (item.ownership_proof) {
-                    $('#currentProof').html('<strong>Current PDF:</strong> <a href="uploads/' + item.ownership_proof + '" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-file-pdf"></i> View Current PDF</a>');
-                } else {
-                    $('#currentProof').html('<strong>Current PDF:</strong> <span class="text-muted">No PDF uploaded</span>');
-                }
-                $('#editModal').modal('show');
-            }
-        });
-    });
 
-    // Update collateral item
-    $('#updateCollateral').click(function() {
+    
+
         var formData = new FormData($('#editForm')[0]);
         
         $.ajax({
@@ -803,7 +565,7 @@ $(document).ready(function() {
         });
     });
 
-    // Delete collateral item
+    
     $('.delete-item').click(function() {
         var id = $(this).data('id');
         var name = $(this).data('name');
@@ -837,7 +599,6 @@ $(document).ready(function() {
 });
 </script>
 
-<!-- PDF Viewer Modal -->
 <div class="modal fade" id="pdfViewerModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -854,7 +615,7 @@ $(document).ready(function() {
     </div>
 </div>
 
-<!-- View Details Modal -->
+
 <div class="modal fade" id="viewDetailsModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -929,90 +690,20 @@ function viewPdf(pdfPath) {
 }
 
 function viewDetails(item) {
-    // Client Information
+   
     document.getElementById('view-client-name').textContent = [item.client_first_name, item.client_middle_name, item.client_last_name].filter(Boolean).join(' ');
     document.getElementById('view-client-phone').textContent = item.client_phone;
     document.getElementById('view-client-email').textContent = item.client_email;
     document.getElementById('view-client-gender').textContent = item.client_gender;
     document.getElementById('view-client-location').textContent = [item.client_street, item.client_district, item.client_region].filter(Boolean).join(', ');
     
-    // Guarantor Information
+    
     document.getElementById('view-guarantor-name').textContent = [item.guarantor_first_name, item.guarantor_last_name].filter(Boolean).join(' ');
     document.getElementById('view-guarantor-relationship').textContent = item.guarantor_relationship;
     document.getElementById('view-guarantor-phone').textContent = item.guarantor_phone;
     document.getElementById('view-guarantor-location').textContent = [item.guarantor_street, item.guarantor_district, item.guarantor_region].filter(Boolean).join(', ');
     
-    // Collateral Information
-    document.getElementById('view-item-name').textContent = item.item_name;
-    document.getElementById('view-item-value').textContent = 'TZS ' + parseFloat(item.item_value).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    document.getElementById('view-item-description').textContent = item.item_description || 'Not provided';
-    document.getElementById('view-item-condition').textContent = item.item_condition;
-    document.getElementById('view-date-registered').textContent = item.date_registered;
     
-    const photoContainer = document.getElementById('view-item-photo');
-    if (item.item_photo) {
-        photoContainer.innerHTML = `<img src="${item.item_photo}" class="img-fluid" style="max-height: 300px;">`;
-    } else {
-        photoContainer.innerHTML = '<p class="text-muted">No photo available</p>';
-    }
-    
-    new bootstrap.Modal(document.getElementById('viewDetailsModal')).show();
-}
-</script>
-
-</body>
-</html>
-<?php $conn->close(); ?>
-                    <div class="col-md-12">
-                        <h6 class="mb-3">Collateral Information</h6>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><strong>Item Name:</strong> <span id="view-item-name"></span></p>
-                                <p><strong>Value:</strong> <span id="view-item-value"></span></p>
-                                <p><strong>Description:</strong> <span id="view-item-description"></span></p>
-                            </div>
-                            <div class="col-md-6">
-                                <p><strong>Condition:</strong> <span id="view-item-condition"></span></p>
-                                <p><strong>Date Registered:</strong> <span id="view-date-registered"></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-12">
-                        <h6 class="mb-3">Item Photo</h6>
-                        <div id="view-item-photo" class="text-center"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-function viewPdf(pdfPath) {
-    document.getElementById('pdfViewer').src = pdfPath;
-    new bootstrap.Modal(document.getElementById('pdfViewerModal')).show();
-}
-
-function viewDetails(item) {
-    // Client Information
-    document.getElementById('view-client-name').textContent = [item.client_first_name, item.client_middle_name, item.client_last_name].filter(Boolean).join(' ');
-    document.getElementById('view-client-phone').textContent = item.client_phone;
-    document.getElementById('view-client-email').textContent = item.client_email;
-    document.getElementById('view-client-gender').textContent = item.client_gender;
-    document.getElementById('view-client-location').textContent = [item.client_street, item.client_district, item.client_region].filter(Boolean).join(', ');
-    
-    // Guarantor Information
-    document.getElementById('view-guarantor-name').textContent = [item.guarantor_first_name, item.guarantor_last_name].filter(Boolean).join(' ');
-    document.getElementById('view-guarantor-relationship').textContent = item.guarantor_relationship;
-    document.getElementById('view-guarantor-phone').textContent = item.guarantor_phone;
-    document.getElementById('view-guarantor-location').textContent = [item.guarantor_street, item.guarantor_district, item.guarantor_region].filter(Boolean).join(', ');
-    
-    // Collateral Information
     document.getElementById('view-item-name').textContent = item.item_name;
     document.getElementById('view-item-value').textContent = 'TZS ' + parseFloat(item.item_value).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     document.getElementById('view-item-description').textContent = item.item_description || 'Not provided';

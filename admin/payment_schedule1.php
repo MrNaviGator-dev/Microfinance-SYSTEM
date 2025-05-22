@@ -120,18 +120,16 @@ if (isset($_POST['make_payment'])) {
         $next_num = str_pad($last_num + 1, 4, '0', STR_PAD_LEFT);
         $receipt_number = "RCP-$date_part-$next_num";
         
-        // Insert the payment with receipt number and payment method
-        $insert_query = "INSERT INTO payments (client_id, amount, payment_date, payment_method, receipt_number) 
-                         VALUES (?, ?, ?, 'At Office', ?)";
+        $insert_query = "INSERT INTO payments (client_id, amount, payment_date, receipt_number, team_member_id, payment_method) 
+                         VALUES (?, ?, ?, ?, ?, 'Cash')";
         $stmt = mysqli_prepare($conn, $insert_query);
         if (!$stmt) {
-            throw new Exception("Error preparing statement: " . mysqli_error($conn));
+            throw new Exception("Error preparing payment insert: " . mysqli_error($conn));
         }
         
-        mysqli_stmt_bind_param($stmt, 'idss', $client_id, $amount, $payment_date, $receipt_number);
-        
+        mysqli_stmt_bind_param($stmt, 'idssi', $client_id, $amount, $payment_date, $receipt_number, $worker_id);
         if (!mysqli_stmt_execute($stmt)) {
-            throw new Exception("Error executing statement: " . mysqli_stmt_error($stmt));
+            throw new Exception("Error inserting payment: " . mysqli_stmt_error($stmt));
         }
         
         $payment_id = mysqli_insert_id($conn);
@@ -141,7 +139,10 @@ if (isset($_POST['make_payment'])) {
         
         mysqli_commit($conn);
         $_SESSION['last_payment_id'] = $payment_id;
-        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number;
+        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number . 
+            " <a href='generate_receipt.php?payment_id=" . $payment_id . "' target='_blank' class='btn-receipt' style='margin-left: 10px;'>
+                <i class='fas fa-print'></i> Print Receipt
+            </a>";
     } catch (Exception $e) {
         mysqli_rollback($conn);
         $error_message = "Error processing payment: " . $e->getMessage();
@@ -760,7 +761,7 @@ if (isset($_POST['make_payment'])) {
                                             </button>
                                         </form>
                                     <?php endif; ?>
-                                    <a href="payment_history.php?client_id=<?php echo $client['Id']; ?>" class="history-button">
+                                    <a href="payment_history_new.php?client_id=<?php echo $client['Id']; ?>" class="history-button">
                                         <i class="fas fa-history"></i>
                                         View History
                                     </a>

@@ -936,9 +936,9 @@ if (mysqli_num_rows($result) > 0) {
             </a>
 
             <a href="" class="card">
-                <i class="fas fa-users card-icon"></i>
-                <h3>Total Clients</h3>
-                <p><?php echo number_format($totalClients); ?></p>
+                <i class="fas fa-users card-icon" style="color: #2563eb;"></i>
+                <h3 style="color: #2563eb; font-size: 1.1rem; font-weight: 600;">Total Clients</h3>
+                <p style="font-size: 1.5rem; font-weight: 700;"><?php echo number_format($totalClients); ?></p>
             </a>
 
             <a href="" class="card">

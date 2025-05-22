@@ -9,7 +9,6 @@ require_once("../connect.php");
 
 $adminName = "";
 
-// Initialize variables
 $totalClients = 0;
 $activeLoans = 0;
 $pendingLoans = 0;
@@ -17,21 +16,18 @@ $totalPayments = 0;
 $totalCollections = 0;
 $remainingBalance = 0;
 
-// Fetch total clients
 $clientsQuery = "SELECT COUNT(DISTINCT id) as total FROM clients1";
 if ($result = mysqli_query($conn, $clientsQuery)) {
     $row = mysqli_fetch_assoc($result);
     $totalClients = $row['total'];
 }
 
-// Fetch active loans
 $activeQuery = "SELECT COUNT(*) as active FROM loan_applications WHERE LOWER(status) = 'approved'";
 if ($result = mysqli_query($conn, $activeQuery)) {
     $row = mysqli_fetch_assoc($result);
     $activeLoans = $row['active'];
 }
 
-// Fetch loan status counts
 $statusQuery = "SELECT 
     SUM(CASE WHEN LOWER(status) = 'pending' THEN 1 ELSE 0 END) as pending,
     SUM(CASE WHEN LOWER(status) = 'rejected' THEN 1 ELSE 0 END) as rejected
@@ -42,24 +38,20 @@ if ($result = mysqli_query($conn, $statusQuery)) {
     $rejectedLoans = $row['rejected'];
 }
 
-// Fetch total approved loan amounts
 $paymentsQuery = "SELECT COALESCE(SUM(amount), 0) as total FROM loan_applications WHERE LOWER(status) = 'approved'";
 if ($result = mysqli_query($conn, $paymentsQuery)) {
     $row = mysqli_fetch_assoc($result);
     $totalPayments = $row['total'];
 }
 
-// Fetch total collections (payments received)
 $collectionsQuery = "SELECT COALESCE(SUM(amount), 0) as total FROM payments";
 if ($result = mysqli_query($conn, $collectionsQuery)) {
     $row = mysqli_fetch_assoc($result);
     $totalCollections = $row['total'];
 }
 
-// Calculate remaining balance
 $remainingBalance = $totalPayments - $totalCollections;
 
-// Get admin name
 if (!empty($_SESSION['Admin'])) {
     $email = $_SESSION['Admin'];
     $query = "SELECT fname, lname FROM team_members WHERE email = '$email'";
@@ -425,7 +417,7 @@ if (!empty($_SESSION['Admin'])) {
                 <!-- ✅ New Loan Applications Button -->
                 <li><a href="admin_approval.php"><i class="fas fa-file-signature icon"></i> Loan Applications</a></li>
 
-                <li><a href="payment_schedule.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule</a></li>
+                <li><a href="payment_schedule1.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule</a></li>
                 <li><a href="tracking_delays.php"><i class="fas fa-clock icon"></i> Tracking Delays</a></li>
                 <li><a href="remaining_balance.php"><i class="fas fa-money-bill-wave icon"></i> Remaining Balance</a></li>
                 <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li>

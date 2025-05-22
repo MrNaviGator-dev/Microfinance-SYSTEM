@@ -228,52 +228,65 @@ $payments_result = mysqli_stmt_get_result($stmt);
 
         .section-title {
             font-size: 1.25rem;
-            color: #1e293b;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 20px;
+            color: #1a237e;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .section-title i {
             color: #3b82f6;
         }
 
-        table {
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .transaction-table {
             width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin-top: 1rem;
+            border-collapse: collapse;
+            margin-bottom: 0;
+            overflow: hidden;
         }
 
-        th, td {
-            padding: 1rem;
+        .transaction-table th {
+            padding: 12px 15px;
             text-align: left;
-        }
-
-        th {
-            background-color: #f8fafc;
-            font-weight: 500;
-            color: #64748b;
+            background-color: #1a237e;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.05em;
-            border-bottom: 2px solid #e2e8f0;
+            letter-spacing: 0.5px;
+            border: none;
         }
 
-        td {
-            border-bottom: 1px solid #e2e8f0;
-            color: #1e293b;
+        .transaction-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
         }
 
-        tbody tr:hover {
-            background-color: #f8fafc;
+        .transaction-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .transaction-table tr:nth-child(even) {
+            background-color: #f5f7ff;
         }
 
         .amount-cell {
             font-family: 'Segoe UI', monospace;
             font-weight: 500;
+            color: #008000;
         }
 
         .date-cell {
@@ -309,24 +322,20 @@ $payments_result = mysqli_stmt_get_result($stmt);
         }
 
         .btn-receipt {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background-color: #2563eb;
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #1a237e;
             color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 13px;
-            transition: all 0.3s ease;
             border: none;
-            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);
         }
 
         .btn-receipt:hover {
-            background-color: #1d4ed8;
-            color: white;
-            text-decoration: none;
+            background-color: #283593;
             transform: translateY(-1px);
             box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
         }
@@ -413,30 +422,34 @@ $payments_result = mysqli_stmt_get_result($stmt);
                     <i class="fas fa-history"></i>
                     Transaction History
                 </h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Transaction Date</th>
-                            <th>Amount Paid</th>
-                            <th>Staff Member</th>
-                            <th>Receipt</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php while ($payment = mysqli_fetch_assoc($payments_result)): ?>
+                <div class="table-responsive">
+                    <table class="transaction-table">
+                        <thead>
                             <tr>
-                                <td class="date-cell"><?php echo date('d M Y, h:i A', strtotime($payment['payment_date'])); ?></td>
-                                <td class="amount-cell">TSH <?php echo number_format($payment['amount'], 2); ?></td>
-                                <td><?php echo htmlspecialchars($payment['staff_fname'] . ' ' . $payment['staff_lname']); ?></td>
-                                <td>
-                                    <a href="generate_receipt.php?payment_id=<?php echo $payment['id']; ?>" target="_blank" class="btn-receipt">
-                                        <i class="fas fa-print"></i> Print Receipt
-                                    </a>
-                                </td>
+                                <th>Transaction Date</th>
+                                <th>Amount Paid</th>
+                                <th>Receipt Number</th>
+                                <th>Staff Member</th>
+                                <th>Action</th>
                             </tr>
-                        <?php endwhile; ?>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <?php while ($payment = mysqli_fetch_assoc($payments_result)): ?>
+                                <tr>
+                                    <td class="date-cell"><?php echo date('d M Y, h:i A', strtotime($payment['payment_date'])); ?></td>
+                                    <td class="amount-cell">TSH <?php echo number_format($payment['amount'], 2); ?></td>
+                                    <td><?php echo !empty($payment['receipt_number']) ? $payment['receipt_number'] : 'RCP-' . date('Ymd', strtotime($payment['payment_date'])) . '-' . str_pad($payment['id'], 4, '0', STR_PAD_LEFT); ?></td>
+                                    <td><?php echo htmlspecialchars($payment['staff_fname'] . ' ' . $payment['staff_lname']); ?></td>
+                                    <td>
+                                        <a href="generate_receipt.php?payment_id=<?php echo $payment['id']; ?>" target="_blank" class="btn-receipt">
+                                            <i class="fas fa-print"></i> Print Receipt
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         <?php else: ?>
             <p>Client not found.</p>

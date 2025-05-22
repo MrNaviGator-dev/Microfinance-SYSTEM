@@ -26,14 +26,8 @@ function getFileUrl($filePath) {
 
 // Prepare the SQL query with proper JOIN
 $sql = "SELECT 
-            c1.id,
-            c1.fname,
-            c1.surname,
-            c1.phoneNumber,
-            c2.id_type,
-            c2.occupation,
-            c2.id_attachment,
-            c2.passport_photo
+            c1.*,
+            c2.*
         FROM 
             clients1 c1
         LEFT JOIN 
@@ -81,8 +75,8 @@ if (!$result) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-dark: #1d4ed8;
+            --primary-color: #1a237e;
+            --primary-dark: #0d1257;
             --secondary-color: #475569;
             --success-color: #16a34a;
             --warning-color: #ca8a04;
@@ -91,8 +85,8 @@ if (!$result) {
             --surface-color: #ffffff;
             --text-color: #1e293b;
             --text-light: #64748b;
-            --gradient-start: #3b82f6;
-            --gradient-end: #1d4ed8;
+            --gradient-start: #3949ab;
+            --gradient-end: #0d1257;
         }
 
         body {
@@ -103,8 +97,8 @@ if (!$result) {
 
         .table-container {
             background: var(--surface-color);
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
             padding: 1.5rem;
             margin-top: 1.5rem;
             margin-bottom: 2rem;
@@ -159,17 +153,41 @@ if (!$result) {
         .btn-danger {
             background-color: var(--danger-color);
             border-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-info {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
         }
 
         .table {
             margin-top: 1.5rem;
             border-radius: 8px;
             overflow: hidden;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: none;
         }
 
-        .table thead {
+        .table thead th {
+            vertical-align: middle;
+            font-weight: 600;
             background-color: var(--primary-color);
             color: white;
+            text-align: center;
+            padding: 0.75rem 0.5rem;
+            font-size: 0.85rem;
+            border: none;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .table th {
@@ -181,12 +199,13 @@ if (!$result) {
             border-bottom: none;
         }
 
-        .table td {
-            padding: 0.75rem;
+        .table th, .table td {
             vertical-align: middle;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.8rem;
         }
 
         /* Specific column styles */
@@ -313,6 +332,18 @@ if (!$result) {
         /* Add spacing between buttons */
         .action-buttons {
             white-space: nowrap;
+            display: flex;
+            gap: 0.25rem;
+            justify-content: center;
+        }
+        
+        .action-buttons .btn {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.7rem;
+        }
+        
+        .action-buttons .btn i {
+            margin-right: 0.2rem;
         }
         .btn-warning {
             background-color: #f59e0b;
@@ -350,24 +381,23 @@ if (!$result) {
         }
 
         .total-clients {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
             background-color: #00008B;
             color: white;
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 139, 0.2);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 139, 0.2);
         }
 
         .total-clients i {
-            font-size: 1.5rem;
+            font-size: 1rem;
             color: rgba(255, 255, 255, 0.9);
         }
 
         .total-clients strong {
-            font-size: 1.25rem;
+            font-size: 0.95rem;
             font-weight: 600;
             margin-left: 0.25rem;
         }
@@ -474,7 +504,7 @@ if (!$result) {
             <div class="page-header">
                 <div class="row align-items-center">
                     <div class="col-auto">
-                        <a href="main_dashboard.php" class="btn btn-back">
+                        <a href="main_dashboard.php" class="btn" style="background-color: #1a237e; color: white; border: none; border-radius: 4px; padding: 8px 15px; font-size: 0.9rem; font-weight: 500; box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);">
                             <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
                         </a>
                     </div>
@@ -485,8 +515,9 @@ if (!$result) {
                                        name="search" 
                                        class="form-control search-input" 
                                        placeholder="Search by name or phone number"
+                                       style="border-radius: 4px 0 0 4px; border: 1px solid #ced4da;"
                                        value="<?= htmlspecialchars($searchTerm ?? '') ?>">
-                                <button class="btn btn-search" type="submit">
+                                <button class="btn btn-search" type="submit" style="background-color: #1a237e; color: white; border: none; border-radius: 0 4px 4px 0;">
                                     <i class="fas fa-search"></i>
                                 </button>
                             </div>
@@ -501,15 +532,14 @@ if (!$result) {
         <div class="col-12">
             <div class="table-container">
                 <div class="section-header">
-                    <div class="d-flex align-items-center mb-4">
+                    <div class="d-flex align-items-center mb-4" style="justify-content: space-between; width: 100%;">
                         <div>
-                            <h3 class="section-title mb-0" style="font-size: 2.25rem; font-weight: 800;">Client Lists</h3>
-                            <div class="section-line mt-3" style="height: 4px; width: 80px;"></div>
+                            <h3 class="section-title mb-0" style="font-size: 1.2rem; font-weight: 600; color: #ffffff; background-color: #1a237e; text-transform: uppercase; letter-spacing: 1px; padding: 8px 15px; border-radius: 4px; display: inline-block;">Client Lists</h3>
                         </div>
                         <div class="ms-auto">
-                            <div class="total-clients">
-                                <i class="fas fa-users"></i>
-                                <span>Total Clients: <strong><?= number_format($totalClients) ?></strong></span>
+                            <div class="total-clients" style="background-color: #1a237e; color: white; padding: 8px 15px; border-radius: 4px; display: flex; align-items: center;">
+                                <i class="fas fa-users" style="margin-right: 10px; font-size: 1rem;"></i>
+                                <span style="font-size: 0.9rem;">Total Clients: <strong style="font-size: 1.1rem; margin-left: 4px;"><?= number_format($totalClients) ?></strong></span>
                             </div>
                         </div>
                     </div>
@@ -517,14 +547,11 @@ if (!$result) {
         <table class="table table-striped table-bordered table-hover align-middle text-center">
             <thead>
                 <tr>
-                    <th style="width: 7%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">S/NO</th>
-                    <th style="width: 16%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">Name</th>
-                    <th style="width: 12%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">Phone</th>
-                    <th style="width: 18%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">Occupation</th>
-                    <th style="width: 11%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">ID Type</th>
-                    <th style="width: 18%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">Passport Photo</th>
-                    <th style="width: 14%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">ID Document</th>
-                    <th style="width: 17%; font-size: 1.1rem; font-weight: 800; background-color: #2563eb; color: white;">Actions</th>
+                    <th style="width: 7%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">S/NO</th>
+                    <th style="width: 25%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Name</th>
+                    <th style="width: 20%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Phone</th>
+                    <th style="width: 23%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Documents</th>
+                    <th style="width: 25%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -538,6 +565,21 @@ if (!$result) {
                     
                     // Debug information
                     $debug = "<!-- Debug: ";
+                    $debug .= "\nClient ID: " . $row['id'];
+                    $debug .= "\nFirst Name: " . $row['fname'];
+                    $debug .= "\nSurname: " . $row['surname'];
+                    $debug .= "\nPhone: " . $row['phoneNumber'];
+                    $debug .= "\nMname: " . ($row['mname'] ?? 'Not set');
+                    $debug .= "\nEmail: " . ($row['email'] ?? 'Not set');
+                    $debug .= "\nDOB: " . ($row['DOB'] ?? 'Not set');
+                    $debug .= "\nGender: " . ($row['gender'] ?? 'Not set');
+                    $debug .= "\nRegion: " . ($row['region'] ?? 'Not set');
+                    $debug .= "\nDistrict: " . ($row['district'] ?? 'Not set');
+                    $debug .= "\nStreet: " . ($row['street'] ?? 'Not set');
+                    $debug .= "\nAddress: " . ($row['address'] ?? 'Not set');
+                    $debug .= "\nID Type: " . ($row['id_type'] ?? 'Not set');
+                    $debug .= "\nID Number: " . ($row['id_number'] ?? 'Not set');
+                    $debug .= "\nOccupation: " . ($row['occupation'] ?? 'Not set');
                     $debug .= "\nPassport Path: " . htmlspecialchars($passportPath);
                     $debug .= "\nID Path: " . htmlspecialchars($idPath);
                     $debug .= "\nPassport Exists: " . (file_exists($passportPath) ? 'Yes' : 'No');
@@ -552,59 +594,19 @@ if (!$result) {
                         <td class="text-center" title="<?= htmlspecialchars($row['phoneNumber']) ?>">
                             <?= htmlspecialchars($row['phoneNumber']) ?>
                         </td>
-                        <td title="<?= htmlspecialchars($row['occupation']) ?>">
-                            <?= htmlspecialchars($row['occupation']) ?>
-                        </td>
-                        <td class="text-center" title="<?= htmlspecialchars($row['id_type']) ?>">
-                            <?= htmlspecialchars($row['id_type']) ?>
-                        </td>
+
                         <td>
                             <div class="action-buttons d-flex gap-2 justify-content-center">
-                                <?php if (!empty($passportPath)): ?>
-                                    <button type="button" class="btn btn-sm view-image" 
-                                            style="background-color: #2563eb; border-color: #2563eb; color: white;"
-                                            data-bs-toggle="modal" 
-                                            data-bs-target="#viewImageModal"
-                                            data-image="<?= htmlspecialchars($passportPath) ?>"
-                                            data-type="photo">
-                                        <i class="fas fa-eye"></i> View Photo
-                                    </button>
-                                <?php else: ?>
-                                    <span class="text-danger"><i class="fas fa-times-circle"></i> No photo</span>
-                                <?php endif; ?>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="action-buttons d-flex gap-2 justify-content-center">
-                                <?php if (!empty($idPath) && file_exists($idPath)): ?>
-                                    <?php $extension = strtolower(pathinfo($idPath, PATHINFO_EXTENSION)); ?>
-                                    <?php if ($extension === 'pdf'): ?>
-                                        <button class="btn btn-sm view-pdf" 
-                                                style="background-color: #2563eb; border-color: #2563eb; color: white;"
-                                                data-bs-toggle="modal" 
-                                                data-bs-target="#viewImageModal"
-                                                data-pdf="<?= htmlspecialchars($idPath) ?>">
-                                            <i class="fas fa-file-pdf"></i> View PDF
-                                        </button>
-                                    <?php else: ?>
-                                        <button class="btn btn-sm view-image" 
-                                                style="background-color: #2563eb; border-color: #2563eb; color: white;"
-                                                data-bs-toggle="modal" 
-                                                data-bs-target="#viewImageModal"
-                                                data-image="<?= htmlspecialchars($idPath) ?>"
-                                                data-type="id">
-                                            <i class="fas fa-eye"></i> View ID
-                                        </button>
-                                    <?php endif; ?>
-                                <?php else: ?>
-                                    <span class="text-danger"><i class="fas fa-times-circle"></i> No ID</span>
-                                <?php endif; ?>
+                                <a href="view_client_details.php?id=<?= $row['id'] ?>" class="btn btn-sm" 
+                                        style="background-color: #1a237e; border: none; color: white; border-radius: 4px; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);">
+                                    <i class="fas fa-id-card"></i> View Client Info
+                                </a>
                             </div>
                         </td>
                         <td>
                             <div class="action-buttons d-flex gap-2 justify-content-center">
                                 <button class="btn btn-sm btn-edit" 
-                                        style="background-color: #FFD700; border-color: #FFD700; color: #000; font-weight: 500;"
+                                        style="background-color: #F9A825; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(249, 168, 37, 0.3);"
                                         data-id="<?= $row['id'] ?>" 
                                         data-fname="<?= htmlspecialchars($row['fname']) ?>" 
                                         data-surname="<?= htmlspecialchars($row['surname']) ?>" 
@@ -616,7 +618,7 @@ if (!$result) {
                                     <i class="fas fa-edit"></i> Edit
                                 </button>
                                 <button class="btn btn-sm btn-delete" 
-                                        style="background-color: #DC143C; border-color: #DC143C; color: white; font-weight: 500;"
+                                        style="background-color: #B71C1C; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(183, 28, 28, 0.3);"
                                         data-id="<?= $row['id'] ?>" 
                                         data-name="<?= htmlspecialchars($row['fname'] . ' ' . $row['surname']) ?>">
                                     <i class="fas fa-trash-alt"></i> Delete
@@ -1011,7 +1013,248 @@ $(document).ready(function() {
         });
     });
 });
+    
+    // Client Information Modal Functionality
+    $('.view-client-info').on('click', function() {
+        // Get client ID from button
+        const clientId = $(this).attr('data-client-id');
+        console.log('Button clicked for client ID:', clientId);
+        
+        // Get client data from global object
+        const clientData = window.clientData[clientId];
+        console.log('Client data from global object:', clientData);
+        
+        if (!clientData) {
+            console.error('Client data not found for ID:', clientId);
+            alert('Error: Client information not found');
+            return;
+        }
+        
+        // Display debug information in debug panel
+        const debugHTML = `
+            <strong>Debug Info:</strong><br>
+            Client ID: ${clientId}<br>
+            First Name: ${clientData.fname}<br>
+            Middle Name: ${clientData.mname}<br>
+            Surname: ${clientData.surname}<br>
+            Phone: ${clientData.phone}<br>
+            Email: ${clientData.email}<br>
+            DOB: ${clientData.dob}<br>
+            Gender: ${clientData.gender}<br>
+            Region: ${clientData.region}<br>
+            District: ${clientData.district}<br>
+            Street: ${clientData.street}<br>
+            Address: ${clientData.address}<br>
+            ID Type: ${clientData.idType}<br>
+            ID Number: ${clientData.idNumber}<br>
+            Occupation: ${clientData.occupation}<br>
+            Passport Photo: ${clientData.passportPhoto}<br>
+            ID Document: ${clientData.idDocument}
+        `;
+        $('#debugInfo').html(debugHTML);
+        
+        // Set client name in modal title
+        const fullName = clientData.fname + (clientData.mname ? ' ' + clientData.mname + ' ' : ' ') + clientData.surname;
+        $('#clientInfoTitle').text('Client Information: ' + fullName);
+        
+        // Fill in all client information fields from client data object
+        $('#clientFname').text(clientData.fname || '-');
+        $('#clientSurname').text(clientData.surname || '-');
+        $('#clientMname').text(clientData.mname || '-');
+        $('#clientPhone').text(clientData.phone || '-');
+        $('#clientEmail').text(clientData.email || '-');
+        $('#clientDOB').text(clientData.dob || '-');
+        $('#clientGender').text(clientData.gender || '-');
+        
+        // Address information
+        $('#clientRegion').text(clientData.region || '-');
+        $('#clientDistrict').text(clientData.district || '-');
+        $('#clientStreet').text(clientData.street || '-');
+        $('#clientAddress').text(clientData.address || '-');
+        
+        // ID and occupation
+        $('#clientIdType').text(clientData.idType || '-');
+        $('#clientIdNumber').text(clientData.idNumber || '-');
+        $('#clientOccupation').text(clientData.occupation || '-');
+        
+        // Handle passport photo
+        if (clientData.passportPhoto && clientData.passportPhoto !== '') {
+            $('#passportImage').attr('src', clientData.passportPhoto).show();
+            $('#noPassportMsg').hide();
+        } else {
+            $('#passportImage').hide();
+            $('#noPassportMsg').show();
+        }
+        
+        // Handle ID document
+        if (clientData.idDocument && clientData.idDocument !== '') {
+            // Check if it's a PDF
+            const extension = clientData.idDocument.split('.').pop().toLowerCase();
+            
+            if (extension === 'pdf') {
+                $('#idImage').hide();
+                $('#idPdfFrame').attr('src', clientData.idDocument).show();
+                $('#noIdMsg').hide();
+            } else {
+                $('#idImage').attr('src', clientData.idDocument).show();
+                $('#idPdfFrame').hide();
+                $('#noIdMsg').hide();
+            }
+        } else {
+            $('#idImage').hide();
+            $('#idPdfFrame').hide();
+            $('#noIdMsg').show();
+        }
+    });
 </script>
+
+<!-- Client Information Modal -->
+<div class="modal fade" id="clientInfoModal" tabindex="-1" aria-labelledby="clientInfoTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white;">
+                <h5 class="modal-title" id="clientInfoTitle">Client Information</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Debug information section (will be hidden in production) -->
+            <div id="debugInfo" style="padding: 10px; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-family: monospace; font-size: 12px;"></div>
+            <div class="modal-body p-4">
+                <div class="row mb-4">
+                    <!-- Main client information -->
+                    <div class="col-md-8">
+                        <h4 class="mb-3" style="color: #2563eb; font-weight: 600;">Personal Information</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">First Name</label>
+                                    <p id="clientFname" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Surname</label>
+                                    <p id="clientSurname" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Middle Name</label>
+                                    <p id="clientMname" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Phone Number</label>
+                                    <p id="clientPhone" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Email</label>
+                                    <p id="clientEmail" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Date of Birth</label>
+                                    <p id="clientDOB" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="fw-bold">Gender</label>
+                                    <p id="clientGender" class="mb-2">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-3" style="color: #2563eb; font-weight: 600;">Address Information</h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">Region</label>
+                                    <p id="clientRegion" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">District</label>
+                                    <p id="clientDistrict" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">Street</label>
+                                    <p id="clientStreet" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="fw-bold">Address</label>
+                                    <p id="clientAddress" class="mb-2">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mb-3" style="color: #2563eb; font-weight: 600;">Identification & Occupation</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">ID Type</label>
+                                    <p id="clientIdType" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">ID Number</label>
+                                    <p id="clientIdNumber" class="mb-2">-</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="fw-bold">Occupation</label>
+                                    <p id="clientOccupation" class="mb-2">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Passport Photo (top right) -->
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-header" style="background-color: #2563eb; color: white;">
+                                <h5 class="mb-0">Passport Photo</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <div id="passportContainer" style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                                    <img id="passportImage" src="" alt="Passport Photo" style="max-width: 100%; max-height: 250px; display: none; border-radius: 8px;">
+                                    <p id="noPassportMsg" style="color: #6c757d; font-style: italic;">No passport photo available</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ID Document -->
+                        <div class="card">
+                            <div class="card-header" style="background-color: #2563eb; color: white;">
+                                <h5 class="mb-0">ID Document</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <div id="idContainer" style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                                    <img id="idImage" src="" alt="ID Document" style="max-width: 100%; max-height: 200px; display: none; border-radius: 8px;">
+                                    <iframe id="idPdfFrame" src="" style="width: 100%; height: 200px; display: none;"></iframe>
+                                    <p id="noIdMsg" style="color: #6c757d; font-style: italic;">No ID document available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
 
