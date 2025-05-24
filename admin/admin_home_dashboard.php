@@ -406,8 +406,9 @@ if (!empty($_SESSION['Admin'])) {
                     <a href="#"><i class="fas fa-address-book icon"></i> Team members <i class="fas fa-chevron-down"></i></a>
                     <ul class="submenu">
                         <li><a href="staff_register.php"><i class="fas fa-user-plus icon"></i> Add staff members</a></li>
-                        <li><a href="view_staff.php"><i class="fas fa-users icon"></i> View Staff Members</a></li>
                         <li><a href="adm_register.php"><i class="fas fa-user-shield icon"></i> Extra admin</a></li>
+                                                <li><a href="view_staff.php"><i class="fas fa-users icon"></i> View Staff Members</a></li>
+
                     </ul>
                 </li>
                 <li><a href="remote_applications_dashboard.php"><i class="fas fa-users icon"></i> Clients Applications</a></li>

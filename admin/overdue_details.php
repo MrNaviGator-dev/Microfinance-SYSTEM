@@ -3,8 +3,8 @@ session_start();
 date_default_timezone_set('Africa/Dar_es_Salaam');
 require_once 'connect.php';
 
-if (empty($_SESSION['worker'])) {
-    header("Location: home_loan_dashboard.php");
+if (empty($_SESSION['Admin'])) {
+    header("Location: ../home_loan_dashboard.php");
     exit();
 }
 

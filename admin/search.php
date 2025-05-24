@@ -1,7 +1,7 @@
 <?php
 session_start();
-if (empty($_SESSION['worker'])) {
-    header("location:home_loan_dashboard.php");
+if (empty($_SESSION['Admin'])) {
+    header("location:../home_loan_dashboard.php");
     exit;
 }
 

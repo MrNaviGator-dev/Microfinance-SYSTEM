@@ -14,8 +14,8 @@ require('fpdf186/fpdf.php');
 require_once 'connect.php';
 ob_clean();
 
-if (empty($_SESSION['worker'])) {
-    header("Location: home_loan_dashboard.php");
+if (empty($_SESSION['Admin'])) {
+    header("Location: ../home_loan_dashboard.php");
     exit();
 }
 
