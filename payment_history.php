@@ -69,27 +69,46 @@ $payments_result = mysqli_stmt_get_result($stmt);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment History</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
         }
         
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f8fafc;
+            background-color: #f5f7fa;
             min-height: 100vh;
+            color: #334155;
+            line-height: 1.5;
         }
 
         .page-header {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
             color: white;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 10% 0%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+            pointer-events: none;
         }
 
         .header-content {
@@ -131,30 +150,43 @@ $payments_result = mysqli_stmt_get_result($stmt);
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-            padding: 1.25rem;
+            padding: 1.25rem 1.5rem;
             border-radius: 12px;
             background: white;
             border: 1px solid #e2e8f0;
-            transition: transform 0.3s ease;
+            border-left: 3px solid #3b82f6;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
         .info-item:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
         }
 
         .info-item.loan-amount {
             background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
-            border-color: #bfdbfe;
+            border-left: 3px solid #2563eb;
         }
 
         .info-item.total-paid {
             background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
-            border-color: #bbf7d0;
+            border-left: 3px solid #22c55e;
         }
 
         .info-item.remaining-balance {
             background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
-            border-color: #fde68a;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .info-item.active-days {
+            background: linear-gradient(135deg, #e0e7ff 0%, #eef2ff 100%);
+            border-left: 3px solid #6366f1;
+        }
+
+        .info-item.remaining-days {
+            background: linear-gradient(135deg, #fef9c3 0%, #fefce8 100%);
+            border-left: 3px solid #ca8a04;
         }
 
         .info-item.repayment-period {
@@ -195,19 +227,50 @@ $payments_result = mysqli_stmt_get_result($stmt);
         }
 
         .progress-bar {
-            width: 100%;
             height: 10px;
             background-color: #e2e8f0;
-            border-radius: 50px;
+            border-radius: 10px;
+            margin-top: 0.5rem;
             overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
         }
-        
+
         .progress {
             height: 100%;
             background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 10px;
             transition: width 0.5s ease;
-            border-radius: 50px;
-            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%
+            );
+            background-size: 15px 15px;
+            animation: progressAnimation 1s linear infinite;
+        }
+        
+        @keyframes progressAnimation {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 15px 0;
+            }
         }
 
         .info-label {
@@ -230,16 +293,27 @@ $payments_result = mysqli_stmt_get_result($stmt);
             font-size: 1.25rem;
             font-weight: 600;
             margin-bottom: 20px;
-            color: #1a237e;
+            color: #1e40af;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .section-title i {
             color: #3b82f6;
+            font-size: 1.25rem;
+            vertical-align: middle;
+            background-color: #eff6ff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .table-responsive {
@@ -253,34 +327,47 @@ $payments_result = mysqli_stmt_get_result($stmt);
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 0;
-            overflow: hidden;
         }
 
         .transaction-table th {
-            padding: 12px 15px;
+            padding: 0.8rem 1rem;
             text-align: left;
-            background-color: #1a237e;
-            color: white;
+            font-size: 0.9rem;
+            background-color: #f1f5f9;
+            color: #475569;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.875rem;
+            border: none;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border: none;
         }
 
         .transaction-table td {
-            padding: 12px 15px;
+            padding: 0.8rem 1rem;
             text-align: left;
-            border-bottom: 1px solid #e0e0e0;
-            vertical-align: middle;
+            font-size: 0.9rem;
+            border: none;
+            background: white;
         }
 
-        .transaction-table tr:hover {
-            background-color: #f8f9fa;
+        .transaction-table tbody tr {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .transaction-table tr:nth-child(even) {
-            background-color: #f5f7ff;
+        .transaction-table tbody tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            background-color: #f8fafc;
+        }
+
+        .transaction-table td:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .transaction-table td:last-child {
+            border-radius: 0 8px 8px 0;
         }
 
         .amount-cell {
@@ -296,48 +383,69 @@ $payments_result = mysqli_stmt_get_result($stmt);
         .back-button {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            gap: 6px;
+            padding: 7px 14px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 500;
             color: white;
             text-decoration: none;
-            border-radius: 50px;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            border: none;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            font-size: 0.85rem;
         }
 
         .back-button:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-            color: white;
-            text-decoration: none;
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
         }
 
         .back-button i {
-            font-size: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            padding: 3px;
         }
 
         .btn-receipt {
-            display: inline-block;
-            padding: 6px 12px;
-            background-color: #1a237e;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
             font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
             transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);
         }
-
+        
         .btn-receipt:hover {
-            background-color: #283593;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+            background-color: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.25);
+            border-color: #2563eb;
+        }
+        
+        .btn-receipt:hover i {
+            color: white;
+        }
+        
+        .btn-receipt i {
+            font-size: 0.9rem;
+            color: #2563eb;
+            transition: color 0.2s ease;
         }
     </style>
 </head>

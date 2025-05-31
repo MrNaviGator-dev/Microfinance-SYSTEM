@@ -1,6 +1,13 @@
 <?php
+// Debug session issues
 session_start();
+
+// Log session data for debugging
+file_put_contents('session_debug.txt', date('Y-m-d H:i:s') . ' - SESSION DATA: ' . print_r($_SESSION, true) . "\n", FILE_APPEND);
+
+// Check for Admin session
 if (empty($_SESSION['Admin'])) {
+    file_put_contents('session_debug.txt', date('Y-m-d H:i:s') . ' - SESSION MISSING! Redirecting to home_loan_dashboard.php' . "\n", FILE_APPEND);
     header("location:../home_loan_dashboard.php");
     exit();
 }

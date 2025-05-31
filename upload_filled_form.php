@@ -415,7 +415,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
 
             <div class="text-center mt-4">
-                <a href="client_dashboard.php" class="back-link">
+                <a href="loan_application_dashboard.php" class="back-link">
                     <i class="bi bi-arrow-left"></i> Back to Dashboard
                 </a>
             </div>

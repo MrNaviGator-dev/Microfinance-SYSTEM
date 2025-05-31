@@ -119,46 +119,58 @@ $payment['total_paid'] = $total_data['total_paid'] ?? 0;
 // Clear any existing output
 ob_clean();
 
-// Create PDF with modern style design
+// Create PDF with enhanced design
 class ReceiptPDF extends FPDF {
     function Header() {
-        // Modern header with gradient-like effect
-        $this->SetFillColor(25, 118, 210); // Nice blue header (#1976d2)
-        $this->Rect(0, 0, 80, 18, 'F');
-        $this->SetFillColor(33, 150, 243); // Slightly lighter blue for inner header (#2196f3)
-        $this->Rect(0, 14, 80, 4, 'F');
-        
-        // Company name and details in white (without logo)
-        $this->SetTextColor(255, 255, 255); // White text
-        $this->SetXY(10, 3); // Adjusted position for centered text
-        $this->SetFont('Arial', 'B', 12);
-        $this->Cell(60, 5, 'LOAN INSTITUTION', 0, 1, 'C');
-        $this->SetX(10);
-        $this->SetFont('Arial', '', 6);
-        $this->Cell(60, 3, 'Email: info@loaninst.co.tz', 0, 1, 'C');
-        $this->SetX(10);
-        $this->Cell(60, 3, 'Location: Mianzini, Arusha', 0, 1, 'C');
-        
-        // Reset text color for rest of document
-        $this->SetTextColor(0, 0, 0);
-        $this->Ln(4);
+    global $payment;
+    
+    // Modern gradient-like header effect - one solid color as in the image
+    $this->SetFillColor(40, 60, 90); // Dark blue header - exact color from image
+    $this->Rect(0, 0, 80, 20, 'F'); // Slightly taller header
+    
+    // Company name in white with exact styling from image
+    $this->SetTextColor(255, 255, 255); // White text
+    $this->SetY(5); // Start text higher in the header
+    $this->SetFont('Arial', 'B', 16); // Slightly larger font
+    $this->Cell(0, 6, 'MICROFINANCE SYSTEM', 0, 1, 'C');
+    
+    // Official Payment Receipt text in italic exactly as shown
+    $this->SetFont('Arial', 'I', 9); // Slightly larger italic font
+    $this->Cell(0, 5, 'Official Payment Receipt', 0, 1, 'C');
+    
+    // Location information - exactly as in image
+    $this->SetFont('Arial', 'I', 9); // Match font with receipt text
+    $this->Cell(0, 5, 'Location: Mianzini, Arusha', 0, 1, 'C');
+    
+    // No receipt number in the header as per image
+    
+    // Reset text color for rest of document
+    $this->SetTextColor(0, 0, 0);
+    $this->Ln(5); // Larger space after header
     }
     
     function Footer() {
-        // Position at 15 mm from bottom
-        $this->SetY(-15);
-        // Colored footer background
-        $this->SetFillColor(227, 242, 253); // Very light blue background (#e3f2fd)
-        $this->Rect(0, $this->GetY(), 80, 15, 'F');
-        // Footer text
-        $this->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
-        $this->SetFont('Arial', 'B', 6);
-        $this->Cell(80, 4, 'Thank you for choosing us!', 0, 1, 'C');
+        // Position 15mm from bottom
+        $this->SetY(-15); 
+        
+        // Decorative line
+        $this->SetDrawColor(40, 60, 90);
+        $this->Line(10, $this->GetY(), 70, $this->GetY());
+        $this->Ln(1);
+        
+        // Thank you message
+        $this->SetFont('Arial', 'I', 7);
+        $this->SetTextColor(40, 60, 90); // Match header color
+        $this->Cell(0, 4, 'Thank you for your payment', 0, 1, 'C');
+        
+        // Page number
+        $this->SetFont('Arial', '', 6);
+        $this->Cell(0, 3, 'Page '.$this->PageNo(), 0, 1, 'C');
+        
+        // Disclaimer with better styling
         $this->SetFont('Arial', '', 5);
-        $this->Cell(80, 3, 'This is an official receipt from Loan Institution', 0, 1, 'C');
-        $this->Cell(80, 3, date('d/m/Y H:i:s'), 0, 0, 'C');
-        // Reset text color
-        $this->SetTextColor(0, 0, 0);
+        $this->SetTextColor(80, 80, 80); // Dark gray
+        $this->MultiCell(0, 3, 'This is an official payment receipt. Please retain for your records.', 0, 'C');
     }
 }
 
@@ -167,33 +179,26 @@ $pdf = new ReceiptPDF('P', 'mm', array(80, 190));
 $pdf->AddPage();
 $pdf->SetAutoPageBreak(true, 15); // Margin for footer
 
-// Receipt Details with modern blue theme
-$pdf->SetFillColor(25, 118, 210); // Nice blue background (#1976d2)
-$pdf->SetTextColor(255, 255, 255); // White text
-$pdf->SetFont('Arial', 'B', 11);
-$pdf->Cell(0, 7, 'PAYMENT RECEIPT', 0, 1, 'C', true);
-$pdf->SetTextColor(0, 0, 0); // Reset text color
-
-// Receipt number and date with clean, modern look
-$pdf->SetFont('Arial', '', 8);
-$pdf->SetDrawColor(187, 222, 251); // Light blue borders (#bbdefb)
-
-// Receipt number with clean styling
-$pdf->Cell(25, 5, 'Receipt #:', 'TB', 0, 'L', false);
+// Receipt Details with enhanced visual appeal
+$pdf->SetFillColor(245, 247, 250); // Very light blue-gray for subtle elegance
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 8);
-$pdf->Cell(0, 5, $payment['receipt_number'], 'TB', 1, 'L');
+$pdf->Cell(0, 5, 'RECEIPT: ' . $payment['receipt_number'], 0, 1, 'C');
 
-// Date with clean styling
-$pdf->SetFont('Arial', '', 8);
-$pdf->Cell(25, 5, 'Date:', 'TB', 0, 'L', false);
-$pdf->SetFont('Arial', 'B', 8);
-$pdf->Cell(0, 5, date('d/m/Y H:i', strtotime($payment['payment_date'])), 'TB', 1, 'L');
+// Date with matching style
+$pdf->SetFont('Arial', '', 7);
+$pdf->Cell(0, 3, date('F j, Y h:i A', strtotime($payment['payment_date'])), 0, 1, 'C');
+$pdf->Ln(1);
+
+// Amount in big clear font with black text
+$pdf->SetFont('Arial', 'B', 12);
+$pdf->Cell(0, 7, 'TSH ' . number_format($payment['payment_amount'], 2), 0, 1, 'C');
 $pdf->Ln(2);
 
-// Client Details with blue accent theme
-$pdf->SetDrawColor(25, 118, 210); // Nice blue border (#1976d2)
-$pdf->SetFillColor(33, 150, 243); // Lighter blue (#2196f3)
-$pdf->SetTextColor(255, 255, 255); // White text for header
+// Client Details with black and white theme
+$pdf->SetDrawColor(0, 0, 0); // Black line
+$pdf->SetFillColor(40, 60, 90); // Dark blue header to match design
+$pdf->SetTextColor(255, 255, 255); // White text
 $pdf->SetFont('Arial', 'B', 9);
 $pdf->Cell(0, 5, 'CLIENT DETAILS', 1, 1, 'C', true);
 
@@ -201,8 +206,8 @@ $pdf->Cell(0, 5, 'CLIENT DETAILS', 1, 1, 'C', true);
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetFont('Arial', '', 8);
 
-// Modern table style without alternating colors
-$pdf->SetDrawColor(187, 222, 251); // Light blue borders (#bbdefb)
+// Simple black and white table style
+$pdf->SetDrawColor(0, 0, 0); // Black borders
 
 // Client name with consistent styling
 $pdf->Cell(20, 5, 'Name:', 'TB', 0, 'L', false);
@@ -216,9 +221,9 @@ $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, $payment['phoneNumber'], 'TB', 1, 'L');
 $pdf->Ln(2);
 
-// Payment Details with matching blue theme
-$pdf->SetFillColor(33, 150, 243); // Lighter blue (#2196f3)
-$pdf->SetTextColor(255, 255, 255); // White text for header
+// Payment Details with matching black and white theme
+$pdf->SetFillColor(40, 60, 90); // Dark blue header to match design
+$pdf->SetTextColor(255, 255, 255); // White text
 $pdf->SetFont('Arial', 'B', 9);
 $pdf->Cell(0, 5, 'PAYMENT DETAILS', 1, 1, 'C', true);
 
@@ -227,14 +232,12 @@ $pdf->SetTextColor(0, 0, 0);
 $pdf->SetFont('Arial', '', 8);
 
 // Modern clean table style
-$pdf->SetDrawColor(187, 222, 251); // Light blue borders (#bbdefb)
+$pdf->SetDrawColor(0, 0, 0); // Black borders
 
-// Amount paid with attractive blue color
+// Amount paid with attractive black color
 $pdf->Cell(25, 5, 'Amount Paid:', 'TB', 0, 'L', false);
 $pdf->SetFont('Arial', 'B', 8);
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
 $pdf->Cell(0, 5, 'TSH ' . number_format($payment['payment_amount'], 2), 'TB', 1, 'L');
-$pdf->SetTextColor(0, 0, 0); // Reset to black
 
 // Payment method
 $pdf->SetFont('Arial', '', 8);
@@ -249,24 +252,26 @@ $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, !empty($payment['loan_registrar']) ? $payment['loan_registrar'] : 'Not Available', 'TB', 1, 'L');
 $pdf->Ln(2);
 
-// Loan Status with matching blue theme
-$pdf->SetFillColor(33, 150, 243); // Lighter blue (#2196f3)
-$pdf->SetTextColor(255, 255, 255); // White text for header
+// Loan Status with black and white theme
+$pdf->SetDrawColor(0, 0, 0); // Black line
+$pdf->SetFillColor(40, 60, 90); // Dark blue header to match design
+$pdf->SetTextColor(255, 255, 255); // White text
 $pdf->SetFont('Arial', 'B', 9);
 $pdf->Cell(0, 5, 'LOAN STATUS', 1, 1, 'C', true);
 $pdf->SetTextColor(0, 0, 0); // Reset text color
 $pdf->SetFont('Arial', '', 8);
 
-// Modern style for loan status with clean design
+// Enhanced style for loan status with professional design
+$pdf->SetDrawColor(100, 120, 150); // Soft blue-gray borders
 $pdf->SetDrawColor(187, 222, 251); // Light blue borders (#bbdefb)
 
 // Total loan amount (after interest calculation)
 $pdf->SetFont('Arial', '', 8);
 $pdf->Cell(25, 5, 'Total Loan:', 'TB', 0, 'L', false);
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, 'TSH ' . number_format($payment['total_repayment'], 2), 'TB', 1, 'L');
-$pdf->SetTextColor(0, 0, 0); // Reset to black
+// Text color already set to black
 
 // Calculate days paid and daily amount - using client_id from the payment record
 $client_id = $payment['client_id']; // Make sure we have the client_id from the payment
@@ -283,54 +288,54 @@ $daily_total = $days_paid * $payment['daily_payment'];
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetFont('Arial', '', 8);
 $pdf->Cell(25, 5, 'Daily Payment:', 'TB', 0, 'L', false);
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, 'TSH ' . number_format($payment['daily_payment'], 2) . ' x ' . $days_paid . ' days', 'TB', 1, 'L');
-$pdf->SetTextColor(0, 0, 0); // Reset to black
+// Text color already set to black
 
 // Amount paid so far
 $pdf->SetFont('Arial', '', 8);
 $pdf->Cell(25, 5, 'Total Paid:', 'TB', 0, 'L', false);
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, 'TSH ' . number_format($payment['total_paid'], 2), 'TB', 1, 'L');
-$pdf->SetTextColor(0, 0, 0); // Reset to black
+// Text color already set to black
 
 // Remaining balance/debt with special styling
 $pdf->SetFont('Arial', '', 8);
 $pdf->Cell(25, 5, 'Remaining Debt:', 'TB', 0, 'L', false);
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 8);
 $pdf->Cell(0, 5, 'TSH ' . number_format($payment['total_repayment'] - $payment['total_paid'], 2), 'TB', 1, 'L');
-$pdf->SetTextColor(0, 0, 0); // Reset to black
+// Text color already set to black
 $pdf->SetFont('Arial', '', 8); // Reset font
 $pdf->Ln(2);
 
-// Amount in Words with styled blue box
-$pdf->SetFillColor(33, 150, 243); // Lighter blue (#2196f3)
+// Amount in Words with elegant header box
+$pdf->SetFillColor(40, 60, 90); // Dark blue to match design
 $pdf->SetTextColor(255, 255, 255); // White text
 $pdf->SetFont('Arial', 'B', 7);
 $pdf->Cell(0, 4, 'AMOUNT PAID IN WORDS', 1, 1, 'C', true);
 // Reset colors for content
-$pdf->SetTextColor(25, 118, 210); // Nice blue text (#1976d2)
-$pdf->SetFillColor(227, 242, 253); // Very light blue background (#e3f2fd)
+$pdf->SetTextColor(50, 50, 50); // Dark gray text for better readability
+$pdf->SetFillColor(240, 245, 250); // Very light blue background
 $pdf->SetFont('Arial', 'I', 7);
 $pdf->MultiCell(0, 5, ucfirst(numberToWords($payment['payment_amount'])) . ' Tanzanian Shillings Only', 1, 'L', true);
-$pdf->SetTextColor(0, 0, 0); // Reset to black
+$pdf->SetTextColor(0, 0, 0); // Ensure black text
 $pdf->Ln(3);
 
-// Modern signature section with blue accents
-$pdf->SetDrawColor(187, 222, 251); // Light blue borders (#bbdefb)
+// Signature section with elegant styling
+$pdf->SetDrawColor(100, 120, 150); // Soft blue-gray borders
 
 // Section header for signatures
-$pdf->SetFillColor(33, 150, 243); // Lighter blue (#2196f3)
+$pdf->SetFillColor(40, 60, 90); // Dark blue to match design
 $pdf->SetTextColor(255, 255, 255); // White text
 $pdf->SetFont('Arial', 'B', 7);
 $pdf->Cell(0, 4, 'SIGNATURES', 1, 1, 'C', true);
-$pdf->SetTextColor(0, 0, 0); // Reset text color
+$pdf->SetTextColor(50, 50, 50); // Reset to dark gray text
 
-// Create stylish signature boxes side by side
-$pdf->SetFillColor(250, 250, 255); // Very light blue
+// Create professional signature boxes side by side
+$pdf->SetFillColor(245, 247, 250); // Very light blue-gray
 $leftX = 5;
 $rightX = 45;
 $boxWidth = 30;
@@ -348,8 +353,8 @@ $pdf->Cell($boxWidth, $boxHeight, '', 1, 1, 'C', true);
 // Add signature line
 $pdf->Line($rightX + 5, $pdf->GetY() - 5, $rightX + $boxWidth - 5, $pdf->GetY() - 5);
 
-// Signature labels with blue text
-$pdf->SetTextColor(50, 50, 120); // Dark blue text
+// Signature labels with black text
+$pdf->SetTextColor(0, 0, 0); // Black text
 $pdf->SetFont('Arial', 'B', 6);
 $pdf->SetX($leftX);
 $pdf->Cell($boxWidth, 3, 'Registrar Signature', 0, 0, 'C');

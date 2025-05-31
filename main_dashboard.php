@@ -1020,7 +1020,7 @@ if (mysqli_num_rows($result) > 0) {
                 <div class="form-group">
                     <label for="new_password">New Password</label>
                     <input type="password" id="new_password" name="new_password" required>
-                    <div class="password-requirements">Password must be at least 8 characters long</div>
+                    <div class="password-requirements">Password must be Strong.</div>
                 </div>
                 <div class="form-group">
                     <label for="confirm_password">Confirm New Password</label>

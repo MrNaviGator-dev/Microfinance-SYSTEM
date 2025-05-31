@@ -76,79 +76,7 @@ if (isset($_POST['search'])) {
     }
 }
 
-// Handle Payment
-if (isset($_POST['make_payment'])) {
-    $client_id = intval($_POST['client_id']); 
-    $amount = floatval($_POST['amount']); 
-    $payment_date = date('Y-m-d H:i:s');
-    $today_date = date('Y-m-d');
-    
-    // Check if payment already exists for this date
-    $check_query = "SELECT COUNT(*) as payment_count FROM payments 
-                    WHERE client_id = ? AND DATE(payment_date) = ?";
-    $check_stmt = mysqli_prepare($conn, $check_query);
-    if (!$check_stmt) {
-        die('Error preparing statement: ' . mysqli_error($conn));
-    }
-    
-    mysqli_stmt_bind_param($check_stmt, 'is', $client_id, $today_date);
-    if (!mysqli_stmt_execute($check_stmt)) {
-        die('Error executing statement: ' . mysqli_stmt_error($check_stmt));
-    }
-    
-    $result = mysqli_stmt_get_result($check_stmt);
-    $row = mysqli_fetch_assoc($result);
-    
-    if ($row['payment_count'] > 0) {
-        $error_message = "Payment for today's date (" . date('d/m/Y') . ") already exists. Please wait until tomorrow to make another payment.";
-    } else {
-        mysqli_begin_transaction($conn);
-    
-    try {
-        // Generate receipt number (format: RCP-YYYYMMDD-XXXX)
-        $date_part = date('Ymd');
-        $query = "SELECT MAX(CAST(SUBSTRING_INDEX(receipt_number, '-', -1) AS UNSIGNED)) as last_num 
-                 FROM payments 
-                 WHERE receipt_number LIKE 'RCP-$date_part-%'";
-        $result = mysqli_query($conn, $query);
-        if (!$result) {
-            throw new Exception("Error checking receipt numbers: " . mysqli_error($conn));
-        }
-        
-        $row = mysqli_fetch_assoc($result);
-        $last_num = $row['last_num'] ?? 0;
-        $next_num = str_pad($last_num + 1, 4, '0', STR_PAD_LEFT);
-        $receipt_number = "RCP-$date_part-$next_num";
-        
-        $insert_query = "INSERT INTO payments (client_id, amount, payment_date, receipt_number, team_member_id, payment_method) 
-                         VALUES (?, ?, ?, ?, ?, 'Cash')";
-        $stmt = mysqli_prepare($conn, $insert_query);
-        if (!$stmt) {
-            throw new Exception("Error preparing payment insert: " . mysqli_error($conn));
-        }
-        
-        mysqli_stmt_bind_param($stmt, 'idssi', $client_id, $amount, $payment_date, $receipt_number, $worker_id);
-        if (!mysqli_stmt_execute($stmt)) {
-            throw new Exception("Error inserting payment: " . mysqli_stmt_error($stmt));
-        }
-        
-        $payment_id = mysqli_insert_id($conn);
-        if (!$payment_id) {
-            throw new Exception("Error: Payment was not inserted properly");
-        }
-        
-        mysqli_commit($conn);
-        $_SESSION['last_payment_id'] = $payment_id;
-        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number . 
-            " <a href='generate_receipt.php?payment_id=" . $payment_id . "' target='_blank' class='btn-receipt' style='margin-left: 10px;'>
-                <i class='fas fa-print'></i> Print Receipt
-            </a>";
-    } catch (Exception $e) {
-        mysqli_rollback($conn);
-        $error_message = "Error processing payment: " . $e->getMessage();
-    }
-    }
-}
+// Payment processing functionality has been removed - admins can only view payment history
 ?>
 
 <!DOCTYPE html>
@@ -156,7 +84,7 @@ if (isset($_POST['make_payment'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Schedule</title>
+    <title>Payment History Overview</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         * {
@@ -173,7 +101,7 @@ if (isset($_POST['make_payment'])) {
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -318,6 +246,16 @@ if (isset($_POST['make_payment'])) {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             border: 1px solid rgba(0, 0, 0, 0.05);
         }
+        
+        .results-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
 
         .search-form {
             display: flex;
@@ -390,7 +328,7 @@ if (isset($_POST['make_payment'])) {
 
         table {
             width: 100%;
-            min-width: 1200px;
+            min-width: 1100px;
             border-collapse: separate;
             border-spacing: 0 0.75rem;
             margin: 0;
@@ -409,9 +347,13 @@ if (isset($_POST['make_payment'])) {
             background: transparent;
         }
 
-        td {
-            padding: 1.25rem 1.5rem;
+        td, th {
+            padding: 1rem;
             text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
             background: white;
             position: relative;
         }
@@ -435,19 +377,26 @@ if (isset($_POST['make_payment'])) {
             transform: translateY(-1px);
         }
 
-        td:nth-child(1) { width: 40px; }   /* ID */
-        td:nth-child(2) { width: 120px; }  /* First Name */
-        td:nth-child(3) { width: 120px; }  /* Last Name */
-        td:nth-child(4) { width: 120px; }  /* Phone */
-        td:nth-child(5) { width: 100px; }  /* Amount */
-        td:nth-child(6) { width: 100px; }  /* Total */
-        td:nth-child(7) { width: 100px; }  /* Daily */
-        td:nth-child(8) { width: 100px; }  /* Status */
-        td:nth-child(9) { width: 200px; }  /* Actions */
+        td:nth-child(1) { width: 150px; }  /* Name */
+        td:nth-child(2) { width: 120px; }  /* Phone */
+        td:nth-child(3) { width: 130px; }  /* Amount */
+        td:nth-child(4) { width: 130px; }  /* Total */
+        td:nth-child(5) { width: 130px; }  /* Paid */
+        td:nth-child(6) { width: 130px; }  /* Remaining */
+        td:nth-child(7) { width: 120px; }  /* Daily */
+        td:nth-child(8) { width: 120px; }  /* Status */
+        td:nth-child(9) { width: 120px; }  /* Actions */
 
         td.amount, td.total, td.daily {
             text-align: right;
+        }
+        
+        /* Money formatting for all currency cells to prevent wrapping */
+        td:nth-child(3), td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(7) {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
             font-family: monospace;
+            font-size: 0.9rem;
         }
 
         th {
@@ -671,7 +620,7 @@ if (isset($_POST['make_payment'])) {
         <div class="dashboard-header">
             <div class="header-content">
                 <div>
-                    <div class="welcome-text">Payment Schedule</div>
+                    <div class="welcome-text">Payment History Overview</div>
                     <div class="date-text">
                         <i class="fas fa-calendar-alt"></i>
                         <?php echo date('l, d M Y'); ?>
@@ -727,7 +676,7 @@ if (isset($_POST['make_payment'])) {
                             <th>Remaining</th>
                             <th>Daily Payment</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            <th>View Details</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -735,11 +684,11 @@ if (isset($_POST['make_payment'])) {
                         <tr>
                             <td><?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?></td>
                             <td><?php echo htmlspecialchars($client['phoneNumber']); ?></td>
-                            <td class="amount">TSH <?php echo number_format($client['amount'], 2); ?></td>
-                            <td class="total">TSH <?php echo number_format($client['total_repayment'], 2); ?></td>
-                            <td>TSH <?php echo number_format($client['amount_paid'], 2); ?></td>
-                            <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 2); ?></td>
-                            <td class="daily">TSH <?php echo number_format($client['daily_payment'], 2); ?></td>
+                            <td class="amount">TSH <?php echo number_format($client['amount'], 0); ?></td>
+                            <td class="total">TSH <?php echo number_format($client['total_repayment'], 0); ?></td>
+                            <td>TSH <?php echo number_format($client['amount_paid'], 0); ?></td>
+                            <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 0); ?></td>
+                            <td class="daily">TSH <?php echo number_format($client['daily_payment'], 0); ?></td>
                             <td>
                                 <?php if ($client['amount_paid'] >= $client['total_repayment']): ?>
                                     <span class="status-badge status-paid">Fully Paid</span>
@@ -751,16 +700,6 @@ if (isset($_POST['make_payment'])) {
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <?php if (!$client['paid_today'] && $client['amount_paid'] < $client['total_repayment']): ?>
-                                        <form method="POST" action="" style="display: inline;" onsubmit="return confirmPayment(<?php echo htmlspecialchars($client['daily_payment']); ?>)">
-                                            <input type="hidden" name="client_id" value="<?php echo $client['Id']; ?>">
-                                            <input type="hidden" name="amount" value="<?php echo $client['daily_payment']; ?>">
-                                            <button type="submit" name="make_payment" class="pay-button">
-                                                <i class="fas fa-money-bill-wave"></i>
-                                                <span>Make Payment</span>
-                                            </button>
-                                        </form>
-                                    <?php endif; ?>
                                     <a href="payment_history_new.php?client_id=<?php echo $client['Id']; ?>" class="history-button">
                                         <i class="fas fa-history"></i>
                                         View History
@@ -785,9 +724,7 @@ if (isset($_POST['make_payment'])) {
             return true;
         }
 
-        function confirmPayment(amount) {
-            return confirm('You are paying TSH ' + amount.toLocaleString() + ' according to the daily payment schedule.\n\nIs this OK?');
-        }
+        // Payment functionality has been removed - admin view only
     </script>
 </body>
 </html>

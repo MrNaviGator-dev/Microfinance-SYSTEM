@@ -83,27 +83,46 @@ if (!$payment_result) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment History</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
         }
         
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f8fafc;
+            background-color: #f5f7fa;
             min-height: 100vh;
+            color: #334155;
+            line-height: 1.5;
         }
 
         .page-header {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
             color: white;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 10% 0%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+            pointer-events: none;
         }
 
         .header-content {
@@ -144,49 +163,52 @@ if (!$payment_result) {
         .info-item {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            padding: 1.25rem;
+            gap: 0.3rem;
+            padding: 1rem;
             border-radius: 12px;
             background: white;
-            border: 1px solid #e2e8f0;
-            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
         }
 
         .info-item:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .info-item.loan-amount {
             background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
-            border-color: #bfdbfe;
+            border-left: 3px solid #3b82f6;
         }
 
         .info-item.total-paid {
             background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
-            border-color: #bbf7d0;
+            border-left: 3px solid #22c55e;
         }
 
         .info-item.remaining-balance {
             background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
-            border-color: #fde68a;
+            border-left: 3px solid #f59e0b;
         }
 
         .info-item.active-days {
             background: linear-gradient(135deg, #e0e7ff 0%, #eef2ff 100%);
-            border-color: #c7d2fe;
+            border-left: 3px solid #6366f1;
         }
 
         .info-item.remaining-days {
             background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
-            border-color: #fecaca;
+            border-left: 3px solid #ef4444;
         }
 
         .progress-section {
             background: white;
-            padding: 1.5rem;
+            padding: 1rem;
             border-radius: 12px;
-            margin-bottom: 2rem;
-            border: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
 
         .progress-header {
@@ -208,35 +230,54 @@ if (!$payment_result) {
 
         .progress-bar {
             width: 100%;
-            height: 8px;
+            height: 10px;
             background-color: #e2e8f0;
-            border-radius: 4px;
+            border-radius: 10px;
             overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
         }
 
         .progress {
             height: 100%;
             background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
-            border-radius: 4px;
+            border-radius: 10px;
             transition: width 0.5s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
         }
 
         .payment-history {
             background: white;
-            padding: 1.5rem;
+            padding: 1rem;
             border-radius: 12px;
-            border: 1px solid #e2e8f0;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
 
         .info-label {
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
         }
 
         .info-value {
-            font-size: 1.25rem;
-            font-weight: 600;
+            font-size: 1.1rem;
+            font-weight: 700;
             color: #1e293b;
+            line-height: 1.2;
         }
 
         .section-title {
@@ -256,26 +297,41 @@ if (!$payment_result) {
         table {
             width: 100%;
             border-collapse: separate;
-            border-spacing: 0;
+            border-spacing: 0 8px;
             margin-top: 1rem;
         }
 
         th, td {
-            padding: 1rem;
+            padding: 0.8rem 1rem;
             text-align: left;
+            font-size: 0.9rem;
         }
 
         th {
-            background-color: #f8fafc;
-            color: #64748b;
+            background-color: #f1f5f9;
+            color: #475569;
             font-weight: 600;
             font-size: 0.875rem;
-            border-bottom: 1px solid #e2e8f0;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         td {
-            border-bottom: 1px solid #e2e8f0;
-            color: #1e293b;
+            background-color: white;
+            color: #334155;
+            border: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+        
+        tr td:first-child {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+        
+        tr td:last-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
         }
 
         .date-cell {
@@ -292,22 +348,23 @@ if (!$payment_result) {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            background-color: #3b82f6;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.15);
             color: white;
-            border-radius: 50px;
-            font-size: 15px;
+            border-radius: 8px;
+            text-decoration: none;
             transition: all 0.3s ease;
-            font-weight: 600;
-            border: none;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 500;
         }
 
         .back-button:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: rgba(255, 255, 255, 0.25);
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-            color: white;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
         }
 
         .back-button i {
@@ -322,23 +379,24 @@ if (!$payment_result) {
         .btn-receipt {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background-color: #f8fafc;
-            color: #3b82f6;
-            border: 1px solid #bfdbfe;
+            gap: 0.4rem;
+            padding: 0.45rem 0.9rem;
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: none;
             border-radius: 8px;
-            transition: all 0.3s ease;
-            font-size: 0.875rem;
             text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.15);
         }
 
         .btn-receipt:hover {
-            background-color: #1d4ed8;
+            background-color: #2563eb;
             color: white;
-            text-decoration: none;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.25);
         }
     </style>
 </head>
@@ -346,7 +404,7 @@ if (!$payment_result) {
     <div class="page-header">
         <div class="header-content">
             <div class="breadcrumb">
-                <a href="payment_schedule1.php" class="back-button"><i class="fas fa-chevron-left"></i> Back to Payment Schedule</a>
+                <a href="payment_schedule1.php" class="back-button"><i class="fas fa-chevron-left"></i> Back to Payment History Overview</a>
                 <i class="fas fa-chevron-right"></i>
                 <span>Payment History</span>
             </div>

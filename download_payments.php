@@ -1,7 +1,14 @@
 <?php
 session_start();
 require_once 'connect.php';
-require 'vendor/autoload.php'; // For TCPDF and PhpSpreadsheet
+// Check if TCPDF is available via different paths
+if (file_exists('vendor/autoload.php')) {
+    require 'vendor/autoload.php'; // For TCPDF and PhpSpreadsheet
+} elseif (file_exists('tcpdf/tcpdf.php')) {
+    require_once('tcpdf/tcpdf.php');
+} elseif (file_exists('admin/tcpdf/tcpdf.php')) {
+    require_once('admin/tcpdf/tcpdf.php');
+}
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -21,8 +28,8 @@ if (!isset($_GET['client_id'])) {
 
 $client_id = $_GET['client_id'];
 
-// Get client details
-$client_query = "SELECT fname, surname FROM clients1 WHERE Id = ?";
+// Get client details - updated to include phone number
+$client_query = "SELECT fname, surname, phoneNumber FROM clients1 WHERE Id = ?";
 $stmt = mysqli_prepare($conn, $client_query);
 mysqli_stmt_bind_param($stmt, 'i', $client_id);
 mysqli_stmt_execute($stmt);
@@ -77,59 +84,281 @@ if ($format === 'pdf') {
     // Remove default header/footer
     $pdf->setPrintHeader(false);
     $pdf->setPrintFooter(false);
-
-    // Set margins
-    $pdf->SetMargins(15, 15, 15);
-
+    
+    // Set margins - reduced for compact layout
+    $pdf->SetMargins(7, 7, 7);
+    
     // Add a page
     $pdf->AddPage();
+    
+    // Disable auto page break
+    $pdf->SetAutoPageBreak(true, 10);
 
-    // Set font
-    $pdf->SetFont('helvetica', '', 12);
-
-    // Title
-    $pdf->SetFont('helvetica', 'B', 16);
-    $pdf->Cell(0, 10, 'Payment History', 0, 1, 'C');
-    $pdf->Ln(5);
-
-    // Client and Loan Information
-    $pdf->SetFont('helvetica', 'B', 12);
-    $pdf->Cell(0, 8, 'Client Information:', 0, 1);
-    $pdf->SetFont('helvetica', '', 12);
-    $pdf->Cell(0, 8, 'Name: ' . $client['fname'] . ' ' . $client['surname'], 0, 1);
-    $pdf->Cell(0, 8, 'Loan Amount: TSH ' . number_format($loan['amount'], 2), 0, 1);
-    $pdf->Cell(0, 8, 'Daily Payment: TSH ' . number_format($loan['daily_payment'], 2), 0, 1);
-    $pdf->Cell(0, 8, 'Loan Date: ' . date('d/m/Y', strtotime($loan['application_date'])), 0, 1);
-    $pdf->Cell(0, 8, 'Total Repayment: TSH ' . number_format($loan['total_repayment'], 2), 0, 1);
-    $pdf->Ln(5);
-
-    // Payments Table Header
-    $pdf->SetFont('helvetica', 'B', 12);
-    $pdf->SetFillColor(240, 240, 240);
-    $pdf->Cell(45, 8, 'Payment Date', 1, 0, 'C', true);
-    $pdf->Cell(45, 8, 'Amount (TSH)', 1, 0, 'C', true);
-    $pdf->Cell(45, 8, 'Method', 1, 0, 'C', true);
-    $pdf->Cell(45, 8, 'Balance (TSH)', 1, 1, 'C', true);
-
-    // Payments Table Content
-    $pdf->SetFont('helvetica', '', 12);
-    foreach ($payments as $payment) {
-        $pdf->Cell(45, 8, $payment['date'], 1, 0, 'C');
-        $pdf->Cell(45, 8, number_format($payment['amount'], 2), 1, 0, 'R');
-        $pdf->Cell(45, 8, $payment['method'], 1, 0, 'C');
-        $pdf->Cell(45, 8, number_format($payment['remaining'], 2), 1, 1, 'R');
+    // Define colors
+    $mainBlue = array(40, 60, 90); // Dark blue
+    $lightBlue = array(230, 240, 250); // Light blue
+    $accentBlue = array(70, 130, 180); // Steel blue
+    $textDark = array(50, 50, 50); // Dark text
+    $textGrey = array(100, 100, 100); // Grey text
+    
+    // HEADER - Dark blue bar - reduced height
+    $pdf->SetFillColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->Rect(0, 0, $pdf->getPageWidth(), 20, 'F');
+    
+    // Header Title - adjusted position for smaller header
+    $pdf->SetFont('helvetica', 'B', 16); // Smaller font size
+    $pdf->SetTextColor(255, 255, 255);
+    $pdf->SetXY(10, 7); // Higher position
+    $pdf->Cell(100, 6, 'PAYMENT HISTORY', 0, 0, 'L');
+    
+    // Header details - consolidated and adjusted position
+    $pdf->SetFont('helvetica', '', 8); // Smaller font
+    $pdf->SetXY($pdf->GetPageWidth() - 70, 5);
+    $pdf->Cell(60, 4, 'Date: ' . date('d/m/Y'), 0, 1, 'R');
+    $pdf->SetXY($pdf->GetPageWidth() - 70, 9);
+    $pdf->Cell(60, 4, 'Ref: ' . strtoupper(substr(md5($client['Id'].time()), 0, 8)), 0, 1, 'R');
+    $pdf->SetXY($pdf->GetPageWidth() - 70, 13);
+    $pdf->Cell(60, 4, 'Generated: ' . date('H:i:s'), 0, 1, 'R');
+    
+    // Reset color for main content
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    
+    // CLIENT CARD - reduced height
+    $pdf->SetY(25); // Moved up to save space
+    $pdf->SetFillColor($lightBlue[0], $lightBlue[1], $lightBlue[2]);
+    $pdf->RoundedRect(10, 25, $pdf->getPageWidth() - 20, 30, 2, '1111', 'F'); // Reduced height
+    
+    // Client Info Title - adjusted position
+    $pdf->SetFont('helvetica', 'B', 10); // Smaller font
+    $pdf->SetTextColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->SetXY(15, 27);
+    $pdf->Cell(100, 5, 'CLIENT INFORMATION', 0, 1);
+    
+    // Client Info content - 2 columns - adjusted positions and smaller fonts
+    $pdf->SetFont('helvetica', '', 9); // Smaller font
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    
+    // Column 1 - moved up
+    $pdf->SetXY(15, 33);
+    $pdf->Cell(25, 5, 'Client Name:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(80, 5, $client['fname'] . ' ' . $client['surname'], 0, 1);
+    
+    $pdf->SetXY(15, 38);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(25, 5, 'Phone Number:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(80, 5, $client['phoneNumber'], 0, 1);
+    
+    // Column 2 - moved up
+    $pdf->SetXY(120, 33);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(25, 5, 'Loan Date:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(50, 5, date('d/m/Y', strtotime($loan['application_date'])), 0, 1);
+    
+    $pdf->SetXY(120, 38);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(25, 5, 'Status:', 0, 0);
+    $pdf->SetTextColor(0, 128, 0);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(50, 5, 'Active', 0, 1);
+    
+    // LOAN DETAILS CARD - moved up and reduced height
+    $pdf->SetY(60);
+    $pdf->SetFillColor($lightBlue[0], $lightBlue[1], $lightBlue[2]);
+    $pdf->RoundedRect(10, 60, $pdf->getPageWidth() - 20, 35, 2, '1111', 'F');
+    
+    // Loan Details Title - adjusted position
+    $pdf->SetFont('helvetica', 'B', 10); // Smaller font
+    $pdf->SetTextColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->SetXY(15, 62);
+    $pdf->Cell(100, 5, 'LOAN DETAILS', 0, 1);
+    
+    // Loan Info - 2 columns - adjusted positions and smaller fonts
+    $pdf->SetFont('helvetica', '', 9); // Smaller font
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    
+    // Column 1
+    $pdf->SetXY(15, 68);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(40, 5, 'Loan Amount:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(60, 5, 'TSH ' . number_format($loan['amount'], 2), 0, 1);
+    
+    $pdf->SetXY(15, 73);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(40, 5, 'Daily Payment:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(60, 5, 'TSH ' . number_format($loan['daily_payment'], 2), 0, 1);
+    
+    $pdf->SetXY(15, 78);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(40, 5, 'Total Repayment:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(60, 5, 'TSH ' . number_format($loan['total_repayment'], 2), 0, 1);
+    
+    // Column 2
+    $pdf->SetXY(120, 68);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(30, 5, 'Total Paid:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(40, 5, 'TSH ' . number_format($total_paid, 2), 0, 1);
+    
+    $pdf->SetXY(120, 73);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(30, 5, 'Remaining:', 0, 0);
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(40, 5, 'TSH ' . number_format($loan['total_repayment'] - $total_paid, 2), 0, 1);
+    
+    // Progress calculation
+    $progress = min(100, round(($total_paid / $loan['total_repayment']) * 100));
+    
+    // Progress text
+    $pdf->SetXY(120, 78);
+    $pdf->SetTextColor($textGrey[0], $textGrey[1], $textGrey[2]);
+    $pdf->SetFont('helvetica', '', 9);
+    $pdf->Cell(30, 5, 'Progress:', 0, 0);
+    $pdf->SetTextColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->Cell(40, 5, $progress . '%', 0, 1);
+    
+    // Progress bar background - moved up
+    $barWidth = 120;
+    $barHeight = 5; // Reduced height
+    $pdf->SetY(85);
+    $pdf->SetX(40);
+    $pdf->SetFillColor(230, 230, 230);
+    $pdf->RoundedRect(40, 85, $barWidth, $barHeight, 2, '1111', 'F');
+    
+    // Progress bar fill
+    if ($progress > 0) {
+        $fillWidth = ($progress / 100) * $barWidth;
+        $pdf->SetFillColor($accentBlue[0], $accentBlue[1], $accentBlue[2]);
+        $pdf->RoundedRect(40, 85, $fillWidth, $barHeight, 2, '1111', 'F');
     }
+    
+    // PAYMENT HISTORY TITLE - moved up
+    $pdf->SetY(95);
+    $pdf->SetFont('helvetica', 'B', 10);
+    $pdf->SetTextColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->Cell(0, 5, 'PAYMENT TRANSACTIONS', 0, 1, 'C');
+    $pdf->Ln(1);
 
-    // Summary
+    // Payments Table - Full width with modern styling
+    $tbl_width = $pdf->getPageWidth() - 20;
+    $pdf->SetX(10);
+    
+    // Column widths - adjusted for space efficiency
+    $col_date = $tbl_width * 0.25;
+    $col_amount = $tbl_width * 0.25;
+    $col_method = $tbl_width * 0.25;
+    $col_balance = $tbl_width * 0.25;
+    
+    // Header - Dark blue header - reduced height
+    $pdf->SetFillColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->SetTextColor(255, 255, 255);
+    $pdf->SetFont('helvetica', 'B', 8); // Smaller font
+    
+    $pdf->Cell($col_date, 6, 'Payment Date', 1, 0, 'C', true); // Reduced height
+    $pdf->Cell($col_amount, 6, 'Amount (TSH)', 1, 0, 'C', true);
+    $pdf->Cell($col_method, 6, 'Method', 1, 0, 'C', true);
+    $pdf->Cell($col_balance, 6, 'Balance (TSH)', 1, 1, 'C', true);
+    
+    // Reset text color for content
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', '', 8); // Smaller font
+    
+    // Alternate row colors with more compact rows
+    $row_count = 0;
+    foreach ($payments as $payment) {
+        // Alternate background colors
+        if ($row_count % 2 == 0) {
+            $pdf->SetFillColor(255, 255, 255); // White
+        } else {
+            $pdf->SetFillColor($lightBlue[0], $lightBlue[1], $lightBlue[2]); // Light blue
+        }
+        
+        $pdf->SetX(10);
+        $pdf->Cell($col_date, 5, $payment['date'], 1, 0, 'C', true); // Reduced height
+        $pdf->Cell($col_amount, 5, number_format($payment['amount'], 2), 1, 0, 'R', true);
+        $pdf->Cell($col_method, 5, $payment['method'], 1, 0, 'C', true);
+        $pdf->Cell($col_balance, 5, number_format($payment['remaining'], 2), 1, 1, 'R', true);
+        
+        $row_count++;
+    }
+    
+    // Compact summary box - smaller and optimized
     $pdf->Ln(5);
-    $pdf->SetFont('helvetica', 'B', 12);
-    $pdf->Cell(90, 8, 'Total Paid:', 0, 0);
-    $pdf->Cell(90, 8, 'TSH ' . number_format($total_paid, 2), 0, 1);
-    $pdf->Cell(90, 8, 'Remaining Balance:', 0, 0);
-    $pdf->Cell(90, 8, 'TSH ' . number_format($loan['total_repayment'] - $total_paid, 2), 0, 1);
-
-    // Output PDF
-    $pdf->Output('payment_history_' . $client['fname'] . '_' . $client['surname'] . '.pdf', 'D');
+    $summary_y = $pdf->GetY();
+    
+    // Create a rounded rectangle for summary
+    $pdf->SetFillColor($mainBlue[0], $mainBlue[1], $mainBlue[2]);
+    $pdf->RoundedRect(10, $summary_y, $tbl_width, 20, 2, '1111', 'F');
+    
+    // Summary Title and content combined for space efficiency
+    $pdf->SetFont('helvetica', 'B', 9);
+    $pdf->SetTextColor(255, 255, 255);
+    $pdf->SetXY(15, $summary_y + 3);
+    $pdf->Cell(50, 5, 'PAYMENT SUMMARY', 0, 0);
+    
+    // Summary details - side by side for space saving
+    $pdf->SetXY(15, $summary_y + 11);
+    $pdf->Cell(40, 5, 'Total Paid:', 0, 0);
+    $pdf->Cell(50, 5, 'TSH ' . number_format($total_paid, 2), 0, 0);
+    
+    $pdf->SetXY(120, $summary_y + 11);
+    $pdf->Cell(40, 5, 'Remaining Balance:', 0, 0);
+    $pdf->Cell(40, 5, 'TSH ' . number_format($loan['total_repayment'] - $total_paid, 2), 0, 0);
+    
+    // Footer - simplified
+    $footer_y = $summary_y + 25; // Reduced space
+    
+    // Signature - simplified and positioned better
+    $pdf->SetTextColor($textDark[0], $textDark[1], $textDark[2]);
+    $pdf->SetFont('helvetica', '', 8);
+    $pdf->SetXY(15, $footer_y);
+    $pdf->Cell(80, 0, '', 'T', 0); // Horizontal line for signature
+    $pdf->SetFont('helvetica', 'I', 7);
+    $pdf->SetXY(15, $footer_y + 2);
+    $pdf->Cell(80, 5, 'Authorized Signature', 0, 0);
+    
+    // Disclaimer text - positioned with absolute coordinates to ensure visibility
+    $pdf->SetFont('helvetica', 'I', 7); // Smaller font
+    $pdf->SetTextColor(100, 100, 100);
+    // Fixed position with more margin from bottom (25mm from bottom)
+    $pdf->SetXY(10, 270); // Fixed Y position instead of relative to page height
+    $pdf->Cell($pdf->GetPageWidth() - 20, 5, 'This document was generated on ' . date('d/m/Y') . ' at ' . date('H:i:s') . ' | For verification contact customer service', 0, 0, 'C');
+    
+    // Make sure no output has been sent before this point
+    if (!headers_sent()) {
+        // Clean output buffer
+        ob_end_clean();
+        // Send headers
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: attachment; filename="payment_history_' . $client['fname'] . '_' . $client['surname'] . '.pdf"');
+        // Output PDF
+        $pdf->Output('payment_history_' . $client['fname'] . '_' . $client['surname'] . '.pdf', 'D');
+        exit();
+    } else {
+        echo "<p>Error: Headers already sent. Cannot output PDF.</p>";
+    }
 } else {
     // Generate Excel
     $spreadsheet = new Spreadsheet();
