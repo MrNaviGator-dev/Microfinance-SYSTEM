@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 23, 2025 at 01:25 AM
+-- Generation Time: Jun 01, 2025 at 02:08 AM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 7.3.33
 
@@ -100,7 +100,7 @@ INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`,
 (49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Dear, Amani J Moshi reveal your attachment and try again to apply.', 'Rejected', '2025-05-18 21:23:50'),
 (51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(53, 'Noel', 'Boniface', 'Mwansembo', '0654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'under review', 'Pending', '2025-05-18 21:23:50');
+(53, 'Noel', 'Boniface', 'Mwansembo', '0654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'You are not qualified, due to age limit.', 'Rejected', '2025-05-18 21:23:50');
 
 -- --------------------------------------------------------
 
@@ -128,7 +128,7 @@ INSERT INTO `clients2` (`id`, `id_type`, `occupation`, `address`, `id_number`, `
 (49, 'National ID', 'Laboratory Scientist', '12, ARUSHA', '19991004512210000128', 'uploads/681df4c333eba.pdf', 'uploads/6826ae00dc649_photo.jpeg'),
 (50, 'Voter ID', 'Daily worker ', 'P.O.BOX 33, KINONDONI', 'T-2231-2222-2221-21', 'uploads/681f4b77f2ea3.pdf', 'uploads/681f4b77f36bb.jpeg'),
 (51, 'Voter ID', 'Day worker', '44, MOSHI', 'T-2231-2222-2221-21', 'uploads/681fe2f797bc3.pdf', 'uploads/681fe2f797e87.jpg'),
-(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/682262682a7bc.pdf', 'uploads/682262682aa84.png');
+(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/683b9850b3880_id.pdf', 'uploads/682262682aa84.png');
 
 -- --------------------------------------------------------
 
@@ -204,12 +204,12 @@ CREATE TABLE `collateral` (
 --
 
 INSERT INTO `collateral` (`id`, `item_name`, `item_value`, `item_description`, `item_condition`, `date_registered`, `item_photo`, `client_id`, `guarantor_id`, `ownership_proof`) VALUES
-(1, 'Car-Suzuki', '3000000.00', 'Bond', 'Good', '2025-05-10 16:00:22', 'uploads/collateral/681f4de6a558f.jpg', 47, 47, 'uploads/collateral/proofs/681f7b930a529.pdf'),
+(1, 'Car-Suzuki', '3000000.00', 'Bond', 'Good', '2025-05-10 16:00:22', 'uploads/collateral/681f4de6a558f.jpg', 47, 47, 'uploads/collateral/proofs/683b98efa7210.pdf'),
 (2, 'House', '10000000.00', 'Bond for loan', 'Excellent', '2025-05-10 16:06:13', 'uploads/collateral/681f4f4554b52.jpg', 48, 48, 'uploads/collateral/proofs/681f7be72be61.pdf'),
 (3, 'Plot of land', '20000000.00', 'Plot for Bond', 'Excellent', '2025-05-10 16:11:58', 'uploads/collateral/681f509e4662a.jpg', 49, 49, 'uploads/collateral/proofs/6820647267097.pdf'),
-(13, 'Car-Suzuki', '12000000.00', 'Bond', 'Good', '2025-05-10 19:12:28', 'uploads/collateral/photos/681f7aecc5ea4.jpg', 50, 50, 'uploads/collateral/proofs/681f7aecc618c.pdf'),
+(13, 'Car-Suzuki', '12000000.00', 'Bond', 'Good', '2025-05-10 19:12:28', 'uploads/collateral/photos/681f7aecc5ea4.jpg', 50, 50, 'uploads/collateral/proofs/683b98cd66042.pdf'),
 (14, 'Car', '50000.00', 'Bond', 'Fair', '2025-05-17 00:35:33', 'uploads/collateral/photos/6827afa561767.png', 51, 51, 'uploads/collateral/proofs/6827afa561ab5.pdf'),
-(16, 'Plot', '6000000.00', 'Loan Bond', 'Excellent', '2025-05-22 15:13:55', 'uploads/collateral/photos/682f150391d5d.jpg', 53, 53, 'uploads/collateral/proofs/682f150397de9.pdf');
+(16, 'Plot', '6000000.00', 'Loan Bond', 'Excellent', '2025-05-22 15:13:55', 'uploads/collateral/photos/682f150391d5d.jpg', 53, 53, 'uploads/collateral/proofs/683b992535761.pdf');
 
 -- --------------------------------------------------------
 
@@ -310,7 +310,7 @@ INSERT INTO `loan_applications` (`client_id`, `staff_registrar_id`, `loan_type`,
 (47, 10, 'Education', '200000.00', 25, 'tution fee', '203000', '8000', 'Approved', '2025-05-09 15:43:54'),
 (48, 10, 'Business', '100000.00', 25, 'Business activities', '101500', '4000', 'Approved', '2025-05-09 15:57:47'),
 (49, 10, 'Education', '500000.00', 25, 'fees', '507500', '20000', 'Approved', '2025-05-13 01:39:47'),
-(50, 10, 'Business', '50000.00', 25, 'business', '50750', '2000', 'Pending', '2025-05-13 01:50:07'),
+(50, 10, 'Business', '50000.00', 25, 'business', '50750', '2000', 'Rejected', '2025-05-13 01:50:07'),
 (51, 10, 'Business', '60000.00', 28, 'Business', '60900', '2143', 'Approved', '2025-05-13 02:17:49');
 
 -- --------------------------------------------------------
@@ -401,7 +401,23 @@ INSERT INTO `payments` (`id`, `receipt_number`, `amount`, `payment_date`, `payme
 (69, 'RCP-20250523-0001', '4000.00', '2025-05-23 00:17:58', 'At Office', 48),
 (70, 'RCP-20250523-0002', '8000.00', '2025-05-23 00:18:24', 'At Office', 47),
 (71, 'RCP-20250523-0003', '20000.00', '2025-05-23 00:18:31', 'At Office', 49),
-(72, 'RCP-20250523-0004', '2143.00', '2025-05-23 00:18:40', 'At Office', 51);
+(72, 'RCP-20250523-0004', '2143.00', '2025-05-23 00:18:40', 'At Office', 51),
+(73, 'RCP-20250525-0001', '4000.00', '2025-05-25 00:06:08', 'At Office', 48),
+(74, 'RCP-20250525-0002', '8000.00', '2025-05-25 00:06:18', 'At Office', 47),
+(75, 'RCP-20250525-0003', '2143.00', '2025-05-25 00:06:27', 'At Office', 51),
+(76, 'RCP-20250525-0004', '20000.00', '2025-05-25 00:06:35', 'At Office', 49),
+(77, 'RCP-20250527-0001', '4000.00', '2025-05-27 15:09:37', 'At Office', 48),
+(78, 'RCP-20250527-0002', '8000.00', '2025-05-27 15:09:48', 'At Office', 47),
+(79, 'RCP-20250527-0003', '2143.00', '2025-05-27 15:09:58', 'At Office', 51),
+(80, 'RCP-20250527-0004', '20000.00', '2025-05-27 15:10:07', 'At Office', 49),
+(81, 'RCP-20250528-0001', '4000.00', '2025-05-28 22:39:05', 'At Office', 48),
+(82, 'RCP-20250528-0002', '8000.00', '2025-05-28 22:39:13', 'At Office', 47),
+(83, 'RCP-20250528-0003', '2143.00', '2025-05-28 22:39:22', 'At Office', 51),
+(84, 'RCP-20250528-0004', '20000.00', '2025-05-28 22:39:29', 'At Office', 49),
+(85, 'RCP-20250531-0001', '4000.00', '2025-05-31 20:52:11', 'At Office', 48),
+(86, 'RCP-20250531-0002', '8000.00', '2025-05-31 20:52:21', 'At Office', 47),
+(87, 'RCP-20250531-0003', '2143.00', '2025-05-31 20:52:31', 'At Office', 51),
+(88, 'RCP-20250531-0004', '20000.00', '2025-05-31 20:52:40', 'At Office', 49);
 
 -- --------------------------------------------------------
 
@@ -488,6 +504,13 @@ CREATE TABLE `status_history` (
   `timestamp` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+--
+-- Dumping data for table `status_history`
+--
+
+INSERT INTO `status_history` (`id`, `client_id`, `status`, `remarks`, `admin_username`, `timestamp`) VALUES
+(1, 53, 'Rejected', 'You ere not qualified, due to age limit', 'godfreyboniface11@gmail.com', '2025-05-31 18:18:21');
+
 -- --------------------------------------------------------
 
 --
@@ -558,13 +581,6 @@ CREATE TABLE `verification_codes` (
   `code` varchar(6) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `verification_codes`
---
-
-INSERT INTO `verification_codes` (`id`, `user_id`, `code`, `created_at`) VALUES
-(44, 10, '364879', '2025-05-22 23:23:28');
 
 --
 -- Indexes for dumped tables
@@ -814,7 +830,7 @@ ALTER TABLE `manual_payments`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=89;
 
 --
 -- AUTO_INCREMENT for table `reset_codes`
@@ -838,7 +854,7 @@ ALTER TABLE `staffs`
 -- AUTO_INCREMENT for table `status_history`
 --
 ALTER TABLE `status_history`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `team_members`
@@ -862,7 +878,7 @@ ALTER TABLE `upload`
 -- AUTO_INCREMENT for table `verification_codes`
 --
 ALTER TABLE `verification_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
 -- Constraints for dumped tables
