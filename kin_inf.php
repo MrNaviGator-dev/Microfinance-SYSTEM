@@ -61,7 +61,7 @@ if (isset($_POST["btn4"])) {
         body {
             background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
             color: var(--text-dark);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -99,16 +99,18 @@ if (isset($_POST["btn4"])) {
             padding: 15px 25px;
             border-radius: 12px;
             text-align: center;
-            font-weight: 600;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
             font-size: 28px;
             margin-bottom: 30px;
             box-shadow: 0 4px 15px rgba(0, 0, 139, 0.2);
         }
 
         .form-label {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--secondary-color);
             margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control {
@@ -188,13 +190,16 @@ if (isset($_POST["btn4"])) {
             background-color: #007bff;
             padding: 5px;
             border-radius: 5px;
-            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
             margin-bottom: 25px;
         }
         h4 {
             color: #333;
             margin-top: 30px;
             margin-bottom: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
         }
         /* Success message */
         .success-message {

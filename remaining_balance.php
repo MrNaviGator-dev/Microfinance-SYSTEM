@@ -67,12 +67,14 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
             background-color: #f8fafc;
             min-height: 100vh;
+            font-size: 1rem;
+            line-height: 1.6;
         }
 
         .container {
@@ -82,11 +84,12 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         .dashboard-header {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            background: linear-gradient(135deg, #2c5282 0%, #1e3a8a 100%);
             color: white;
             padding: 2rem;
             margin-bottom: 2rem;
-            border-radius: 8px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .header-content {
@@ -96,68 +99,76 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         .welcome-text {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .back-button {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            border-radius: 8px;
+            gap: 0.75rem;
+            padding: 0.875rem 1.75rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
             color: white;
             text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
 
         .back-button:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.25);
             transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .summary-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
             margin-bottom: 2rem;
         }
 
         .summary-card {
             background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            min-height: 120px;
         }
 
         .summary-card h3 {
-            color: #64748b;
-            font-size: 0.875rem;
+            color: #475569;
+            font-size: 0.85rem;
             margin-bottom: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
         }
 
         .summary-card p {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: #1e293b;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
         }
 
         .progress-container {
-            margin-top: 0.5rem;
+            margin-top: 0.3rem;
             background: #e2e8f0;
-            height: 8px;
-            border-radius: 4px;
+            height: 6px;
+            border-radius: 3px;
             overflow: hidden;
         }
 
         .progress-bar {
             height: 100%;
-            background: #0ea5e9;
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            background: linear-gradient(90deg, #2c5282 0%, #1e3a8a 100%);
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
 
         table {
@@ -170,16 +181,19 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         th, td {
-            padding: 1rem;
+            padding: 1.25rem;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
         }
 
         th {
             background: #f8fafc;
-            color: #64748b;
-            font-weight: 500;
-            font-size: 0.875rem;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         td {
@@ -187,8 +201,10 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         .amount {
-            font-family: 'Segoe UI', monospace;
-            font-weight: 500;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e293b;
         }
 
         .progress-cell {
@@ -196,15 +212,16 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         .progress-bar-small {
-            height: 6px;
+            height: 8px;
             background: #e2e8f0;
-            border-radius: 3px;
+            border-radius: 4px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
-            background: #0ea5e9;
+            background: linear-gradient(90deg, #2c5282 0%, #1e3a8a 100%);
+            border-radius: 4px;
             border-radius: 3px;
             transition: width 0.3s ease;
         }
@@ -214,18 +231,21 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
             align-items: center;
             gap: 0.5rem;
             padding: 0.5rem 1rem;
-            background: #0ea5e9;
+            background: #2c5282;
             color: white;
-            border: none;
-            border-radius: 6px;
+            border: 1px solid #2c5282;
+            border-radius: 8px;
             text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
 
         .action-button:hover {
-            background: #0369a1;
+            background: #1e3a8a;
+            border-color: #1e3a8a;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .dropdown-content a:hover {

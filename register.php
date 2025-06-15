@@ -35,7 +35,7 @@ if(isset($_POST["btn"])) {
         $sql = mysqli_query($conn, $insert);
 
         if($sql) {
-            $message = "Information has been successfully submitted. Please proceed to the Guarantor Information section.";
+            $message = "Information has been successfully submitted. Please proceed to upload required documents.";
         } else {
             echo "<script>alert('Error occurred, please try again.');</script>";
         }
@@ -55,8 +55,6 @@ if(isset($_POST["btn"])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
     /* Modern Custom Styling */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
     :root {
         --primary-color: #00008B;
         --primary-light: rgba(0, 0, 139, 0.1);
@@ -67,7 +65,7 @@ if(isset($_POST["btn"])) {
     }
     body {
         background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
-        font-family: 'Inter', sans-serif;
+        font-family: 'Times New Roman', Times, serif;
         min-height: 100vh;
         color: var(--text-dark);
     }
@@ -85,7 +83,7 @@ if(isset($_POST["btn"])) {
 
     .form-title {
         font-size: 28px;
-        font-weight: 600;
+        font-weight: 700;
         text-align: center;
         margin-bottom: 30px;
         background: var(--primary-color);
@@ -93,15 +91,17 @@ if(isset($_POST["btn"])) {
         padding: 15px 25px;
         border-radius: 12px;
         box-shadow: 0 4px 15px rgba(0, 0, 139, 0.2);
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .section-title {
         font-size: 18px;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--primary-color);
         margin-bottom: 20px;
         padding-bottom: 10px;
         border-bottom: 2px solid var(--primary-light);
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .section-title i {
@@ -136,9 +136,10 @@ if(isset($_POST["btn"])) {
     }
 
     .form-label {
-        font-weight: 500;
+        font-weight: 700;
         color: #2c3e50;
         margin-bottom: 8px;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .form-select {
@@ -163,7 +164,7 @@ if(isset($_POST["btn"])) {
         color: white;
         padding: 14px 35px;
         border-radius: 8px;
-        font-weight: 500;
+        font-weight: 700;
         letter-spacing: 0.5px;
         transition: all 0.3s ease;
         border: none;
@@ -171,6 +172,7 @@ if(isset($_POST["btn"])) {
         align-items: center;
         gap: 8px;
         font-size: 15px;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .btn-custom i {
@@ -196,11 +198,10 @@ if(isset($_POST["btn"])) {
         padding: 10px 20px;
         border: 1px solid #dee2e6;
         border-radius: 5px;
-        font-weight: 500;
+        font-weight: 700;
         text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
+        transition: all 0.3s ease;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .back-btn:hover {

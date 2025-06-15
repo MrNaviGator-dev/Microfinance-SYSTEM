@@ -73,7 +73,7 @@ if (!empty($_SESSION['Admin'])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; }
         body { background-color: #f5f5f5; }
         .header {
             background-color: #00008B;
@@ -145,8 +145,8 @@ if (!empty($_SESSION['Admin'])) {
             margin-right: 10px;
         }
         .title { flex: 1; text-align: center; }
-        .title h1 { margin: 0; font-size: 24px; }
-        .title h2 { margin: 0; font-size: 16px; }
+        .title h1 { margin: 0; font-size: 24px; font-weight: bold; }
+        .title h2 { margin: 0; font-size: 16px; font-weight: bold; }
         .search-profile { display: flex; align-items: center; }
         form { display: flex; align-items: center; }
         form input {

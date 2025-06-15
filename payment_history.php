@@ -69,19 +69,16 @@ $payments_result = mysqli_stmt_get_result($stmt);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment History</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
-            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             margin: 0;
             padding: 0;
             background-color: #f5f7fa;
@@ -157,6 +154,7 @@ $payments_result = mysqli_stmt_get_result($stmt);
             border-left: 3px solid #3b82f6;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            font-size: 1.1rem;
         }
 
         .info-item:hover {
@@ -274,15 +272,15 @@ $payments_result = mysqli_stmt_get_result($stmt);
         }
 
         .info-label {
-            font-size: 0.875rem;
+            font-size: 1rem;
             color: #64748b;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .info-value {
-            font-size: 1.125rem;
+            font-size: 1.5rem;
             color: #1e293b;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .payment-history {
@@ -330,21 +328,21 @@ $payments_result = mysqli_stmt_get_result($stmt);
         }
 
         .transaction-table th {
-            padding: 0.8rem 1rem;
+            padding: 1rem;
             text-align: left;
-            font-size: 0.9rem;
-            background-color: #f1f5f9;
+            font-size: 1.2rem;
+            background: #f8fafc;
             color: #475569;
-            font-weight: 600;
-            font-size: 0.875rem;
-            border: none;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .transaction-table td {
-            padding: 0.8rem 1rem;
+            padding: 1rem;
             text-align: left;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #e2e8f0;
             font-size: 0.9rem;
             border: none;
             background: white;
@@ -494,20 +492,21 @@ $payments_result = mysqli_stmt_get_result($stmt);
                 </div>
                 <div class="info-item remaining-balance">
                     <span class="info-label">Remaining Balance</span>
-                    <span class="info-value">TSH <?php echo number_format($client_info['total_repayment'] - $client_info['total_paid'], 2); ?></span>
+                    <span class="info-value">TSH <?php 
+                        $remaining_balance = ($client_info['total_paid'] >= $client_info['total_repayment']) ? 0 : $client_info['total_repayment'] - $client_info['total_paid'];
+                        echo number_format($remaining_balance, 2);
+                    ?></span>
                 </div>
                 <?php
-                $days_paid_query = "SELECT COUNT(DISTINCT DATE(payment_date)) as days_paid FROM payments WHERE client_id = ?";
-                $stmt = mysqli_prepare($conn, $days_paid_query);
-                mysqli_stmt_bind_param($stmt, 'i', $client_info['Id']);
-                mysqli_stmt_execute($stmt);
-                $days_result = mysqli_stmt_get_result($stmt);
-                $days_data = mysqli_fetch_assoc($days_result);
-                $remaining_days = max(0, $client_info['repayment_period'] - $days_data['days_paid']);
+                // Calculate active days based on total amount paid vs daily payment, for accuracy
+                $days_paid = ($client_info['daily_payment'] > 0) ? floor($client_info['total_paid'] / $client_info['daily_payment']) : 0;
+
+                // Recalculate remaining days based on the new active days logic
+                $remaining_days = ($client_info['total_paid'] >= $client_info['total_repayment']) ? 0 : max(0, $client_info['repayment_period'] - $days_paid);
                 ?>
                 <div class="info-item active-days">
                     <span class="info-label">Active Days</span>
-                    <span class="info-value"><?php echo $days_data['days_paid']; ?> Days</span>
+                    <span class="info-value"><?php echo $days_paid; ?> Days</span>
                 </div>
                 <div class="info-item remaining-days">
                     <span class="info-label">Remaining Days</span>
@@ -549,8 +548,8 @@ $payments_result = mysqli_stmt_get_result($stmt);
                                     <td><?php echo !empty($payment['receipt_number']) ? $payment['receipt_number'] : 'RCP-' . date('Ymd', strtotime($payment['payment_date'])) . '-' . str_pad($payment['id'], 4, '0', STR_PAD_LEFT); ?></td>
                                     <td><?php echo htmlspecialchars($payment['staff_fname'] . ' ' . $payment['staff_lname']); ?></td>
                                     <td>
-                                        <a href="generate_receipt.php?payment_id=<?php echo $payment['id']; ?>" target="_blank" class="btn-receipt">
-                                            <i class="fas fa-print"></i> Print Receipt
+                                        <a href="generate_receipt.php?payment_id=<?php echo $payment['id']; ?>" class="btn-receipt">
+                                            <i class="fas fa-download"></i> Download
                                         </a>
                                     </td>
                                 </tr>

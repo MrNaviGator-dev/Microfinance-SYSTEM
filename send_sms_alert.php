@@ -1,6 +1,8 @@
 <?php
 session_start();
 require_once 'connect.php';
+include "smsSender.php";
+
 
 if (empty($_SESSION['worker'])) {
     header("Location: home_loan_dashboard.php");
@@ -51,14 +53,17 @@ if (!$client) {
 $message = "";
 $alert_type = "";
 
+// $sms_message = $_POST['message'];
+$phone = $client['phoneNumber'];
+
+// echo "Sending SMS to: " . htmlspecialchars($phone) . "<br>";
+// die();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Your SMS API credentials and endpoint
     $api_key = "YOUR_API_KEY"; // Replace with your actual SMS API key
     $sender_id = "LOAN_ALERT"; // Replace with your sender ID
 
     // Prepare the message
-    $sms_message = $_POST['message'];
-    $phone = $client['phoneNumber'];
 
     // Here you would integrate with your preferred SMS gateway
     // This is a example using cURL to send the request
@@ -120,6 +125,17 @@ $default_message .= "The outstanding amount is TSH " . number_format($amount_ove
 $default_message .= "Please make your payment as soon as possible to avoid any penalties.\n\n";
 $default_message .= "If you have already made the payment, please ignore this message.\n\n";
 $default_message .= "Thank you.";
+
+$sms = new SmsSender();
+    $destination = $phone; // Replace with your test number
+    $message = $default_message;
+    $result = $sms->sendSms($destination, $message);
+    echo $result;
+    if ($result) {
+         json_encode(array("success" => "code sent via your phone number."));
+    } else {
+        echo json_encode(array("error" => "Failed to send SMS."));
+    }
 ?>
 
 <!DOCTYPE html>
@@ -134,7 +150,7 @@ $default_message .= "Thank you.";
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
@@ -188,8 +204,8 @@ $default_message .= "Thank you.";
         }
 
         .info-value {
-            font-size: 1rem;
-            font-weight: 500;
+            font-size: 1.1rem;
+            font-weight: 700;
             color: #1e293b;
         }
 
@@ -207,9 +223,10 @@ $default_message .= "Thank you.";
             border: 1px solid #e2e8f0;
             border-radius: 6px;
             margin-bottom: 1rem;
-            font-size: 0.875rem;
+            font-size: 1.1rem;
             line-height: 1.5;
             resize: vertical;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .button-group {

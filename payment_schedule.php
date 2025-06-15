@@ -162,7 +162,7 @@ if (isset($_POST['make_payment'])) {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         body {
@@ -340,6 +340,7 @@ if (isset($_POST['make_payment'])) {
             outline: none;
             border-radius: 12px;
             transition: all 0.2s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-input:focus {
@@ -365,6 +366,7 @@ if (isset($_POST['make_payment'])) {
             align-items: center;
             gap: 0.5rem;
             transition: all 0.2s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-button i {
@@ -663,6 +665,131 @@ if (isset($_POST['make_payment'])) {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             color: white;
         }
+
+        .btn-penalty-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3rem 0.6rem; /* Further adjusted padding */
+            background: #fffbeb;       /* Light yellow background (like .status-pending) */
+            color: #b45309;          /* Dark amber text (like .status-pending) */
+            border: 1px solid #fcd34d; /* Amber border (like .status-pending) */
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            text-decoration: none; /* Ensure it doesn't look like a plain link */
+        }
+
+        .btn-penalty-custom:hover {
+            background: #fff3cd;       /* Slightly darker light yellow on hover */
+            color: #b45309;
+            border-color: #fbc531;   /* Slightly darker amber border on hover */
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(180, 83, 9, 0.15); /* Subtle shadow with amber tint */
+        }
+
+        .btn-penalty-custom i {
+            font-size: 0.75rem;
+            color: #f59e0b;          /* Brighter amber for icon (like btn-warning background) */
+        }
+
+        .btn-penalties {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #c82333 0%, #a71d2a 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 0.75rem;
+        }
+
+        .btn-penalties:hover {
+            background: linear-gradient(135deg, #a71d2a 0%, #7f142e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 4% auto;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 850px;
+            height: 90%;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            padding: 0; /* Remove padding from container */
+        }
+        .modal-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-top: 40px; /* Space for the close button */
+        }
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .modal-footer {
+            padding: 1rem;
+            text-align: right;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .btn-close-bottom {
+            padding: 0.6rem 1.2rem;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-close-bottom:hover {
+            background-color: #5a6268;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -726,6 +853,7 @@ if (isset($_POST['make_payment'])) {
                             <th>Amount Paid</th>
                             <th>Remaining</th>
                             <th>Daily Payment</th>
+                            <th>Pay Fine</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -740,6 +868,9 @@ if (isset($_POST['make_payment'])) {
                             <td>TSH <?php echo number_format($client['amount_paid'], 2); ?></td>
                             <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 2); ?></td>
                             <td class="daily">TSH <?php echo number_format($client['daily_payment'], 2); ?></td>
+                            <td>
+                                <button data-url="penalties.php?client_id=<?php echo htmlspecialchars($client['Id']); ?>" class="btn-penalties">Penalties</button>
+                            </td>
                             <td>
                                 <?php if ($client['amount_paid'] >= $client['total_repayment']): ?>
                                     <span class="status-badge status-paid">Fully Paid</span>
@@ -789,5 +920,51 @@ if (isset($_POST['make_payment'])) {
             return confirm('You are paying TSH ' + amount.toLocaleString() + ' according to the daily payment schedule.\n\nIs this OK?');
         }
     </script>
+<!-- Penalty Modal -->
+<div id="penalty-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="modal-body">
+            <iframe id="penalty-iframe" src=""></iframe>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-close-bottom">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('penalty-modal');
+    const iframe = document.getElementById('penalty-iframe');
+    const closeButton = modal.querySelector('.close-button');
+    const closeButtonBottom = modal.querySelector('.btn-close-bottom');
+
+    document.querySelectorAll('.btn-penalties').forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            // Add a parameter to tell penalties.php it's in a modal
+            iframe.src = url + '&view=modal';
+            modal.style.display = 'block';
+        });
+    });
+
+    function closeModal() {
+        modal.style.display = 'none';
+        iframe.src = ''; // Clear src to stop activity
+        location.reload(); // Reload the page to reflect any changes
+    }
+
+    closeButton.addEventListener('click', closeModal);
+    closeButtonBottom.addEventListener('click', closeModal);
+
+    window.addEventListener('click', function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    });
+});
+</script>
+
 </body>
 </html>

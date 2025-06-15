@@ -118,7 +118,7 @@ if (!$result) {
 
         body {
             background-color: #f0f2f5;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .dashboard-header {
@@ -127,27 +127,32 @@ if (!$result) {
             margin-bottom: 2rem;
             color: white;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .dashboard-title {
             font-size: 1.75rem;
-            font-weight: 600;
+            font-weight: 700;
             margin: 0;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .breadcrumb {
             background: transparent;
             margin: 0;
             padding: 0;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .breadcrumb-item a {
             color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .breadcrumb-item.active {
             color: white;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .breadcrumb-item + .breadcrumb-item::before {
@@ -162,22 +167,25 @@ if (!$result) {
             margin-bottom: 2rem;
             overflow-x: auto;
             min-width: 100%;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table {
             margin-bottom: 0;
             vertical-align: middle;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table thead th {
             background-color: #f8f9fa;
             border-bottom: none;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 0.5px;
             padding: 1rem;
             white-space: nowrap;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td {
@@ -185,6 +193,7 @@ if (!$result) {
             max-width: 200px;
             overflow: hidden;
             text-overflow: ellipsis;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         /* Column specific widths */
@@ -202,6 +211,7 @@ if (!$result) {
             padding: 1rem;
             vertical-align: middle;
             border-color: #f0f2f5;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn {
@@ -209,6 +219,7 @@ if (!$result) {
             border-radius: 8px;
             font-weight: 500;
             transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn i {
@@ -244,6 +255,7 @@ if (!$result) {
 
         .search-box {
             position: relative;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-box .form-control {
@@ -251,6 +263,7 @@ if (!$result) {
             border-radius: 10px;
             border: 1px solid #e0e0e0;
             height: 45px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-box .fas.fa-search {
@@ -269,6 +282,7 @@ if (!$result) {
             padding: 0.5rem;
             color: var(--primary-color);
             transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-box .search-btn:hover {
@@ -279,16 +293,20 @@ if (!$result) {
         .modal-content {
             border-radius: 16px;
             border: none;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .modal-header {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
             border-radius: 16px 16px 0 0;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .modal-title {
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-close {
@@ -296,14 +314,16 @@ if (!$result) {
         }
 
         .form-label {
-            font-weight: 500;
+            font-weight: 700;
             margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control, .form-select {
             border-radius: 8px;
             border: 1px solid #e0e0e0;
             padding: 0.75rem 1rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control:focus, .form-select:focus {
@@ -320,6 +340,7 @@ if (!$result) {
 
         td.text-center {
             vertical-align: middle;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .status-badge {
@@ -327,11 +348,13 @@ if (!$result) {
             border-radius: 50px;
             font-size: 0.75rem;
             font-weight: 500;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .actions-cell .btn {
             padding: 0.4rem 0.6rem;
             margin: 0 0.2rem;
+            font-family: 'Times New Roman', Times, serif;
         }
     </style>
 </head>

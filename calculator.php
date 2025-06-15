@@ -12,7 +12,7 @@
   <style>
     body {
       background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       min-height: 100vh;
       color: #2c3e50;
       display: flex;
@@ -77,21 +77,23 @@
     }
 
     .form-label {
-      font-weight: 600;
+      font-weight: 700;
       color: #2C3E50;
       margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 16px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .form-control {
       border: 1px solid #E0E6ED;
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 14px;
+      font-size: 16px;
       transition: all 0.3s;
       background: rgba(255, 255, 255, 0.9);
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .input-group {
@@ -139,11 +141,12 @@
       border: none;
       border-radius: 8px;
       padding: 8px 12px;
-      font-weight: 500;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       transition: all 0.3s;
-      font-size: 14px;
+      font-size: 16px;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .btn-calculate {
@@ -200,16 +203,16 @@
       background-color: rgba(248, 249, 250, 0.5);
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
-      padding: 15px;
-      color: #2C3E50;
-      font-size: 14px;
+      padding: 20px;
+      border-top: 1px solid #E0E6ED;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .result-value {
-      font-size: 18px;
-      font-weight: 600;
-      color: #1a2980;
-      animation: fadeInUp 0.5s ease;
+      font-size: 28px;
+      font-weight: 700;
+      color: #000080;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .loading {

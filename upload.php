@@ -65,7 +65,7 @@ try {
                     $stmt->bindParam(':passport_photo', $photo_path);
 
                     $stmt->execute();
-                    $_SESSION['message'] = "<div class='text-center'><p class='text-success fw-bold fst-italic'>Successfully submitted!!! Please go to fill customers collaterals</p></div>";
+                    $_SESSION['message'] = "<div class='text-center'><p class='text-success fw-bold fst-italic'>Successfully submitted!!! Please go to fill guarantor informations</p></div>";
                 } else {
                     $_SESSION['message'] = "<div class='text-center'><p class='text-danger fw-bold fst-italic'>Failed to upload the ID attachment.</p></div>";
                 }
@@ -94,8 +94,6 @@ $conn = null;
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
     :root {
         --primary-color: #00008B;
         --primary-light: rgba(0, 0, 139, 0.1);
@@ -107,7 +105,7 @@ $conn = null;
         body {
             background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
             color: var(--text-dark);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -132,7 +130,8 @@ $conn = null;
             padding: 15px 25px;
             border-radius: 12px;
             text-align: center;
-            font-weight: 600;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
             font-size: 28px;
             margin-bottom: 30px;
             box-shadow: 0 4px 15px rgba(0, 0, 139, 0.2);
@@ -140,11 +139,12 @@ $conn = null;
 
         .section-title {
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary-color);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid var(--primary-light);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .section-title i {
@@ -155,9 +155,10 @@ $conn = null;
         }
 
         .form-label {
-            font-weight: 500;
+            font-weight: 700;
             color: var(--text-dark);
             margin-bottom: 8px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control,
@@ -186,6 +187,7 @@ $conn = null;
             background: #fafbfc;
             transition: all 0.3s ease;
             cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .file-upload:hover {
@@ -216,13 +218,10 @@ $conn = null;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
         }
 
         .back-btn:hover {
             background: #e9ecef;
-            text-decoration: none;
-            color: #333;
         }
 
         .submit-btn {
@@ -233,6 +232,7 @@ $conn = null;
             border-radius: 5px;
             font-weight: 500;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .submit-btn:hover {

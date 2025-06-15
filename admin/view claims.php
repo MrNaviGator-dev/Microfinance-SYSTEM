@@ -66,6 +66,7 @@ try {
       background: linear-gradient(135deg, #f8f9fa 0%, #e3e8ec 100%);
       min-height: 100vh;
       color: var(--dark);
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .card {
@@ -85,6 +86,7 @@ try {
       position: relative;
       padding-bottom: 1rem;
       text-align: center;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .page-title::after {
@@ -111,12 +113,13 @@ try {
     }
 
     .table thead th {
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       font-size: 0.85rem;
       letter-spacing: 0.5px;
       padding: 1rem;
       border: none;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .table tbody tr {
@@ -132,17 +135,19 @@ try {
       padding: 1rem;
       vertical-align: middle;
       border-color: rgba(0,0,0,0.05);
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .btn {
       padding: 0.5rem 1rem;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.5px;
       transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .btn:hover {
@@ -170,12 +175,14 @@ try {
       color: #4a5568;
       font-size: 0.95rem;
       line-height: 1.5;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .empty-state {
       text-align: center;
       padding: 3rem;
       color: #718096;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .empty-state i {
@@ -194,6 +201,7 @@ try {
       background: var(--gradient);
       color: white;
       border-radius: 20px 20px 0 0;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .modal-footer {

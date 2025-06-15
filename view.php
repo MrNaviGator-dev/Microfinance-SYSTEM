@@ -72,38 +72,39 @@ if (!$result) {
     <title>Client Information</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #1a237e;
-            --primary-dark: #0d1257;
-            --secondary-color: #475569;
-            --success-color: #16a34a;
-            --warning-color: #ca8a04;
-            --danger-color: #dc2626;
-            --background-color: #f1f5f9;
+            --primary-color: #00008B;
+            --primary-dark: #000066;
+            --secondary-color: #4169E1;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
             --surface-color: #ffffff;
-            --text-color: #1e293b;
-            --text-light: #64748b;
-            --gradient-start: #3949ab;
-            --gradient-end: #0d1257;
+            --text-color: #212529;
+            --text-light: #6c757d;
+            --gradient-start: #00008B;
+            --gradient-end: #000066;
         }
 
         body {
             background-color: var(--background-color);
             color: var(--text-color);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
         }
 
         .table-container {
             background: var(--surface-color);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            padding: 1.5rem;
-            margin-top: 1.5rem;
-            margin-bottom: 2rem;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.05);
+            padding: 0.3rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            border: 1px solid rgba(0, 0, 139, 0.1);
         }
 
         @media (max-width: 1200px) {
@@ -120,18 +121,22 @@ if (!$result) {
         }
 
         .btn {
-            padding: 0.5rem 1rem;
-            font-weight: 500;
-            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            border-radius: 10px;
             transition: all 0.2s ease;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .btn:hover {
             transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .btn i {
-            margin-right: 6px;
+            margin-right: 8px;
         }
 
         .btn-primary {
@@ -169,43 +174,52 @@ if (!$result) {
         }
 
         .table {
-            margin-top: 1.5rem;
-            border-radius: 8px;
+            margin-top: 0.3rem;
+            border-radius: 3px;
             overflow: hidden;
             border-collapse: separate;
             border-spacing: 0;
             border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.8rem;
         }
 
         .table thead th {
             vertical-align: middle;
             font-weight: 600;
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
             color: white;
-            text-align: center;
-            padding: 0.75rem 0.5rem;
+            text-align: left;
+            padding: 0.75rem;
             font-size: 0.85rem;
             border: none;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
         }
 
         .table th {
             font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--text-light);
+            padding: 0.4rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            letter-spacing: 0.2px;
             text-transform: uppercase;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-            padding: 1rem;
-            border-bottom: none;
+            text-align: left;
         }
 
-        .table th, .table td {
+        .table tbody tr:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .table td {
+            padding: 0.3rem;
             vertical-align: middle;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 0.4rem 0.5rem;
-            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.75rem;
+            text-align: left;
         }
 
         /* Specific column styles */
@@ -242,6 +256,7 @@ if (!$result) {
 
         .table-striped > tbody > tr:nth-of-type(odd) > * {
             background-color: rgba(241, 245, 249, 0.5);
+            text-align: left;
         }
 
         .input-group {
@@ -262,9 +277,31 @@ if (!$result) {
         }
 
         .modal .modal-content {
-            border-radius: 12px;
+            border-radius: 15px;
             border: none;
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(145deg, var(--surface-color), #f8f9fa);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 1.5rem;
+        }
+
+        .modal-header .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            border-top: 1px solid rgba(0, 0, 139, 0.1);
+            padding: 1.5rem;
         }
 
         .modal .modal-header {
@@ -331,9 +368,8 @@ if (!$result) {
 
         /* Add spacing between buttons */
         .action-buttons {
-            white-space: nowrap;
             display: flex;
-            gap: 0.25rem;
+            gap: 0.5rem;
             justify-content: center;
         }
         
@@ -532,26 +568,24 @@ if (!$result) {
         <div class="col-12">
             <div class="table-container">
                 <div class="section-header">
-                    <div class="d-flex align-items-center mb-4" style="justify-content: space-between; width: 100%;">
-                        <div>
-                            <h3 class="section-title mb-0" style="font-size: 1.2rem; font-weight: 600; color: #ffffff; background-color: #1a237e; text-transform: uppercase; letter-spacing: 1px; padding: 8px 15px; border-radius: 4px; display: inline-block;">Client Lists</h3>
-                        </div>
+                    <div class="d-flex align-items-center mb-2" style="justify-content: space-between; width: 100%;">
+                        <h3 style="font-size: 1rem; font-weight: 600; color: #1a237e; margin: 0;">Client Lists</h3>
                         <div class="ms-auto">
-                            <div class="total-clients" style="background-color: #1a237e; color: white; padding: 8px 15px; border-radius: 4px; display: flex; align-items: center;">
-                                <i class="fas fa-users" style="margin-right: 10px; font-size: 1rem;"></i>
-                                <span style="font-size: 0.9rem;">Total Clients: <strong style="font-size: 1.1rem; margin-left: 4px;"><?= number_format($totalClients) ?></strong></span>
+                            <div class="total-clients" style="background-color: #1a237e; color: white; padding: 5px 10px; border-radius: 3px; display: flex; align-items: center;">
+                                <i class="fas fa-users" style="margin-right: 8px; font-size: 0.9rem;"></i>
+                                <span style="font-size: 0.8rem;">Total Clients: <strong style="font-size: 0.9rem; margin-left: 4px;"><?= number_format($totalClients) ?></strong></span>
                             </div>
                         </div>
                     </div>
                 </div>
-        <table class="table table-striped table-bordered table-hover align-middle text-center">
+        <table class="table table-striped table-bordered table-hover align-middle">
             <thead>
                 <tr>
-                    <th style="width: 7%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">S/NO</th>
-                    <th style="width: 25%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Name</th>
-                    <th style="width: 20%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Phone</th>
-                    <th style="width: 23%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Documents</th>
-                    <th style="width: 25%; font-size: 0.85rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.5px;">Actions</th>
+                    <th style="width: 2%; font-size: 0.75rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.2px; text-align: right; padding-right: 0.5rem;">S/NO</th>
+                    <th style="width: 5%; font-size: 0.75rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.2px; text-align: left; padding-left: 0.5rem;">Name</th>
+                    <th style="width: 5%; font-size: 0.75rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.2px; text-align: center; padding: 0.5rem;">Phone</th>
+                    <th style="width: 7%; font-size: 0.75rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.2px; text-align: left;">Documents</th>
+                    <th style="width: 10%; font-size: 0.75rem; font-weight: 600; background-color: #1a237e; color: white; text-transform: uppercase; letter-spacing: 0.2px; text-align: left;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -587,18 +621,16 @@ if (!$result) {
                     $debug .= " -->\n";
                     ?>
                     <tr>
-                        <td class="text-center"><?= $count++ ?></td>
+                        <td class="text-right"><?= $count++ ?></td>
                         <td title="<?= htmlspecialchars($row['fname'] . ' ' . $row['surname']) ?>">
                             <?= htmlspecialchars($row['fname'] . ' ' . $row['surname']) ?>
                         </td>
-                        <td class="text-center" title="<?= htmlspecialchars($row['phoneNumber']) ?>">
-                            <?= htmlspecialchars($row['phoneNumber']) ?>
-                        </td>
+                        <td style="text-align: center; padding: 0.75rem;"><?= htmlspecialchars($row['phoneNumber']) ?></td>
 
                         <td>
                             <div class="action-buttons d-flex gap-2 justify-content-center">
                                 <a href="view_client_details.php?id=<?= $row['id'] ?>" class="btn btn-sm" 
-                                        style="background-color: #1a237e; border: none; color: white; border-radius: 4px; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);">
+                                        style="border: 2px solid #1a237e; color: #1a237e; background-color: transparent; border-radius: 4px; transition: all 0.2s ease; padding: 0.5rem 1rem; font-size: 0.8rem;">
                                     <i class="fas fa-id-card"></i> View Client Info
                                 </a>
                             </div>
@@ -606,7 +638,7 @@ if (!$result) {
                         <td>
                             <div class="action-buttons d-flex gap-2 justify-content-center">
                                 <button class="btn btn-sm btn-edit" 
-                                        style="background-color: #F9A825; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(249, 168, 37, 0.3);"
+                                        style="background-color: #F9A825; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(249, 168, 37, 0.3); font-size: 0.8rem;"
                                         data-id="<?= $row['id'] ?>" 
                                         data-fname="<?= htmlspecialchars($row['fname']) ?>" 
                                         data-surname="<?= htmlspecialchars($row['surname']) ?>" 
@@ -618,7 +650,7 @@ if (!$result) {
                                     <i class="fas fa-edit"></i> Edit
                                 </button>
                                 <button class="btn btn-sm btn-delete" 
-                                        style="background-color: #B71C1C; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(183, 28, 28, 0.3);"
+                                        style="background-color: #B71C1C; border: none; color: white; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 4px rgba(183, 28, 28, 0.3); font-size: 0.8rem;"
                                         data-id="<?= $row['id'] ?>" 
                                         data-name="<?= htmlspecialchars($row['fname'] . ' ' . $row['surname']) ?>">
                                     <i class="fas fa-trash-alt"></i> Delete
@@ -681,37 +713,37 @@ if (!$result) {
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label for="edit_fname" class="form-label">First Name</label>
-                            <input type="text" class="form-control" id="edit_fname" name="fname" required>
+                            <input type="text" class="form-control" id="edit_fname" name="fname" required style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-4">
                             <label for="edit_mname" class="form-label">Middle Name</label>
-                            <input type="text" class="form-control" id="edit_mname" name="mname">
+                            <input type="text" class="form-control" id="edit_mname" name="mname" style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-4">
                             <label for="edit_surname" class="form-label">Surname</label>
-                            <input type="text" class="form-control" id="edit_surname" name="surname" required>
+                            <input type="text" class="form-control" id="edit_surname" name="surname" required style="font-size: 0.8rem;">
                         </div>
                     </div>
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-6">
                             <label for="edit_phoneNumber" class="form-label">Phone Number</label>
-                            <input type="tel" class="form-control" id="edit_phoneNumber" name="phoneNumber" required>
+                            <input type="tel" class="form-control" id="edit_phoneNumber" name="phoneNumber" required style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-6">
                             <label for="edit_email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="edit_email" name="email">
+                            <input type="email" class="form-control" id="edit_email" name="email" style="font-size: 0.8rem;">
                         </div>
                     </div>
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-6">
                             <label for="edit_DOB" class="form-label">Date of Birth</label>
-                            <input type="date" class="form-control" id="edit_DOB" name="DOB" required>
+                            <input type="date" class="form-control" id="edit_DOB" name="DOB" required style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-6">
                             <label for="edit_gender" class="form-label">Gender</label>
-                            <select class="form-select" id="edit_gender" name="gender" required>
+                            <select class="form-select" id="edit_gender" name="gender" required style="font-size: 0.8rem;">
                                 <option value="">Select Gender</option>
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
@@ -724,15 +756,15 @@ if (!$result) {
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label for="edit_region" class="form-label">Region</label>
-                            <input type="text" class="form-control" id="edit_region" name="region" required>
+                            <input type="text" class="form-control" id="edit_region" name="region" required style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-4">
                             <label for="edit_district" class="form-label">District</label>
-                            <input type="text" class="form-control" id="edit_district" name="district" required>
+                            <input type="text" class="form-control" id="edit_district" name="district" required style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-4">
                             <label for="edit_street" class="form-label">Street</label>
-                            <input type="text" class="form-control" id="edit_street" name="street" required>
+                            <input type="text" class="form-control" id="edit_street" name="street" required style="font-size: 0.8rem;">
                         </div>
                     </div>
 
@@ -741,7 +773,7 @@ if (!$result) {
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="edit_id_type" class="form-label">ID Type</label>
-                            <select class="form-select" id="edit_id_type" name="id_type" required>
+                            <select class="form-select" id="edit_id_type" name="id_type" required style="font-size: 0.8rem;">
                                 <option value="">Select ID Type</option>
                                 <option value="Voter ID">Voter ID</option>
                                 <option value="National ID">National ID (NIDA)</option>
@@ -750,21 +782,21 @@ if (!$result) {
                         </div>
                         <div class="col-md-6">
                             <label for="edit_id_number" class="form-label">ID Number</label>
-                            <input type="text" class="form-control" id="edit_id_number" name="id_number" required>
+                            <input type="text" class="form-control" id="edit_id_number" name="id_number" required style="font-size: 0.8rem;">
                         </div>
                     </div>
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-12">
                             <label for="edit_occupation" class="form-label">Occupation</label>
-                            <input type="text" class="form-control" id="edit_occupation" name="occupation" required>
+                            <input type="text" class="form-control" id="edit_occupation" name="occupation" required style="font-size: 0.8rem;">
                         </div>
                     </div>
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-12">
                             <label for="edit_address" class="form-label">Address</label>
-                            <textarea class="form-control" id="edit_address" name="address" rows="2" required></textarea>
+                            <textarea class="form-control" id="edit_address" name="address" rows="2" required style="font-size: 0.8rem;"></textarea>
                         </div>
                     </div>
 
@@ -773,11 +805,11 @@ if (!$result) {
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="edit_id_attachment" class="form-label">ID Attachment (PDF only, max 2MB)</label>
-                            <input type="file" class="form-control" id="edit_id_attachment" name="id_attachment" accept=".pdf">
+                            <input type="file" class="form-control" id="edit_id_attachment" name="id_attachment" accept=".pdf" style="font-size: 0.8rem;">
                         </div>
                         <div class="col-md-6">
                             <label for="edit_passport_photo" class="form-label">Passport Photo (JPG/PNG, max 2MB)</label>
-                            <input type="file" class="form-control" id="edit_passport_photo" name="passport_photo" accept=".jpg,.jpeg,.png">
+                            <input type="file" class="form-control" id="edit_passport_photo" name="passport_photo" accept=".jpg,.jpeg,.png" style="font-size: 0.8rem;">
                         </div>
                     </div>
                 </form>

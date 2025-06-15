@@ -25,7 +25,7 @@ $team = $conn->query("SELECT * FROM team_members_about");
     <style>
         body {
             background-color: #f8fafc;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .navbar {

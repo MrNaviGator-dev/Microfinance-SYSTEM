@@ -55,7 +55,7 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
     body {
       background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
       color: var(--text-dark);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       min-height: 100vh;
       padding: 40px 0;
     }
@@ -86,9 +86,10 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
     }
 
     .form-label {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 0.5rem;
+      font-size: 1.1rem;
     }
 
     .form-control, .form-select {
@@ -113,8 +114,10 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
     .btn {
       padding: 12px 24px;
       border-radius: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: 'Times New Roman', Times, serif;
       transition: all 0.3s ease;
+      font-size: 1.1rem;
     }
 
     .btn-success {
@@ -175,6 +178,8 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
     .client-info p {
       margin: 0;
       color: var(--text-dark);
+      font-size: 1.1rem;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     .client-info strong {
@@ -228,7 +233,7 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
                     <p><strong>Phone:</strong> <?php echo htmlspecialchars($selectedClient['phoneNumber']); ?></p>
                   </div>
                   <div class="col-md-6">
-                    <p><strong>Phone:</strong> <?php echo htmlspecialchars($selectedClient['phoneNumber'] ?? 'Not specified'); ?></p>
+                    <p><strong>Street:</strong> <?php echo htmlspecialchars($selectedClient['street'] ?? 'Not specified'); ?></p>
                     <p><strong>Email:</strong> <?php echo htmlspecialchars($selectedClient['email'] ?? 'Not specified'); ?></p>
                   </div>
                 </div>
@@ -246,9 +251,12 @@ if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
                 <label for="loan_type" class="form-label">Loan Type</label>
                 <select class="form-select" id="loan_type" name="loan_type" required>
                   <option value="" disabled selected>-- Select Loan Type --</option>
-                  <option value="Business"><i class="fas fa-briefcase"></i> Business</option>
-                  <option value="Education"><i class="fas fa-graduation-cap"></i> Education</option>
-                  <option value="Personal"><i class="fas fa-user"></i> Personal</option>
+                  <option value="Business"><i class="fas fa-briefcase"></i> Business Loan</option>
+                  <option value="Education"><i class="fas fa-graduation-cap"></i> Education loan</option>
+                  <option value="Personal"><i class="fas fa-user"></i> Personal loan</option>
+                  <option value="Agriculture"><i class="fas fa-user"></i> Agricultural Loan</option>
+                  <option value="Emergency"><i class="fas fa-user"></i> Emergency Loan</option>
+
                 </select>
               </div>
 

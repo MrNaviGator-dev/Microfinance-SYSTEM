@@ -229,10 +229,10 @@ if ($step == 'reset') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        /* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); */
         
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             min-height: 100vh;
             display: flex;
@@ -452,9 +452,9 @@ if ($step == 'reset') {
                             <i class="bi bi-send me-2"></i>Send Reset OTP
                         </button>
                     </form>
-                    <a href="index.php" class="back-link">
+                    <button onclick="window.location.href='index.php';" class="btn btn-outline-secondary btn-sm d-block mx-auto mt-4">
                         <i class="bi bi-arrow-left me-1"></i>Back to Login
-                    </a>
+                    </button>
                 
                 <?php elseif ($step == 'verify'): ?>
                     <div class="otp-info">
@@ -472,9 +472,9 @@ if ($step == 'reset') {
                             <i class="bi bi-shield-check me-2"></i>Verify OTP
                         </button>
                     </form>
-                    <a href="resert_password.php" class="back-link">
+                    <button onclick="window.location.href='resert_password.php';" class="btn btn-outline-secondary btn-sm d-block mx-auto mt-4">
                         <i class="bi bi-arrow-left me-1"></i>Back to Request
-                    </a>
+                    </button>
                 
                 <?php elseif ($step == 'reset'): ?>
                     <form method="post" action="resert_password.php?step=reset">

@@ -39,7 +39,7 @@ $formattedAmount = number_format($totalDisbursed, 2);
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /> -->
   <style>
     :root {
       --primary-color: #00008B;
@@ -59,7 +59,7 @@ $formattedAmount = number_format($totalDisbursed, 2);
 
     body {
       background: var(--background-color);
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       min-height: 100vh;
       color: var(--text-primary);
     }
@@ -79,8 +79,8 @@ $formattedAmount = number_format($totalDisbursed, 2);
     .nav-link {
       color: var(--nav-text) !important;
       font-weight: 600;
-      font-size: 16.5px;
-      padding: 12px 20px;
+      font-size: 17px;
+      padding: 15px 22px;
       border-radius: 8px;
       margin: 0 5px;
       transition: all 0.2s ease;

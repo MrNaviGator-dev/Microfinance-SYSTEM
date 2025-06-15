@@ -79,7 +79,6 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
     <title>Client Details</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #1a237e;
@@ -97,7 +96,7 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
         body {
             background-color: var(--background-color);
             color: var(--text-color);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .client-details-container {
@@ -117,10 +116,12 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.5rem 1rem;
+            padding: 0.5rem 1.5rem;
             border-radius: 6px;
             transition: all 0.2s ease;
             box-shadow: 0 2px 4px rgba(15, 44, 89, 0.2);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
         }
         
         .back-button:hover {
@@ -132,9 +133,10 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
         h1 {
             color: var(--primary-color);
             font-weight: 700;
-            font-size: 2rem;
+            font-size: 2.5rem;
             margin-bottom: 1.5rem;
             letter-spacing: 0.5px;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .section-title {
@@ -143,10 +145,11 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
             font-weight: 600;
             margin-bottom: 1rem;
             padding: 0.5rem 1rem;
-            font-size: 0.95rem;
+            font-size: 1.1rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             border-radius: 4px;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .detail-card {
@@ -165,12 +168,14 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
             font-weight: 600;
             color: var(--text-light);
             margin-bottom: 0.25rem;
-            font-size: 0.85rem;
+            font-size: 1rem;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .info-value {
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 1.1rem;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .document-container {
@@ -190,9 +195,10 @@ $backUrl = "view.php" . (isset($_GET['search']) ? "?search=" . urlencode($_GET['
             font-weight: 600;
             margin-bottom: 1rem;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 1.1rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .document-image {

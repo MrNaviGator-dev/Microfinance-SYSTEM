@@ -173,7 +173,7 @@ if (!empty($_SESSION['Admin'])) {
             margin: 0; 
             padding: 0; 
             box-sizing: border-box; 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
@@ -198,8 +198,10 @@ if (!empty($_SESSION['Admin'])) {
 
         .title h1 {
             margin: 0;
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn {
@@ -215,8 +217,9 @@ if (!empty($_SESSION['Admin'])) {
             text-decoration: none;
             transition: all 0.2s;
             font-weight: 500;
-            font-size: 0.875rem;
+            font-size: 0.95rem;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn:hover {
@@ -262,11 +265,11 @@ if (!empty($_SESSION['Admin'])) {
                 transparent 100%);
         }
 
-        .card-header {
-            padding: 1.25rem 1.5rem;
-            font-weight: 600;
+        .card-header span {
+            font-size: 1.25rem;
+            font-weight: 700;
             color: var(--primary-color);
-            font-size: 1.125rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .status-cards {
@@ -293,15 +296,10 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .status-card h3 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin: 0;
-            line-height: 1;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
+            font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .status-card p {
@@ -335,25 +333,21 @@ if (!empty($_SESSION['Admin'])) {
         }
 
         .table th {
-            background-color: var(--white);
-            color: var(--text-light);
-            font-weight: 600;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            padding: 1rem;
             text-align: left;
-            padding: var(--space-md) var(--space-lg);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            position: relative;
-            z-index: 10;
-            border-bottom: 2px solid var(--light-bg);
+            border-bottom: 2px solid var(--primary-dark);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td {
-            padding: var(--space-md) var(--space-lg);
+            padding: 1rem;
             vertical-align: middle;
-            border-bottom: 1px solid var(--light-bg);
             font-size: 0.95rem;
             color: var(--text-dark);
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .table tbody tr {
@@ -492,6 +486,7 @@ if (!empty($_SESSION['Admin'])) {
             margin-bottom: 0;
             font-size: 0.95rem;
             opacity: 0.8;
+            font-family: 'Times New Roman', Times, serif;
         }
 
 

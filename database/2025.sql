@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 01, 2025 at 02:08 AM
+-- Generation Time: Jun 14, 2025 at 03:25 AM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 7.3.33
 
@@ -98,9 +98,10 @@ INSERT INTO `clients1` (`Id`, `fname`, `mname`, `surname`, `phoneNumber`, `DOB`,
 (47, 'Alex', 'Silvester', 'Chalamila', '0716294829', '2004-10-12', 'alexchalamila@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Mpemba', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (48, 'Anna', 'J', 'Hamisi', '0778129215', '2002-10-14', 'annahamisi@gmail.com', 'Female', 'Kilimanjaro', 'Same', 'Boma', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
 (49, 'Godfrey', 'B', 'Boniface', '0697604454', '2015-10-06', 'godfrey22@gmail.com', 'Male', 'Arusha', 'Arusha City', 'Mianzini', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Dear, Amani J Moshi reveal your attachment and try again to apply.', 'Rejected', '2025-05-18 21:23:50'),
+(50, 'Amani', 'J', 'Moshi', '0612930220', '2002-11-11', 'amanimoshi1@gmail.com', 'Male', 'Dar es Salaam', 'Kinondoni', 'Kinondoni', 'Under review', 'Pending', '2025-05-18 21:23:50'),
 (51, 'Jackline', 'M', 'Matemu', '0628993388', '2000-02-15', 'jacklinematemu@gmail.com', 'Female', 'Kilimanjaro', 'Rombo', 'Rombo', 'Good, welcome to our offices for further steps', 'Approved', '2025-05-18 21:23:50'),
-(53, 'Noel', 'Boniface', 'Mwansembo', '0654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'You are not qualified, due to age limit.', 'Rejected', '2025-05-18 21:23:50');
+(53, 'Noel', 'Boniface', 'Mwansembo', '0654646645', '2024-10-15', 'noel20241@gmail.com', 'Male', 'Songwe', 'Tunduma', 'Sogea', 'Dear Noel, Mwansembo B Your application have been approved', 'Approved', '2025-05-18 21:23:50'),
+(64, 'Peter', 'Jacob', 'Kibona', '0746294839', '2002-06-11', 'peterkibona@gmail.com', 'Male', 'Dar es Salaam', 'Temeke', 'Temeke', 'Good, Welcome to our office as located on the map', 'Approved', '2025-06-09 22:00:52');
 
 -- --------------------------------------------------------
 
@@ -128,7 +129,10 @@ INSERT INTO `clients2` (`id`, `id_type`, `occupation`, `address`, `id_number`, `
 (49, 'National ID', 'Laboratory Scientist', '12, ARUSHA', '19991004512210000128', 'uploads/681df4c333eba.pdf', 'uploads/6826ae00dc649_photo.jpeg'),
 (50, 'Voter ID', 'Daily worker ', 'P.O.BOX 33, KINONDONI', 'T-2231-2222-2221-21', 'uploads/681f4b77f2ea3.pdf', 'uploads/681f4b77f36bb.jpeg'),
 (51, 'Voter ID', 'Day worker', '44, MOSHI', 'T-2231-2222-2221-21', 'uploads/681fe2f797bc3.pdf', 'uploads/681fe2f797e87.jpg'),
-(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/683b9850b3880_id.pdf', 'uploads/682262682aa84.png');
+(53, 'Voter ID', 'Network administrator', 'P.O.BOX 45, SONGWE', 'T-2231-2222-2221-21', 'uploads/683b9850b3880_id.pdf', 'uploads/682262682aa84.png'),
+(63, 'Voter ID', 'Laboratory Scientist', '23, TEMEKE', 'T-2231-2222-2221-21', 'uploads/68475a5b16a65.pdf', 'uploads/68475a5b16f2e.png'),
+(64, 'Voter ID', 'Laboratory Scientist', '23, TEMEKE', 'T-2231-2222-2221-21', 'uploads/68475a9dbba18.pdf', 'uploads/68475a9dbbee2.png'),
+(65, 'Voter ID', 'Laboratory Scientist', '23, TEMEKE', 'T-2231-2222-2221-21', 'uploads/68475aa503a1a.pdf', 'uploads/68475aa503e8a.png');
 
 -- --------------------------------------------------------
 
@@ -209,7 +213,8 @@ INSERT INTO `collateral` (`id`, `item_name`, `item_value`, `item_description`, `
 (3, 'Plot of land', '20000000.00', 'Plot for Bond', 'Excellent', '2025-05-10 16:11:58', 'uploads/collateral/681f509e4662a.jpg', 49, 49, 'uploads/collateral/proofs/6820647267097.pdf'),
 (13, 'Car-Suzuki', '12000000.00', 'Bond', 'Good', '2025-05-10 19:12:28', 'uploads/collateral/photos/681f7aecc5ea4.jpg', 50, 50, 'uploads/collateral/proofs/683b98cd66042.pdf'),
 (14, 'Car', '50000.00', 'Bond', 'Fair', '2025-05-17 00:35:33', 'uploads/collateral/photos/6827afa561767.png', 51, 51, 'uploads/collateral/proofs/6827afa561ab5.pdf'),
-(16, 'Plot', '6000000.00', 'Loan Bond', 'Excellent', '2025-05-22 15:13:55', 'uploads/collateral/photos/682f150391d5d.jpg', 53, 53, 'uploads/collateral/proofs/683b992535761.pdf');
+(16, 'Plot', '6000000.00', 'Loan Bond', 'Excellent', '2025-05-22 15:13:55', 'uploads/collateral/photos/682f150391d5d.jpg', 53, 53, 'uploads/collateral/proofs/683b992535761.pdf'),
+(17, 'Car-Suzuki', '4000000.00', 'Bond for Loan', 'Excellent', '2025-06-10 01:11:20', 'uploads/collateral/photos/68475c08a8e1d.jpg', 64, 54, 'uploads/collateral/proofs/68475c08ab988.pdf');
 
 -- --------------------------------------------------------
 
@@ -251,7 +256,9 @@ INSERT INTO `filled_applications` (`id`, `name`, `phone`, `email`, `form_path`, 
 (1, 'NaviGator Pro', '0716294829', 'navigator@gmail.com', 'uploads/filled_forms/6827c4062a369_NaviGator Pro.pdf', '2025-05-16 23:02:30', 'approved', 'Good, Welcome At Mianzini office'),
 (2, 'PETER MKUMBO', '0716294829', 'petermkumbo11@gmail.com', 'uploads/filled_forms/682a5f3cb2675_PETER MKUMBO.pdf', '2025-05-18 22:29:16', 'approved', 'Good reference welcome to our office as directed on the map'),
 (3, 'Agent Of Router', '2457689499444', 'agentofrouter@gmail.com', 'uploads/filled_forms/682a61759c47d_Agent Of Router.pdf', '2025-05-18 22:38:45', 'rejected', 'You are not Tanzanian'),
-(5, 'Marry Mshubi', '0712435666', 'marrymshubi@gmail.com', 'uploads/filled_forms/682c6204186cc_Marry Mshubi.pdf', '2025-05-20 11:05:40', 'approved', 'Dear, Marry Mshubi congratulations to complete applications, please visit our office directed in map');
+(5, 'Marry Mshubi', '0712435666', 'marrymshubi@gmail.com', 'uploads/filled_forms/682c6204186cc_Marry Mshubi.pdf', '2025-05-20 11:05:40', 'approved', 'Dear, Marry Mshubi congratulations to complete applications, please visit our office directed in map'),
+(6, 'Godfrey Boniface', '0746294839', 'godfreyboniface11@gmail.com', 'uploads/filled_forms/6844627c6519b_Godfrey Boniface.pdf', '2025-06-07 16:02:04', 'approved', 'Good'),
+(7, 'Athuman Hamis', '0799005544', 'godfreybon@gmail.com', 'uploads/filled_forms/68475eed23803_Athuman Hamis.pdf', '2025-06-09 22:23:41', 'rejected', 'please review your form is empty');
 
 -- --------------------------------------------------------
 
@@ -281,7 +288,8 @@ INSERT INTO `guarantor` (`id`, `kin1_first_name`, `kin1_last_name`, `kin1_relati
 (50, 'Hemed', 'Mwaimu', 'Brother', '255678484884', 'Tanga', 'Lushoto', 'Lushoto'),
 (51, 'Abel', 'Chapuga', 'Uncle', '0734256677', 'Morogoro', 'Morogoro', 'Lushoto'),
 (52, 'Watson ', 'Boniface', 'Uncle', '255728833994', 'Morogoro', 'Kilombero', 'Kilombero'),
-(53, 'Guara', 'Gant', 'Community leader', '25571635454', 'Katavi', 'Tanganyika', 'Katavi');
+(53, 'Guara', 'Gant', 'Community leader', '25571635454', 'Katavi', 'Tanganyika', 'Katavi'),
+(54, 'Godfret', 'Boniface', 'Brother', '0647474748', 'Mbeya', 'Mbeya Urban', 'Mbeye');
 
 -- --------------------------------------------------------
 
@@ -311,7 +319,8 @@ INSERT INTO `loan_applications` (`client_id`, `staff_registrar_id`, `loan_type`,
 (48, 10, 'Business', '100000.00', 25, 'Business activities', '101500', '4000', 'Approved', '2025-05-09 15:57:47'),
 (49, 10, 'Education', '500000.00', 25, 'fees', '507500', '20000', 'Approved', '2025-05-13 01:39:47'),
 (50, 10, 'Business', '50000.00', 25, 'business', '50750', '2000', 'Rejected', '2025-05-13 01:50:07'),
-(51, 10, 'Business', '60000.00', 28, 'Business', '60900', '2143', 'Approved', '2025-05-13 02:17:49');
+(51, 10, 'Business', '60000.00', 28, 'Business', '60900', '2143', 'Approved', '2025-05-13 02:17:49'),
+(52, 10, 'Business', '50000.00', 2, 'Business', '50750', '25375', 'Pending', '2025-06-10 01:12:53');
 
 -- --------------------------------------------------------
 
@@ -417,7 +426,74 @@ INSERT INTO `payments` (`id`, `receipt_number`, `amount`, `payment_date`, `payme
 (85, 'RCP-20250531-0001', '4000.00', '2025-05-31 20:52:11', 'At Office', 48),
 (86, 'RCP-20250531-0002', '8000.00', '2025-05-31 20:52:21', 'At Office', 47),
 (87, 'RCP-20250531-0003', '2143.00', '2025-05-31 20:52:31', 'At Office', 51),
-(88, 'RCP-20250531-0004', '20000.00', '2025-05-31 20:52:40', 'At Office', 49);
+(88, 'RCP-20250531-0004', '20000.00', '2025-05-31 20:52:40', 'At Office', 49),
+(89, 'RCP-20250604-0001', '4000.00', '2025-06-04 14:21:03', 'At Office', 48),
+(90, 'RCP-20250604-0002', '8000.00', '2025-06-04 14:21:34', 'At Office', 47),
+(91, 'RCP-20250604-0003', '2143.00', '2025-06-04 14:21:43', 'At Office', 51),
+(92, 'RCP-20250604-0004', '20000.00', '2025-06-04 14:21:52', 'At Office', 49),
+(93, 'RCP-20250606-0001', '2143.00', '2025-06-06 18:41:57', 'At Office', 51),
+(94, 'RCP-20250606-0002', '4000.00', '2025-06-06 19:08:50', 'At Office', 48),
+(95, 'RCP-20250610-0001', '4000.00', '2025-06-10 19:28:54', 'At Office', 48),
+(96, 'RCP-20250610-0002', '8000.00', '2025-06-10 19:29:19', 'At Office', 47),
+(97, 'RCP-20250610-0003', '2143.00', '2025-06-10 19:30:25', 'At Office', 51),
+(98, 'RCP-20250614-0001', '4000.00', '2025-06-14 01:59:10', 'At Office', 48),
+(99, 'RCP-20250614-0002', '8000.00', '2025-06-14 03:05:45', 'At Office', 47);
+
+--
+-- Triggers `payments`
+--
+DELIMITER $$
+CREATE TRIGGER `create_penalty` AFTER INSERT ON `payments` FOR EACH ROW BEGIN
+    DECLARE overdue_days INT;
+    DECLARE daily_payment DECIMAL(10,2);
+    DECLARE total_repayment DECIMAL(10,2);
+    DECLARE amount_paid DECIMAL(10,2);
+    
+    -- Get loan details
+    SELECT 
+        l.daily_payment,
+        l.total_repayment,
+        COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = NEW.client_id), 0)
+    INTO daily_payment, total_repayment, amount_paid
+    FROM loan_applications l
+    WHERE l.client_id = NEW.client_id;
+    
+    -- Calculate overdue days
+    SET overdue_days = DATEDIFF(CURDATE(), DATE_ADD((SELECT application_date FROM loan_applications WHERE client_id = NEW.client_id), INTERVAL 1 DAY)) - 
+                      (SELECT COUNT(*) FROM payments WHERE client_id = NEW.client_id);
+    
+    -- If there are overdue days and client hasn't fully paid
+    IF overdue_days > 0 AND amount_paid < total_repayment THEN
+        -- Calculate penalty amount (1% of daily payment per overdue day)
+        INSERT INTO penalties (client_id, amount)
+        VALUES (NEW.client_id, daily_payment * overdue_days * 0.01);
+    END IF;
+END
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `penalties`
+--
+
+CREATE TABLE `penalties` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `penalty_date` datetime NOT NULL DEFAULT current_timestamp(),
+  `paid_date` datetime DEFAULT NULL,
+  `status` enum('unpaid','paid') NOT NULL DEFAULT 'unpaid'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `penalties`
+--
+
+INSERT INTO `penalties` (`id`, `client_id`, `amount`, `penalty_date`, `paid_date`, `status`) VALUES
+(1, 48, '600.00', '2025-06-14 01:59:10', NULL, 'unpaid'),
+(2, 47, '1360.00', '2025-06-14 03:05:45', NULL, 'unpaid');
 
 -- --------------------------------------------------------
 
@@ -437,7 +513,7 @@ CREATE TABLE `reset_codes` (
 --
 
 INSERT INTO `reset_codes` (`id`, `user_id`, `code`, `created_at`) VALUES
-(12, 12, '327934', '2025-05-19 17:50:18');
+(22, 12, '489098', '2025-06-09 23:07:15');
 
 -- --------------------------------------------------------
 
@@ -532,7 +608,7 @@ CREATE TABLE `team_members` (
 
 INSERT INTO `team_members` (`id`, `fname`, `lname`, `email`, `password`, `utype`) VALUES
 (10, 'Germana', 'Sully', 'germanasully1@gmail.com', '$2y$10$Cxu8gNoLb0qNBqhp5i0iTeAcj/jSeA0NqcZ2r3ODREzzV4SvsDcdu', 'worker'),
-(12, 'Godfrey', 'Boniface', 'godfreyboniface11@gmail.com', '$2y$10$OySTdIfadompXkQBKEtYvud870uony9tjxHm6c3r7/NX/OiwRELjy', 'Admin'),
+(12, 'Godfrey', 'Boniface', 'godfreyboniface11@gmail.com', '$2y$10$6OCCL./7FOVCaAmbyd10cuSHRpuswr7rF6XAggPEWuodetD/JVuPC', 'Admin'),
 (13, 'Watson', 'Mwansembo', 'watsonhuruma14@gmail.com', '$2y$10$iOyzCkPMUd.dbnBT5sgbCOUQOqHc7fYKDIId7kD3LXiw..ZMRVAQu', 'worker');
 
 -- --------------------------------------------------------
@@ -687,6 +763,13 @@ ALTER TABLE `payments`
   ADD KEY `client_id` (`client_id`);
 
 --
+-- Indexes for table `penalties`
+--
+ALTER TABLE `penalties`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `client_id` (`client_id`);
+
+--
 -- Indexes for table `reset_codes`
 --
 ALTER TABLE `reset_codes`
@@ -758,13 +841,13 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `clients1`
 --
 ALTER TABLE `clients1`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
 
 --
 -- AUTO_INCREMENT for table `clients2`
 --
 ALTER TABLE `clients2`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
 
 --
 -- AUTO_INCREMENT for table `clients_additional_info`
@@ -788,7 +871,7 @@ ALTER TABLE `clients_uploads`
 -- AUTO_INCREMENT for table `collateral`
 --
 ALTER TABLE `collateral`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
@@ -800,19 +883,19 @@ ALTER TABLE `contact_messages`
 -- AUTO_INCREMENT for table `filled_applications`
 --
 ALTER TABLE `filled_applications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `guarantor`
 --
 ALTER TABLE `guarantor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- AUTO_INCREMENT for table `loan_applications`
 --
 ALTER TABLE `loan_applications`
-  MODIFY `client_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `client_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT for table `loan_repayments`
@@ -830,13 +913,19 @@ ALTER TABLE `manual_payments`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=89;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100;
+
+--
+-- AUTO_INCREMENT for table `penalties`
+--
+ALTER TABLE `penalties`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `reset_codes`
 --
 ALTER TABLE `reset_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `sms_logs`
@@ -878,7 +967,7 @@ ALTER TABLE `upload`
 -- AUTO_INCREMENT for table `verification_codes`
 --
 ALTER TABLE `verification_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=116;
 
 --
 -- Constraints for dumped tables
@@ -916,6 +1005,12 @@ ALTER TABLE `manual_payments`
 --
 ALTER TABLE `payments`
   ADD CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`client_id`) REFERENCES `clients1` (`Id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `penalties`
+--
+ALTER TABLE `penalties`
+  ADD CONSTRAINT `penalties_ibfk_1` FOREIGN KEY (`client_id`) REFERENCES `clients1` (`Id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `reset_codes`

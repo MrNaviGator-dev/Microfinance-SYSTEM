@@ -185,7 +185,8 @@ if (!empty($_SESSION['Admin'])) {
         .form-preview-header h3 {
             margin: 0;
             font-size: 1.25rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .close-btn {
@@ -250,6 +251,7 @@ if (!empty($_SESSION['Admin'])) {
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
             box-shadow: 0 4px 15px rgba(0, 0, 139, 0.3);
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .download-btn:hover {
@@ -272,6 +274,7 @@ if (!empty($_SESSION['Admin'])) {
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
             box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .cancel-btn:hover {
@@ -284,7 +287,7 @@ if (!empty($_SESSION['Admin'])) {
             margin: 0; 
             padding: 0; 
             box-sizing: border-box; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
@@ -295,6 +298,7 @@ if (!empty($_SESSION['Admin'])) {
             min-height: 100vh;
             line-height: 1.5;
             font-size: 16px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .header {
@@ -307,6 +311,7 @@ if (!empty($_SESSION['Admin'])) {
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             position: relative; /* Changed from sticky to relative */
             z-index: 100;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .title {
@@ -318,6 +323,7 @@ if (!empty($_SESSION['Admin'])) {
             margin: 0;
             font-size: 1.5rem;
             font-weight: 600;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn {
@@ -330,6 +336,9 @@ if (!empty($_SESSION['Admin'])) {
             border-radius: 4px;
             text-decoration: none;
             transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn:hover {
@@ -371,6 +380,7 @@ if (!empty($_SESSION['Admin'])) {
             align-items: center;
             gap: var(--space-sm);
             background-color: var(--white);
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .card-header i {
@@ -387,7 +397,7 @@ if (!empty($_SESSION['Admin'])) {
         .table th {
             background-color: var(--white);
             color: var(--text-light);
-            font-weight: 600;
+            font-weight: 700;
             text-align: left;
             padding: var(--space-md) var(--space-lg);
             font-size: 0.8rem;
@@ -396,6 +406,7 @@ if (!empty($_SESSION['Admin'])) {
             position: relative;
             z-index: 10;
             border-bottom: 2px solid var(--light-bg);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td {
@@ -404,6 +415,7 @@ if (!empty($_SESSION['Admin'])) {
             border-bottom: 1px solid var(--light-bg);
             font-size: 0.95rem;
             color: var(--text-dark);
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .table tbody tr {
@@ -439,6 +451,7 @@ if (!empty($_SESSION['Admin'])) {
             margin-bottom: 0.75rem;
             color: var(--text-dark);
             font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .empty-state p {
@@ -446,6 +459,7 @@ if (!empty($_SESSION['Admin'])) {
             max-width: 500px;
             opacity: 0.7;
             line-height: 1.6;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-primary {
@@ -464,6 +478,7 @@ if (!empty($_SESSION['Admin'])) {
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             font-size: 0.875rem;
             line-height: 1.5;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-primary:hover {
@@ -488,6 +503,7 @@ if (!empty($_SESSION['Admin'])) {
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
             font-size: 0.875rem;
             line-height: 1.5;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .btn-secondary:hover {
@@ -511,6 +527,7 @@ if (!empty($_SESSION['Admin'])) {
             border-radius: var(--radius-full);
             box-shadow: 0 1px 2px rgba(0,0,0,0.05);
             line-height: 1.5;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .badge i {
@@ -543,7 +560,7 @@ if (!empty($_SESSION['Admin'])) {
         .modal-title {
             font-weight: 600;
             font-size: 1.125rem;
-            letter-spacing: -0.01em;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .btn-close-white {
@@ -583,6 +600,7 @@ if (!empty($_SESSION['Admin'])) {
             margin-bottom: var(--space-sm);
             color: var(--text-dark);
             font-size: 0.875rem;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         .form-select, .form-control {

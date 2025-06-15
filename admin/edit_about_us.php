@@ -91,6 +91,7 @@ if ($getMission->num_rows > 0) {
             background: linear-gradient(135deg, #f8f9fa 0%, #e3e8ec 100%);
             min-height: 100vh;
             color: var(--dark);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
@@ -125,7 +126,8 @@ if ($getMission->num_rows > 0) {
             font-size: 0.95rem;
             color: var(--secondary);
             margin: 0.5rem 0;
-            font-weight: 500;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .page-title {
@@ -135,6 +137,7 @@ if ($getMission->num_rows > 0) {
             position: relative;
             padding-bottom: 1rem;
             text-align: center;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .page-title::after {
@@ -155,6 +158,7 @@ if ($getMission->num_rows > 0) {
             padding: 0.75rem 1rem;
             font-size: 1rem;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control:focus, .form-select:focus {
@@ -165,9 +169,10 @@ if ($getMission->num_rows > 0) {
         .btn {
             padding: 0.75rem 1.5rem;
             border-radius: 12px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.5px;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-primary {
@@ -191,6 +196,7 @@ if ($getMission->num_rows > 0) {
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.8);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .team-member-card::before {
@@ -258,6 +264,7 @@ if ($getMission->num_rows > 0) {
             background: var(--gradient);
             border-color: transparent;
             color: white;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-group-sm .btn-outline-danger:hover {
@@ -280,26 +287,10 @@ if ($getMission->num_rows > 0) {
 
         .circle {
             width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid white;
-            box-shadow: 0 8px 25px rgba(44, 105, 154, 0.2);
-            transition: all 0.4s ease;
-            position: relative;
-            z-index: 1;
-        }
-
-        .circle:hover {
-            transform: scale(1.08) rotate(2deg);
-            border-color: var(--primary);
-        }
-
-        .section-title {
             color: var(--primary);
+            text-decoration: none;
             font-weight: 600;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
+            transition: all 0.3s ease;
         }
 
         .back-btn {
@@ -308,13 +299,20 @@ if ($getMission->num_rows > 0) {
             gap: 0.5rem;
             color: var(--primary);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            background: rgba(44, 105, 154, 0.05);
         }
 
         .back-btn:hover {
             transform: translateX(-5px);
-            color: var(--secondary);
+            color: white;
+            background: var(--gradient);
+            border-color: transparent;
         }
     </style>
 </head>
@@ -340,7 +338,7 @@ if ($getMission->num_rows > 0) {
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Full Name</label>
-                    <input type="text" name="name" class="form-control" placeholder="e.g. John Doe">
+                    <input type="text" name="name" class="form-control" placeholder="e.g. Watson Boniface">
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Position/Title</label>

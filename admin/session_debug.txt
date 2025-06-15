@@ -161,3 +161,278 @@
     [Admin] => godfreyboniface11@gmail.com
 )
 
+2025-06-05 18:12:35 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-05 18:12:39 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-05 18:12:51 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-05 18:12:56 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-06 18:04:41 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 93
+)
+
+2025-06-06 18:04:44 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 93
+)
+
+2025-06-06 18:05:42 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 93
+)
+
+2025-06-06 18:06:16 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 93
+)
+
+2025-06-06 18:06:20 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 93
+)
+
+2025-06-06 18:09:45 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 94
+)
+
+2025-06-06 18:09:48 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 94
+)
+
+2025-06-06 18:09:59 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 94
+)
+
+2025-06-06 18:10:03 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 94
+)
+
+2025-06-06 18:10:15 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 94
+)
+
+2025-06-07 18:04:16 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-07 18:04:19 - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-07 18:04:25 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-07 18:04:27 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-07 18:05:03 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-07 18:05:09 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:16:49 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:16:53 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:17:29 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:17:35 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:32:59 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:33:14 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:33:53 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-10 00:33:59 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-14 02:30:56 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:34:39 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:35:01 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:36:31 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:37:14 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:39:38 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:39:51 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:39:54 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:41:12 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:41:59 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 02:42:05 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+    [last_payment_id] => 99
+)
+
+2025-06-14 16:35:35 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+

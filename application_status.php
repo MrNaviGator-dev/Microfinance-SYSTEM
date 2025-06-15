@@ -113,10 +113,13 @@ if (isset($_POST['search'])) {
             --text-light: #6b7280;
         }
 
+        * {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+
         body {
             background: linear-gradient(135deg, var(--primary-light) 0%, rgba(255,255,255,0.5) 100%);
             min-height: 100vh;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
         .navbar {

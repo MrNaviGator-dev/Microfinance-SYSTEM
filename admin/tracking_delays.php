@@ -83,12 +83,13 @@ while ($row = mysqli_fetch_assoc($result)) {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
             background-color: #f8fafc;
             min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
@@ -113,7 +114,8 @@ while ($row = mysqli_fetch_assoc($result)) {
 
         .welcome-text {
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-button {
@@ -126,8 +128,9 @@ while ($row = mysqli_fetch_assoc($result)) {
             border-radius: 8px;
             color: white;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 700;
             transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-button:hover {
@@ -153,12 +156,14 @@ while ($row = mysqli_fetch_assoc($result)) {
             color: #64748b;
             font-size: 0.875rem;
             margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .summary-card p {
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #1e293b;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .summary-card.warning {
@@ -183,26 +188,30 @@ while ($row = mysqli_fetch_assoc($result)) {
         th {
             background: #f8fafc;
             color: #64748b;
-            font-weight: 500;
+            font-weight: 900;
             font-size: 0.875rem;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 0.5px;
         }
 
         td {
             color: #1e293b;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .amount {
-            font-family: 'Segoe UI', monospace;
-            font-weight: 500;
+            font-family: 'Times New Roman', monospace;
+            font-weight: 700;
         }
 
         .status-badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
             background-color: #fee2e2;
             color: #dc2626;
         }
@@ -317,7 +326,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         </td>
                         <td>
                             <div style="display: flex; gap: 0.5rem;">
-                                <a href="payment_history.php?client_id=<?php echo $client['Id']; ?>" class="action-button">
+                                <a href="tracking_history.php?client_id=<?php echo $client['Id']; ?>" class="action-button">
                                     <i class="fas fa-history"></i>
                                     View History
                                 </a>

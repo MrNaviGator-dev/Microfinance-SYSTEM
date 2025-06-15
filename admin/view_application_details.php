@@ -104,6 +104,7 @@ switch($status) {
         
         body {
             background-color: #f9fafb;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .header {
@@ -113,11 +114,13 @@ switch($status) {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn {
             color: white;
             text-decoration: none;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .card {
@@ -128,13 +131,60 @@ switch($status) {
 
         .card-header {
             background-color: var(--primary-light);
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary-color);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .card-body strong {
+            color: #000;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .card-body p {
+            margin-bottom: 1rem;
+            color: #333;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .badge {
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-update-status {
             background-color: #4361ee;
             color: white;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Modal Styles */
+        .modal-title {
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .modal-body label {
+            font-weight: 700;
+            color: #333;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .modal-body input,
+        .modal-body select,
+        .modal-body textarea {
+            font-size: 1rem;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .modal-footer button {
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
     </style>
 </head>

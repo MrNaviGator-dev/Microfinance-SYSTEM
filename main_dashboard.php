@@ -139,7 +139,7 @@ if (mysqli_num_rows($result) > 0) {
 
             box-sizing: border-box;
 
-            font-family: Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
 
         }
 
@@ -595,66 +595,110 @@ if (mysqli_num_rows($result) > 0) {
 
         .dashboard-cards {
             display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 15px;
-            max-width: 1200px;
-            margin: 0 auto;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .card-row.second-row {
+            grid-template-columns: repeat(3, 1fr);
         }
 
         .card {
-            background: white;
-            color: #333;
-            padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #1e90ff;
-            box-shadow: 0 4px 8px rgba(30, 144, 255, 0.1);
-            flex: 1 1 200px;
-            min-height: 120px;
+            background: linear-gradient(145deg, #ffffff, #f9f9f9);
+            border-radius: 15px;
+            padding: 25px;
             text-align: center;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
             text-decoration: none;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 70%);
+            transition: all 0.5s ease;
+            transform: rotate(45deg);
         }
 
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(30, 144, 255, 0.2);
-            border-color: #1976D2;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card:hover:before {
+            transform: scale(1.2) rotate(60deg);
+            opacity: 0.5;
         }
 
         .card-icon {
-            font-size: 24px;
-            margin-bottom: 12px;
+            font-size: 40px;
+            margin-bottom: 18px;
             color: #1e90ff;
+            transition: all 0.3s ease;
         }
 
-        .card-icon.remaining {
-            color: #e67e22;
-        }
-
-        .card-icon.collections {
-            color: #27ae60;
+        .card:hover .card-icon {
+            transform: scale(1.1);
+            color: #0056b3;
         }
 
         .card h3 {
-            margin-bottom: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #1e90ff;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
         }
 
         .card p {
-            font-size: 22px;
-            font-weight: 600;
-            margin: 0;
-            color: #333;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #34495e;
         }
+
+        /* Unique card styles */
+        .card.active-loans {
+            background: linear-gradient(145deg, #e0f7fa, #b2ebf2);
+        }
+        .card.active-loans .card-icon { color: #00796b; }
+        .card.active-loans h3 { color: #004d40; }
+        .card.active-loans p { color: #004d40; }
+
+        .card.total-clients {
+            background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+        }
+        .card.total-clients .card-icon { color: #1976d2; }
+        .card.total-clients h3 { color: #0d47a1; }
+        .card.total-clients p { color: #0d47a1; }
+
+        .card.pending-approvals {
+            background: linear-gradient(145deg, #fff3e0, #ffe0b2);
+        }
+        .card.pending-approvals .card-icon { color: #f57c00; }
+        .card.pending-approvals h3 { color: #e65100; }
+        .card.pending-approvals p { color: #e65100; }
+
+        .card.rejected-applications {
+            background: linear-gradient(145deg, #ffebee, #ffcdd2);
+        }
+        .card.rejected-applications .card-icon { color: #d32f2f; }
+        .card.rejected-applications h3 { color: #b71c1c; }
+        .card.rejected-applications p { color: #b71c1c; }
+
 
        a.card {
 
@@ -929,47 +973,50 @@ if (mysqli_num_rows($result) > 0) {
         </div>
 
         <div class="dashboard-cards">
-            <a href="" class="card">
-                <i class="fas fa-check-circle card-icon"></i>
-                <h3>Active Loans</h3>
-                <p><?php echo number_format($activeLoans); ?></p>
-            </a>
+            <div class="card-row">
+                <a href="" class="card active-loans">
+                    <i class="fas fa-check-circle card-icon"></i>
+                    <h3>Active Loans</h3>
+                    <p><?php echo number_format($activeLoans); ?></p>
+                </a>
 
-            <a href="" class="card">
-                <i class="fas fa-users card-icon" style="color: #2563eb;"></i>
-                <h3 style="color: #2563eb; font-size: 1.1rem; font-weight: 600;">Total Clients</h3>
-                <p style="font-size: 1.5rem; font-weight: 700;"><?php echo number_format($totalClients); ?></p>
-            </a>
+                <a href="" class="card total-clients">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>Total Clients</h3>
+                    <p><?php echo number_format($totalClients); ?></p>
+                </a>
 
-            <a href="" class="card">
-                <i class="fas fa-clock card-icon"></i>
-                <h3>Pending Approvals</h3>
-                <p><?php echo number_format($pendingLoans); ?></p>
-            </a>
+                <a href="" class="card pending-approvals">
+                    <i class="fas fa-clock card-icon"></i>
+                    <h3>Pending Approvals</h3>
+                    <p><?php echo number_format($pendingLoans); ?></p>
+                </a>
 
-            <a href="" class="card">
-                <i class="fas fa-times-circle card-icon"></i>
-                <h3>Rejected Applications</h3>
-                <p><?php echo number_format($rejectedLoans); ?></p>
-            </a>
+                <a href="" class="card rejected-applications">
+                    <i class="fas fa-times-circle card-icon"></i>
+                    <h3>Rejected Applications</h3>
+                    <p><?php echo number_format($rejectedLoans); ?></p>
+                </a>
+            </div>
+            <div class="card-row second-row">
+                <a href="" class="card">
+                    <i class="fas fa-money-bill-wave card-icon"></i>
+                    <h3>Total Amount Disbursed</h3>
+                    <p>Tshs <?php echo number_format($totalPayments, 2); ?></p>
+                </a>
 
-            <a href="" class="card">
-                <i class="fas fa-money-bill-wave card-icon"></i>
-                <h3>Total Amount Disbursed</h3>
-                <p>Tshs <?php echo number_format($totalPayments, 2); ?></p>
-            </a>
+                <a href="" class="card">
+                    <i class="fas fa-money-bill-wave card-icon remaining"></i>
+                    <h3>Remaining Balance</h3>
+                    <p>Tshs <?php echo number_format($remainingBalance, 2); ?></p>
+                </a>
 
-            <a href="" class="card">
-                <i class="fas fa-money-bill-wave card-icon remaining"></i>
-                <h3>Remaining Balance</h3>
-                <p>Tshs <?php echo number_format($remainingBalance, 2); ?></p>
-            </a>
-
-            <a href="" class="card">
-                <i class="fas fa-hand-holding-usd card-icon collections"></i>
-                <h3>Total Collections</h3>
-                <p>Tshs <?php echo number_format($totalCollections, 2); ?></p>
-            </a>
+                <a href="" class="card">
+                    <i class="fas fa-hand-holding-usd card-icon collections"></i>
+                    <h3>Total Collections</h3>
+                    <p>Tshs <?php echo number_format($totalCollections, 2); ?></p>
+                </a>
+            </div>
         </div>
 
     </main>

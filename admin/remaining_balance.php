@@ -67,12 +67,13 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
             background-color: #f8fafc;
             min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
@@ -82,7 +83,7 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         }
 
         .dashboard-header {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
             color: white;
             padding: 2rem;
             margin-bottom: 2rem;
@@ -97,7 +98,8 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
 
         .welcome-text {
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-button {
@@ -110,13 +112,15 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
             border-radius: 8px;
             color: white;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 700;
             transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-button:hover {
             background: rgba(255, 255, 255, 0.2);
             transform: translateY(-1px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .summary-cards {
@@ -131,18 +135,21 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
             padding: 1.5rem;
             border-radius: 8px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 3px solid #1e3a8a;
         }
 
         .summary-card h3 {
             color: #64748b;
             font-size: 0.875rem;
             margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .summary-card p {
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #1e293b;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .progress-container {
@@ -155,7 +162,7 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
 
         .progress-bar {
             height: 100%;
-            background: #0ea5e9;
+            background: #1e3a8a;
             border-radius: 4px;
             transition: width 0.3s ease;
         }
@@ -178,17 +185,40 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
         th {
             background: #f8fafc;
             color: #64748b;
-            font-weight: 500;
+            font-weight: 900;
             font-size: 0.875rem;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 0.5px;
         }
 
         td {
             color: #1e293b;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .amount {
-            font-family: 'Segoe UI', monospace;
+            font-family: 'Times New Roman', monospace;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #1e3a8a;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
             font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #1e40af;
+            transform: translateY(-1px);
         }
 
         .progress-cell {
@@ -204,7 +234,7 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
 
         .progress-fill {
             height: 100%;
-            background: #0ea5e9;
+            background: #1e3a8a;
             border-radius: 3px;
             transition: width 0.3s ease;
         }
@@ -349,10 +379,10 @@ $overall_progress = ($total_paid / ($total_paid + $total_remaining)) * 100;
                         </td>
                         <td>
                             <div class="dropdown" style="position: relative; display: inline-block;">
-                                <button class="action-button" onclick="toggleDropdown(<?php echo $client['Id']; ?>)">
-                                    <i class="fas fa-download"></i>
+                                <button class="action-button" onclick="toggleDropdown(<?php echo $client['Id']; ?>)" style="background: #1e3a8a; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500;">
+                                    <i class="fas fa-download" style="color: white;"></i>
                                     Download Payments
-                                    <i class="fas fa-caret-down" style="margin-left: 5px;"></i>
+                                    <i class="fas fa-caret-down" style="margin-left: 5px; color: white;"></i>
                                 </button>
                                 <div id="dropdown-<?php echo $client['Id']; ?>" class="dropdown-content" style="display: none; position: absolute; background: white; min-width: 160px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); border-radius: 4px; z-index: 1;">
                                     <a href="download_payments.php?client_id=<?php echo $client['Id']; ?>&format=excel" style="display: block; padding: 8px 16px; text-decoration: none; color: #1e293b; transition: background 0.2s;">

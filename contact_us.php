@@ -48,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <style>
     body {
       background: #f8f9fa;
+      font-family: 'Times New Roman', Times, serif;
     }
     .map-responsive {
       overflow: hidden;

@@ -64,20 +64,16 @@ $metrics['avg_payment'] = $payment_stats['avg_payment'];
 $query = "SELECT 
     COUNT(DISTINCT c.Id) as total_overdue,
     SUM(
-        CASE WHEN 
-            (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-            COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) > 0
-        THEN
-            (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-            COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
-        ELSE 0
-        END
+        (LEAST(l.repayment_period, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) * l.daily_payment) -
+        COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
     ) as total_overdue_amount
 FROM clients1 c
 INNER JOIN loan_applications l ON c.Id = l.client_id
 WHERE l.status = 'approved'
-AND (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) > 0";
+AND (
+    (LEAST(l.repayment_period, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) * l.daily_payment) >
+    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
+)";
 $result = mysqli_query($conn, $query);
 $overdue_stats = mysqli_fetch_assoc($result);
 $metrics['total_overdue'] = $overdue_stats['total_overdue'];
@@ -121,12 +117,13 @@ $metrics['amount_today'] = $today_stats['amount_today'];
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
             background-color: #f8fafc;
             min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
@@ -152,13 +149,15 @@ $metrics['amount_today'] = $today_stats['amount_today'];
 
         .welcome-text {
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
             margin-bottom: 0.5rem;
         }
 
         .date-text {
             font-size: 1rem;
             opacity: 0.9;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .metrics-grid {
@@ -194,14 +193,16 @@ $metrics['amount_today'] = $today_stats['amount_today'];
 
         .metric-title {
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 700;
             color: #4b5563;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .metric-value {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #111827;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .details-button {
@@ -216,6 +217,7 @@ $metrics['amount_today'] = $today_stats['amount_today'];
             font-size: 0.875rem;
             margin-top: 1rem;
             transition: background-color 0.2s;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .details-button:hover {
@@ -226,6 +228,7 @@ $metrics['amount_today'] = $today_stats['amount_today'];
             font-size: 0.875rem;
             color: #6b7280;
             margin-top: 0.25rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-button {
@@ -355,16 +358,7 @@ $metrics['amount_today'] = $today_stats['amount_today'];
                     Amount: TSH <?php echo number_format($metrics['total_overdue_amount'], 2); ?>
                 </div>
                 <?php if ($metrics['total_overdue'] > 0): ?>
-                    <div class="button-group" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-                        <a href="overdue_pdf.php" class="details-button" style="background: #dc2626;">
-                            <i class="fas fa-file-pdf"></i>
-                            Download PDF Overdue
-                        </a>
-                        <a href="overdue_details.php" class="details-button">
-                            <i class="fas fa-info-circle"></i>
-                            View Payment Details
-                        </a>
-                    </div>
+                    
                 <?php endif; ?>
             </div>
 

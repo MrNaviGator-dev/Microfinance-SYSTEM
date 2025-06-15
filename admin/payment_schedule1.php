@@ -4,11 +4,11 @@ date_default_timezone_set('Africa/Dar_es_Salaam');
 require_once 'connect.php';
 
 if (empty($_SESSION['Admin'])) {
-    header("Location: home_loan_dashboard.php");
+    header("Location: ../home_loan_dashboard.php");
     exit();
 }
 
-$worker_id = $_SESSION['Admin'];
+$worker_id = $_SESSION['worker'];
 $query = "SELECT fname, lname FROM team_members WHERE id = '$worker_id'";
 $result = mysqli_query($conn, $query);
 
@@ -76,7 +76,78 @@ if (isset($_POST['search'])) {
     }
 }
 
-// Payment processing functionality has been removed - admins can only view payment history
+// Handle Payment
+if (isset($_POST['make_payment'])) {
+    $client_id = intval($_POST['client_id']); 
+    $amount = floatval($_POST['amount']); 
+    $payment_date = date('Y-m-d H:i:s');
+    $today_date = date('Y-m-d');
+    
+    // Check if payment already exists for this date
+    $check_query = "SELECT COUNT(*) as payment_count FROM payments 
+                    WHERE client_id = ? AND DATE(payment_date) = ?";
+    $check_stmt = mysqli_prepare($conn, $check_query);
+    if (!$check_stmt) {
+        die('Error preparing statement: ' . mysqli_error($conn));
+    }
+    
+    mysqli_stmt_bind_param($check_stmt, 'is', $client_id, $today_date);
+    if (!mysqli_stmt_execute($check_stmt)) {
+        die('Error executing statement: ' . mysqli_stmt_error($check_stmt));
+    }
+    
+    $result = mysqli_stmt_get_result($check_stmt);
+    $row = mysqli_fetch_assoc($result);
+    
+    if ($row['payment_count'] > 0) {
+        $error_message = "Payment for today's date (" . date('d/m/Y') . ") already exists. Please wait until tomorrow to make another payment.";
+    } else {
+        mysqli_begin_transaction($conn);
+    
+    try {
+        // Generate receipt number (format: RCP-YYYYMMDD-XXXX)
+        $date_part = date('Ymd');
+        $query = "SELECT MAX(CAST(SUBSTRING_INDEX(receipt_number, '-', -1) AS UNSIGNED)) as last_num 
+                 FROM payments 
+                 WHERE receipt_number LIKE 'RCP-$date_part-%'";
+        $result = mysqli_query($conn, $query);
+        if (!$result) {
+            throw new Exception("Error checking receipt numbers: " . mysqli_error($conn));
+        }
+        
+        $row = mysqli_fetch_assoc($result);
+        $last_num = $row['last_num'] ?? 0;
+        $next_num = str_pad($last_num + 1, 4, '0', STR_PAD_LEFT);
+        $receipt_number = "RCP-$date_part-$next_num";
+        
+        // Insert the payment with receipt number and payment method
+        $insert_query = "INSERT INTO payments (client_id, amount, payment_date, payment_method, receipt_number) 
+                         VALUES (?, ?, ?, 'At Office', ?)";
+        $stmt = mysqli_prepare($conn, $insert_query);
+        if (!$stmt) {
+            throw new Exception("Error preparing statement: " . mysqli_error($conn));
+        }
+        
+        mysqli_stmt_bind_param($stmt, 'idss', $client_id, $amount, $payment_date, $receipt_number);
+        
+        if (!mysqli_stmt_execute($stmt)) {
+            throw new Exception("Error executing statement: " . mysqli_stmt_error($stmt));
+        }
+        
+        $payment_id = mysqli_insert_id($conn);
+        if (!$payment_id) {
+            throw new Exception("Error: Payment was not inserted properly");
+        }
+        
+        mysqli_commit($conn);
+        $_SESSION['last_payment_id'] = $payment_id;
+        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number;
+    } catch (Exception $e) {
+        mysqli_rollback($conn);
+        $error_message = "Error processing payment: " . $e->getMessage();
+    }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -84,14 +155,14 @@ if (isset($_POST['search'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment History Overview</title>
+    <title>Payment Schedule</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         body {
@@ -101,7 +172,7 @@ if (isset($_POST['search'])) {
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -246,16 +317,6 @@ if (isset($_POST['search'])) {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             border: 1px solid rgba(0, 0, 0, 0.05);
         }
-        
-        .results-section {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 16px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            overflow-x: auto;
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
 
         .search-form {
             display: flex;
@@ -279,6 +340,7 @@ if (isset($_POST['search'])) {
             outline: none;
             border-radius: 12px;
             transition: all 0.2s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-input:focus {
@@ -304,6 +366,7 @@ if (isset($_POST['search'])) {
             align-items: center;
             gap: 0.5rem;
             transition: all 0.2s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-button i {
@@ -328,7 +391,7 @@ if (isset($_POST['search'])) {
 
         table {
             width: 100%;
-            min-width: 1100px;
+            min-width: 1200px;
             border-collapse: separate;
             border-spacing: 0 0.75rem;
             margin: 0;
@@ -347,13 +410,9 @@ if (isset($_POST['search'])) {
             background: transparent;
         }
 
-        td, th {
-            padding: 1rem;
-            text-align: left;
-            white-space: nowrap;
-        }
-
         td {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
             background: white;
             position: relative;
         }
@@ -377,26 +436,19 @@ if (isset($_POST['search'])) {
             transform: translateY(-1px);
         }
 
-        td:nth-child(1) { width: 150px; }  /* Name */
-        td:nth-child(2) { width: 120px; }  /* Phone */
-        td:nth-child(3) { width: 130px; }  /* Amount */
-        td:nth-child(4) { width: 130px; }  /* Total */
-        td:nth-child(5) { width: 130px; }  /* Paid */
-        td:nth-child(6) { width: 130px; }  /* Remaining */
-        td:nth-child(7) { width: 120px; }  /* Daily */
-        td:nth-child(8) { width: 120px; }  /* Status */
-        td:nth-child(9) { width: 120px; }  /* Actions */
+        td:nth-child(1) { width: 40px; }   /* ID */
+        td:nth-child(2) { width: 120px; }  /* First Name */
+        td:nth-child(3) { width: 120px; }  /* Last Name */
+        td:nth-child(4) { width: 120px; }  /* Phone */
+        td:nth-child(5) { width: 100px; }  /* Amount */
+        td:nth-child(6) { width: 100px; }  /* Total */
+        td:nth-child(7) { width: 100px; }  /* Daily */
+        td:nth-child(8) { width: 100px; }  /* Status */
+        td:nth-child(9) { width: 200px; }  /* Actions */
 
         td.amount, td.total, td.daily {
             text-align: right;
-        }
-        
-        /* Money formatting for all currency cells to prevent wrapping */
-        td:nth-child(3), td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(7) {
-            text-align: right;
-            font-variant-numeric: tabular-nums;
             font-family: monospace;
-            font-size: 0.9rem;
         }
 
         th {
@@ -613,6 +665,131 @@ if (isset($_POST['search'])) {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             color: white;
         }
+
+        .btn-penalty-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3rem 0.6rem; /* Further adjusted padding */
+            background: #fffbeb;       /* Light yellow background (like .status-pending) */
+            color: #b45309;          /* Dark amber text (like .status-pending) */
+            border: 1px solid #fcd34d; /* Amber border (like .status-pending) */
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            text-decoration: none; /* Ensure it doesn't look like a plain link */
+        }
+
+        .btn-penalty-custom:hover {
+            background: #fff3cd;       /* Slightly darker light yellow on hover */
+            color: #b45309;
+            border-color: #fbc531;   /* Slightly darker amber border on hover */
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(180, 83, 9, 0.15); /* Subtle shadow with amber tint */
+        }
+
+        .btn-penalty-custom i {
+            font-size: 0.75rem;
+            color: #f59e0b;          /* Brighter amber for icon (like btn-warning background) */
+        }
+
+        .btn-penalties {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #c82333 0%, #a71d2a 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 0.75rem;
+        }
+
+        .btn-penalties:hover {
+            background: linear-gradient(135deg, #a71d2a 0%, #7f142e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 4% auto;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 850px;
+            height: 90%;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            padding: 0; /* Remove padding from container */
+        }
+        .modal-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-top: 40px; /* Space for the close button */
+        }
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .modal-footer {
+            padding: 1rem;
+            text-align: right;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .btn-close-bottom {
+            padding: 0.6rem 1.2rem;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-close-bottom:hover {
+            background-color: #5a6268;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -620,14 +797,15 @@ if (isset($_POST['search'])) {
         <div class="dashboard-header">
             <div class="header-content">
                 <div>
-                    <div class="welcome-text">Payment History Overview</div>
+                    <div class="welcome-text">Payment Schedule</div>
                     <div class="date-text">
                         <i class="fas fa-calendar-alt"></i>
                         <?php echo date('l, d M Y'); ?>
                     </div>
                 </div>
                 <div class="header-buttons">
-                 
+                    
+                    
                     <a href="admin_home_dashboard.php" class="dashboard-button">
                         <i class="fas fa-th-large"></i>
                         <span>Dashboard</span>
@@ -675,8 +853,9 @@ if (isset($_POST['search'])) {
                             <th>Amount Paid</th>
                             <th>Remaining</th>
                             <th>Daily Payment</th>
+                            <th>Pay Fine</th>
                             <th>Status</th>
-                            <th>View Details</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -684,11 +863,14 @@ if (isset($_POST['search'])) {
                         <tr>
                             <td><?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?></td>
                             <td><?php echo htmlspecialchars($client['phoneNumber']); ?></td>
-                            <td class="amount">TSH <?php echo number_format($client['amount'], 0); ?></td>
-                            <td class="total">TSH <?php echo number_format($client['total_repayment'], 0); ?></td>
-                            <td>TSH <?php echo number_format($client['amount_paid'], 0); ?></td>
-                            <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 0); ?></td>
-                            <td class="daily">TSH <?php echo number_format($client['daily_payment'], 0); ?></td>
+                            <td class="amount">TSH <?php echo number_format($client['amount'], 2); ?></td>
+                            <td class="total">TSH <?php echo number_format($client['total_repayment'], 2); ?></td>
+                            <td>TSH <?php echo number_format($client['amount_paid'], 2); ?></td>
+                            <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 2); ?></td>
+                            <td class="daily">TSH <?php echo number_format($client['daily_payment'], 2); ?></td>
+                            <td>
+                                <button data-url="penalties.php?client_id=<?php echo htmlspecialchars($client['Id']); ?>" class="btn-penalties">Penalties</button>
+                            </td>
                             <td>
                                 <?php if ($client['amount_paid'] >= $client['total_repayment']): ?>
                                     <span class="status-badge status-paid">Fully Paid</span>
@@ -700,6 +882,16 @@ if (isset($_POST['search'])) {
                             </td>
                             <td>
                                 <div class="action-buttons">
+                                    <?php if (!$client['paid_today'] && $client['amount_paid'] < $client['total_repayment']): ?>
+                                        <form method="POST" action="" style="display: inline;" onsubmit="return confirmPayment(<?php echo htmlspecialchars($client['daily_payment']); ?>)">
+                                            <input type="hidden" name="client_id" value="<?php echo $client['Id']; ?>">
+                                            <input type="hidden" name="amount" value="<?php echo $client['daily_payment']; ?>">
+                                            <button type="submit" name="make_payment" class="pay-button">
+                                                <i class="fas fa-money-bill-wave"></i>
+                                                <span>Make Payment</span>
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
                                     <a href="payment_history_new.php?client_id=<?php echo $client['Id']; ?>" class="history-button">
                                         <i class="fas fa-history"></i>
                                         View History
@@ -724,7 +916,55 @@ if (isset($_POST['search'])) {
             return true;
         }
 
-        // Payment functionality has been removed - admin view only
+        function confirmPayment(amount) {
+            return confirm('You are paying TSH ' + amount.toLocaleString() + ' according to the daily payment schedule.\n\nIs this OK?');
+        }
     </script>
+<!-- Penalty Modal -->
+<div id="penalty-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="modal-body">
+            <iframe id="penalty-iframe" src=""></iframe>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-close-bottom">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('penalty-modal');
+    const iframe = document.getElementById('penalty-iframe');
+    const closeButton = modal.querySelector('.close-button');
+    const closeButtonBottom = modal.querySelector('.btn-close-bottom');
+
+    document.querySelectorAll('.btn-penalties').forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            // Add a parameter to tell penalties.php it's in a modal
+            iframe.src = url + '&view=modal';
+            modal.style.display = 'block';
+        });
+    });
+
+    function closeModal() {
+        modal.style.display = 'none';
+        iframe.src = ''; // Clear src to stop activity
+        location.reload(); // Reload the page to reflect any changes
+    }
+
+    closeButton.addEventListener('click', closeModal);
+    closeButtonBottom.addEventListener('click', closeModal);
+
+    window.addEventListener('click', function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    });
+});
+</script>
+
 </body>
 </html>

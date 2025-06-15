@@ -33,7 +33,7 @@ if (isset($_GET['query'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
             padding: 30px;
             color: #2c3e50;
@@ -43,13 +43,15 @@ if (isset($_GET['query'])) {
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         h2 {
             color: #000080;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 25px;
             font-size: 24px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .search-results {
@@ -80,15 +82,17 @@ if (isset($_GET['query'])) {
         th {
             background-color: #f8f9fa;
             color: #000080;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         td {
             font-size: 14px;
             color: #2c3e50;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         tr:hover {
@@ -102,12 +106,13 @@ if (isset($_GET['query'])) {
             text-decoration: none;
             border-radius: 8px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             transition: all 0.3s ease;
             border: none;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn:hover {
@@ -181,6 +186,7 @@ if (isset($_GET['query'])) {
             position: relative;
             transform: translateY(-20px);
             transition: transform 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .modal.show .modal-content {

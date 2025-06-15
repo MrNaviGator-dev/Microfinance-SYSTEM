@@ -34,7 +34,7 @@ $result = $stmt->get_result();
     <style>
         body {
             background-color: #f3faff;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             position: relative;
             padding-top: 20px;
         }
@@ -66,6 +66,8 @@ $result = $stmt->get_result();
             font-weight: 700;
             border-left: 5px solid #0d6efd;
             padding-left: 15px;
+            font-size: 24px;
+            font-family: 'Times New Roman', Times, serif;
         }
         table tbody tr:hover {
             background-color: #eaf4ff;
@@ -92,6 +94,9 @@ $result = $stmt->get_result();
             border-radius: 10px;
             padding: 8px 16px;
             transition: 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 14px;
         }
         .btn-custom:hover {
             transform: scale(1.05);
@@ -104,6 +109,25 @@ $result = $stmt->get_result();
         }
         .btn-back {
             margin-top: 30px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+        }
+        th {
+            background-color: #e9ecef;
+            color: #0d6efd;
+            font-weight: 700;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #dee2e6;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+        }
+        td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #dee2e6;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
         }
         th.date-col, td.date-col {
             min-width: 150px;

@@ -81,6 +81,7 @@ $teamMember = $teamMemberQuery->fetch_assoc();
             background: linear-gradient(135deg, #f8f9fa 0%, #e3e8ec 100%);
             min-height: 100vh;
             color: var(--dark);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
@@ -94,6 +95,7 @@ $teamMember = $teamMemberQuery->fetch_assoc();
             position: relative;
             padding-bottom: 1rem;
             text-align: center;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .page-title::after {
@@ -120,11 +122,12 @@ $teamMember = $teamMemberQuery->fetch_assoc();
 
         .card h5 {
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 0.8rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control {
@@ -132,6 +135,7 @@ $teamMember = $teamMemberQuery->fetch_assoc();
             border-radius: 12px;
             padding: 0.75rem 1rem;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-control:focus {
@@ -142,11 +146,12 @@ $teamMember = $teamMemberQuery->fetch_assoc();
         .btn {
             padding: 0.75rem 1.5rem;
             border-radius: 12px;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-primary {
@@ -190,6 +195,7 @@ $teamMember = $teamMemberQuery->fetch_assoc();
             border: none;
             padding: 1rem 1.5rem;
             margin-bottom: 1.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .alert-success {

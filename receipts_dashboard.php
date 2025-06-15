@@ -20,7 +20,7 @@ if ($hasSearched) {
                  l.total_repayment, l.daily_payment, l.application_date 
                  FROM clients1 c 
                  INNER JOIN loan_applications l ON c.id = l.client_id 
-                 WHERE CONCAT(c.fname, ' ', c.surname) LIKE ? 
+                 WHERE CONCAT(c.fname, ' ', c.surname) LIKE ? AND l.status = 'approved'
                  ORDER BY l.application_date DESC";
 
         $stmt = $conn->prepare($query);
@@ -40,7 +40,6 @@ if ($hasSearched) {
     <title>Receipts Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #4361ee;
@@ -55,7 +54,7 @@ if ($hasSearched) {
 
         body {
             background-color: var(--bg-color);
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             color: var(--text-color);
             line-height: 1.6;
         }
@@ -65,10 +64,10 @@ if ($hasSearched) {
             padding: 2rem;
         }
         .dashboard-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: #2c5282;
             padding: 2rem;
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             margin-bottom: 2rem;
             color: white;
             position: relative;
@@ -96,20 +95,19 @@ if ($hasSearched) {
         }
         .search-box input {
             padding: 1rem 3.5rem;
-            border-radius: 30px;
-            border: none;
-            box-shadow: var(--card-shadow);
-            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: none;
+            font-size: 1.1rem;
             transition: all 0.3s ease;
-            background-color: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
+            background-color: white;
             width: 100%;
         }
         .search-btn {
-            border-radius: 30px;
+            border-radius: 8px;
             padding: 12px 25px;
-            background: #0061f2;
-            border: none;
+            background: #2c5282;
+            border: 1px solid #2c5282;
             transition: all 0.3s ease;
             white-space: nowrap;
         }
@@ -131,22 +129,21 @@ if ($hasSearched) {
             font-size: 1.1rem;
         }
         .table-container {
-            background-color: #fff;
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
             padding: 1.5rem;
             margin-bottom: 2rem;
             overflow: hidden;
         }
 
         .table thead th {
-            background-color: rgba(67, 97, 238, 0.05);
+            background-color: #f8fafc;
             font-weight: 600;
             text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
+            font-size: 0.9rem;
             padding: 1rem;
-            border-bottom: 2px solid var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
         }
 
         .table tbody tr:hover {
@@ -170,14 +167,13 @@ if ($hasSearched) {
             vertical-align: middle;
         }
         .btn-print {
-            border-radius: 20px;
+            border-radius: 8px;
             padding: 0.5rem 1.25rem;
             transition: all 0.3s ease;
-            background: var(--primary-color);
-            border: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
+            background: #2c5282;
+            border: 1px solid #2c5282;
+            font-size: 1rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;

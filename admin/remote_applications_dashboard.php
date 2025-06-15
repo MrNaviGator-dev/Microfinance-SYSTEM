@@ -81,7 +81,7 @@ if ($formsResult && $formsResult->num_rows > 0) {
             margin: 0; 
             padding: 0; 
             box-sizing: border-box; 
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
         
         body {
@@ -140,11 +140,12 @@ if ($formsResult && $formsResult->num_rows > 0) {
             border-radius: 12px;
             text-decoration: none;
             transition: var(--transition-fast);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9rem;
             position: relative;
             z-index: 2;
             box-shadow: 0 2px 10px rgba(58, 54, 224, 0.05);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn:hover {
@@ -173,9 +174,9 @@ if ($formsResult && $formsResult->num_rows > 0) {
         .title h1 {
             margin: 0;
             font-size: 1.75rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.5px;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -251,7 +252,7 @@ if ($formsResult && $formsResult->num_rows > 0) {
             margin-bottom: 0.5rem;
             font-weight: 700;
             font-size: 1.4rem;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             position: relative;
             z-index: 1;
         }
@@ -369,39 +370,15 @@ if ($formsResult && $formsResult->num_rows > 0) {
             z-index: 0;
         }
 
-        .option-card .card-header .icon {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            z-index: 1;
-            background: var(--primary-light);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 0.75rem;
-            box-shadow: 0 6px 15px rgba(58, 54, 224, 0.12);
-        }
-        
-        .option-card:hover .card-header .icon {
-            transform: scale(1.1) translateY(-5px);
-            box-shadow: 0 15px 30px rgba(58, 54, 224, 0.2);
-            color: white;
-            background: var(--primary-gradient);
-        }
-
         .option-card .card-header h3 {
             font-size: 1.1rem;
             margin: 0;
             font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
             position: relative;
             z-index: 1;
-            font-family: 'Montserrat', sans-serif;
-            color: var(--text-dark);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .option-card .card-body {

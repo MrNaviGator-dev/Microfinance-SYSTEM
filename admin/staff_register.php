@@ -108,7 +108,6 @@ if(isset($_POST["btn"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Registration | Loan Management System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -124,7 +123,7 @@ if(isset($_POST["btn"])) {
 
         body {
             background: linear-gradient(135deg, #f6f9fc 0%, #ecf3f9 100%);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             color: var(--text-color);
             min-height: 100vh;
         }
@@ -142,7 +141,7 @@ if(isset($_POST["btn"])) {
 
         .form-title {
             font-size: 1.8rem;
-            font-weight: 600;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 2rem;
             color: var(--primary-color);
@@ -150,6 +149,7 @@ if(isset($_POST["btn"])) {
             align-items: center;
             justify-content: center;
             gap: 10px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-title i {
@@ -197,9 +197,10 @@ if(isset($_POST["btn"])) {
         }
 
         .form-label {
-            font-weight: 500;
+            font-weight: 700;
             margin-bottom: 0.5rem;
             color: #4a5568;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-select {
@@ -209,6 +210,7 @@ if(isset($_POST["btn"])) {
             background-color: #f8f9fa;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-select:hover {
@@ -236,6 +238,7 @@ if(isset($_POST["btn"])) {
             text-transform: uppercase;
             letter-spacing: 1px;
             min-width: 200px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-custom:hover {
@@ -256,6 +259,7 @@ if(isset($_POST["btn"])) {
             gap: 8px;
             text-decoration: none;
             margin-top: 1rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn:hover {
@@ -265,18 +269,15 @@ if(isset($_POST["btn"])) {
         }
 
         .success-message {
-            background-color: rgba(76, 175, 80, 0.1);
-            color: var(--success-color);
-            padding: 1rem;
+            font-style: italic;
+            color: #155724;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
             border-radius: 10px;
-            margin: 1rem 0;
             text-align: center;
-            font-weight: 500;
-            border: 1px solid var(--success-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-check-input {
@@ -320,6 +321,7 @@ if(isset($_POST["btn"])) {
         text-align: center;
         font-size: 16px;
         font-weight: bold;
+        font-family: 'Times New Roman', Times, serif;
     }
     </style>
 </head>

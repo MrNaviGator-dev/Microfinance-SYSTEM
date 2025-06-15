@@ -56,7 +56,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
         body {
             background: #f0f2f5;
             min-height: 100vh;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .dashboard-header {
@@ -71,15 +71,17 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .page-title {
             font-size: 1.75rem;
-            font-weight: 600;
+            font-weight: 700;
             margin: 0;
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .page-title i {
@@ -91,7 +93,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             padding: 0.5rem 1rem;
             border-radius: 8px;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -99,6 +101,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             transition: all 0.2s ease;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .back-btn:hover {
@@ -118,16 +121,18 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             color: #000;
             font-weight: 700;
             border: none;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         h2 {
             color: var(--dark);
             font-size: 1.25rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         h2 i {
@@ -149,22 +154,25 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             margin-bottom: 0;
             vertical-align: middle;
             font-size: 0.875rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table th {
-            font-weight: 600;
+            font-weight: 700;
             background: #f8f9fa;
             padding: 0.75rem;
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #6c757d;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td {
             padding: 0.75rem;
             vertical-align: middle;
             white-space: nowrap;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td > span {
@@ -189,6 +197,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             text-overflow: ellipsis;
             white-space: nowrap;
             display: block;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .loan-purpose {
@@ -197,6 +206,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             text-overflow: ellipsis;
             white-space: nowrap;
             display: block;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .badge {
@@ -204,6 +214,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             padding: 0.5em 0.75em;
             font-size: 0.75rem;
             border-radius: 6px;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn {
@@ -211,17 +222,21 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
             padding: 0.375rem 0.75rem;
             border-radius: 6px;
             font-weight: 500;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .btn-sm {
             padding: 0.25rem 0.5rem;
             font-size: 0.75rem;
+            font-family: 'Times New Roman', Times, serif;
         }
+
         .form-select {
             border-radius: 6px;
             border: 1px solid #dee2e6;
             font-size: 0.875rem;
             padding: 0.375rem 2rem 0.375rem 0.75rem;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .form-select:focus {

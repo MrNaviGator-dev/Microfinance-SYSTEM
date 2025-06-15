@@ -61,20 +61,16 @@ $metrics['avg_payment'] = $payment_stats['avg_payment'];
 $query = "SELECT 
     COUNT(DISTINCT c.Id) as total_overdue,
     SUM(
-        CASE WHEN 
-            (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-            COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) > 0
-        THEN
-            (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-            COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
-        ELSE 0
-        END
+        (LEAST(l.repayment_period, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) * l.daily_payment) -
+        COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
     ) as total_overdue_amount
 FROM clients1 c
 INNER JOIN loan_applications l ON c.Id = l.client_id
 WHERE l.status = 'approved'
-AND (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - 
-    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) > 0";
+AND (
+    (LEAST(l.repayment_period, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) * l.daily_payment) >
+    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)
+)";
 $result = mysqli_query($conn, $query);
 $overdue_stats = mysqli_fetch_assoc($result);
 $metrics['total_overdue'] = $overdue_stats['total_overdue'];
@@ -317,7 +313,7 @@ if ($type === 'pdf') {
         COUNT(DISTINCT la.client_id) as total_loans,
         SUM(CASE 
             WHEN (
-                DATEDIFF(CURDATE(), la.application_date) * la.daily_payment > 
+                (LEAST(la.repayment_period, DATEDIFF(CURDATE(), la.application_date)) * la.daily_payment) >
                 COALESCE((SELECT SUM(amount) FROM payments p WHERE p.client_id = c1.Id AND p.payment_date <= CURDATE() AND p.payment_date >= la.application_date), 0)
             )
             THEN 1 ELSE 0 
@@ -330,12 +326,7 @@ if ($type === 'pdf') {
          FROM payments 
          WHERE client_id = c1.Id AND payment_date >= MIN(la.application_date)
         ) as active_days,
-        COALESCE(SUM(la.repayment_period), 0) as total_duration_days,
-        COALESCE(SUM(CASE 
-            WHEN DATEDIFF(CURDATE(), la.application_date) <= la.repayment_period 
-            THEN la.total_repayment 
-            ELSE 0 
-        END), 0) as active_loan_amount
+        COALESCE(SUM(la.repayment_period), 0) as total_duration_days
     FROM clients1 c1
     LEFT JOIN clients2 c2 ON c1.Id = c2.id
     LEFT JOIN loan_applications la ON c1.Id = la.client_id 
@@ -346,11 +337,8 @@ if ($type === 'pdf') {
     ) col ON col.client_id = c1.Id
     LEFT JOIN guarantor g ON g.id = col.guarantor_id
     WHERE la.status = 'approved'
-    AND DATEDIFF(CURDATE(), la.application_date) <= la.repayment_period
     GROUP BY c1.Id, c1.fname, c1.surname, c1.phoneNumber, c2.passport_photo, g.kin1_first_name, g.kin1_last_name, g.kin1_phone_number
-    HAVING active_loan_amount > 0
-    ORDER BY overdue_payments DESC, active_loan_amount DESC
-    LIMIT 10";
+    ORDER BY overdue_payments DESC, c1.fname ASC";
     
     // Execute query
     $result = mysqli_query($conn, $client_query);

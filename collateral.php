@@ -119,7 +119,7 @@ if (!$result) {
 
         body {
             background-color: #f0f2f5;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .dashboard-header {
@@ -131,9 +131,10 @@ if (!$result) {
         }
 
         .dashboard-title {
-            font-size: 1.75rem;
-            font-weight: 600;
+            font-size: 2rem;
+            font-weight: 700;
             margin: 0;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .breadcrumb {
@@ -145,10 +146,14 @@ if (!$result) {
         .breadcrumb-item a {
             color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1rem;
         }
 
         .breadcrumb-item.active {
             color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1rem;
         }
 
         .breadcrumb-item + .breadcrumb-item::before {
@@ -163,6 +168,7 @@ if (!$result) {
             margin-bottom: 2rem;
             overflow-x: auto;
             min-width: 100%;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table {
@@ -173,12 +179,13 @@ if (!$result) {
         .table thead th {
             background-color: #f8f9fa;
             border-bottom: none;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.75rem;
+            font-size: 1rem;
             letter-spacing: 0.5px;
             padding: 1rem;
             white-space: nowrap;
+            font-family: 'Times New Roman', Times, serif;
         }
 
         .table td {
@@ -186,6 +193,8 @@ if (!$result) {
             max-width: 200px;
             overflow: hidden;
             text-overflow: ellipsis;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1rem;
         }
 
         .table .col-id { width: 60px; }
@@ -207,8 +216,10 @@ if (!$result) {
         .btn {
             padding: 0.5rem 1rem;
             border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.2s;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1rem;
         }
 
         .btn i {
