@@ -353,7 +353,7 @@ $formattedAmount = number_format($totalDisbursed, 2);
         <tbody>
           <?php
           // Fetch recent loan applications
-          $recentLoansQuery = "SELECT * FROM loan_applications LIMIT 5";
+          $recentLoansQuery = "SELECT * FROM loan_applications ORDER BY application_date DESC";
           
           if (!$recentLoansResult = $conn->query($recentLoansQuery)) {
               echo '<tr><td colspan="5" class="text-center text-danger">Error executing query: ' . $conn->error . '</td></tr>';
