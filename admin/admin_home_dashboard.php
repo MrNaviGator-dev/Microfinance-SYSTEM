@@ -420,7 +420,7 @@ if (!empty($_SESSION['Admin'])) {
                 <li><a href="payment_schedule1.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule</a></li>
                 <li><a href="tracking_delays.php"><i class="fas fa-clock icon"></i> Tracking Delays</a></li>
                 <li><a href="remaining_balance.php"><i class="fas fa-money-bill-wave icon"></i> Remaining Balance</a></li>
-                <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li>
+                <!-- <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li> -->
                 <li><a href="edit_about_us.php"><i class="fas fa-info-circle icon"></i> About Us</a></li>
                 <li><a href="view claims.php"><i class="fas fa-envelope icon"></i> View Claims</a></li>
                 <li><a href="logout.php"><i class="fas fa-sign-out-alt icon"></i> Logout</a></li>

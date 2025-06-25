@@ -932,24 +932,24 @@ if (mysqli_num_rows($result) > 0) {
 
                     
 
-                    <li><a href="calculator.php"><i class="fas fa-calculator icon"></i> Calculator</a></li>
+                  <!-- ?  <li><a href="calculator.php"><i class="fas fa-calculator icon"></i> Calculator</a></li> -->
                     <li><a href="view_loans.php"><i class="fas fa-eye icon"></i> View Details</a></li>
 
                 </ul>
 
             </li>
 
-            <li class="loan-menu">
+            <!-- <li class="loan-menu"> -->
 
-                <a href="#"><i class="fas fa-money-check-alt icon"></i> Receive Loan <i class="fas fa-chevron-down"></i></a>
+                <!-- <a href="#"><i class="fas fa-money-check-alt icon"></i> Receive Loan <i class="fas fa-chevron-down"></i></a> -->
 
-                <ul class="submenu">
+                <!-- <ul class="submenu"> -->
 
-                    <li><a href="receipts_dashboard.php"><i class="fas fa-receipt icon"></i> Receipts</a></li>
+                    <!-- <li><a href="receipts_dashboard.php"><i class="fas fa-receipt icon"></i> Receipts</a></li> -->
 
-                </ul>
+                <!-- </ul> -->
 
-            </li>
+            <!-- </li> -->
 
             <li><a href="payment_schedule.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule </a></li>
 
@@ -957,7 +957,7 @@ if (mysqli_num_rows($result) > 0) {
 
             <li><a href="remaining_balance.php"><i class="fas fa-wallet icon"></i> Remaining Balance </a></li>
 
-            <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li>
+            <!-- <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li> -->
 
             <li><a href="logout.php"><i class="fas fa-sign-out-alt icon"></i> Logout</a></li>
 

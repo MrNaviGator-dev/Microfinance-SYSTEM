@@ -20,8 +20,8 @@ if ($client_id > 0) {
     // Updated query to fetch total amount paid for a more accurate pending day calculation
     $query = "SELECT 
         c.Id, c.fname, c.surname, 
-        l.daily_payment, l.application_date,
-        GREATEST(0, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) as days_since_start,
+        l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
+        GREATEST(0, LEAST(DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)), l.repayment_period)) as days_passed_in_term,
         COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
     FROM clients1 c
     JOIN loan_applications l ON c.Id = l.client_id
@@ -34,11 +34,19 @@ if ($client_id > 0) {
         if ($row = mysqli_fetch_assoc($result)) {
             $client = $row;
 
-            // Calculate overdue amount based on total due vs total paid
-            $total_due_to_date = $client['days_since_start'] * $client['daily_payment'];
-            $overdue_amount = max(0, $total_due_to_date - $client['total_paid']);
+            // Total amount that should have been paid up to today, within the loan term.
+            $total_due_to_date = $client['days_passed_in_term'] * $client['daily_payment'];
 
-            // Calculate real pending days based on the overdue amount
+            // The actual remaining debt on the entire loan.
+            $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
+
+            // Calculate the overdue amount based on what's due to date vs what's paid.
+            $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
+
+            // The final overdue amount cannot exceed the total remaining debt.
+            $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
+
+            // Calculate pending days based on the final, capped overdue amount.
             $pending_days = ($client['daily_payment'] > 0) ? floor($overdue_amount / $client['daily_payment']) : 0;
         } else {
             $error_message = 'Client not found or loan not approved.';

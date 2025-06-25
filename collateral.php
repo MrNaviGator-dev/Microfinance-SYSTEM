@@ -104,148 +104,148 @@ if (!$result) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #4361ee;
-            --secondary-color: #3f37c9;
-            --success-color: #4cc9f0;
-            --info-color: #4895ef;
-            --warning-color: #f72585;
-            --danger-color: #e63946;
-            --light-color: #f8f9fa;
-            --dark-color: #212529;
+            --primary-color: #2563eb; /* A nice, modern blue */
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-color: #212529;
+            --white: #ffffff;
+            --danger-color: #dc3545;
+            --success-color: #198754;
         }
 
         body {
-            background-color: #f0f2f5;
+            background-color: var(--light-gray);
             font-family: 'Times New Roman', Times, serif;
+            color: var(--text-color);
+            font-size: 15px; /* Slightly smaller base font size for compactness */
         }
 
+        .container-fluid {
+             max-width: 1600px; /* Give a max-width even to fluid container */
+             margin: 0 auto; /* Center the container */
+        }
+        
         .dashboard-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            padding: 2rem 0;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 24px;
             margin-bottom: 2rem;
-            color: white;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            color: #1e293b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #3b82f6;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        .dashboard-header .btn-light {
+            background: #eff6ff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-header .btn-light:hover {
+            background: #dbeafe;
+            color: #1e3a8a;
         }
 
         .dashboard-title {
-            font-size: 2rem;
+            font-size: 1.875rem;
             font-weight: 700;
             margin: 0;
-            font-family: 'Times New Roman', Times, serif;
-        }
-
-        .breadcrumb {
-            background: transparent;
-            margin: 0;
-            padding: 0;
+            color: #1e293b;
         }
 
         .breadcrumb-item a {
-            color: rgba(255, 255, 255, 0.8);
+            color: #475569;
             text-decoration: none;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 1rem;
         }
-
+        .breadcrumb-item a:hover {
+            color: var(--primary-color);
+        }
         .breadcrumb-item.active {
-            color: white;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 1rem;
+            color: #1e293b;
+            font-weight: 500;
         }
-
         .breadcrumb-item + .breadcrumb-item::before {
-            color: rgba(255, 255, 255, 0.8);
+            color: #6c757d;
         }
 
         .table-container {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             padding: 1.5rem;
-            margin-bottom: 2rem;
             overflow-x: auto;
-            min-width: 100%;
-            font-family: 'Times New Roman', Times, serif;
         }
 
         .table {
-            margin-bottom: 0;
-            vertical-align: middle;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem; /* Compact table font */
         }
 
         .table thead th {
-            background-color: #f8f9fa;
-            border-bottom: none;
-            font-weight: 700;
+            background-color: var(--light-gray);
+            font-weight: 600;
             text-transform: uppercase;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            padding: 1rem;
-            white-space: nowrap;
-            font-family: 'Times New Roman', Times, serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--medium-gray);
         }
-
-        .table td {
-            white-space: nowrap;
-            max-width: 200px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 1rem;
-        }
-
-        .table .col-id { width: 60px; }
-        .table .col-name { width: 150px; }
-        .table .col-value { width: 120px; }
-        .table .col-condition { width: 100px; }
-        .table .col-client { width: 150px; }
-        .table .col-guarantor { width: 150px; }
-        .table .col-date { width: 130px; }
-        .table .col-proof { width: 100px; }
-        .table .col-actions { width: 120px; }
 
         .table tbody td {
-            padding: 1rem;
+            padding: 0.75rem 1rem;
             vertical-align: middle;
-            border-color: #f0f2f5;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .item-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--medium-gray);
         }
 
         .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
             padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 1rem;
-        }
-
-        .btn i {
-            margin-right: 6px;
+            transition: all 0.2s ease;
         }
 
         .btn-primary {
             background-color: var(--primary-color);
             border-color: var(--primary-color);
         }
-
         .btn-primary:hover {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
-        }
-
-        .btn-info {
-            background-color: var(--info-color);
-            border-color: var(--info-color);
-            color: white;
-        }
-
-        .btn-info:hover {
-            background-color: var(--success-color);
-            border-color: var(--success-color);
-            color: white;
+            opacity: 0.9;
         }
 
         .btn-danger {
@@ -253,121 +253,126 @@ if (!$result) {
             border-color: var(--danger-color);
         }
 
-        .search-box {
-            position: relative;
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
         }
 
         .search-box .form-control {
-            padding-left: 2.5rem;
-            border-radius: 10px;
-            border: 1px solid #e0e0e0;
-            height: 45px;
-        }
-
-        .search-box .fas.fa-search {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6c757d;
-        }
-
-        .search-box .search-btn {
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            padding: 0.5rem;
-            color: var(--primary-color);
-            transition: all 0.2s;
-        }
-
-        .search-box .search-btn:hover {
-            color: var(--secondary-color);
-            transform: translateY(-50%) translateX(2px);
+            border-radius: 6px;
         }
 
         .modal-content {
-            border-radius: 16px;
+            border-radius: 8px;
             border: none;
         }
 
         .modal-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 16px 16px 0 0;
+            background-color: var(--dark-gray);
+            color: var(--white);
+            border-bottom: none;
+            padding: 1rem 1.5rem;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
         }
 
         .modal-title {
             font-weight: 600;
         }
 
-        .btn-close {
-            filter: brightness(0) invert(1);
+        .modal-body {
+            padding: 1.5rem;
         }
 
         .form-label {
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.875rem;
             margin-bottom: 0.5rem;
         }
 
         .form-control, .form-select {
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
         }
-
         .form-control:focus, .form-select:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.1);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
         }
 
-        .item-photo {
-            max-width: 100px;
-            max-height: 100px;
-            border-radius: 12px;
-            object-fit: cover;
+        .view-details-section h6 {
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--medium-gray);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
         }
 
-        td.text-center {
-            vertical-align: middle;
+        .view-details-section p {
+            margin-bottom: 0.5rem;
         }
 
-        .status-badge {
-            padding: 0.35rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
+        .view-details-section p strong {
+            display: inline-block;
+            width: 120px;
+        }
+
+        .condition-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px; /* This creates the pill shape */
+            font-size: 0.8rem;
             font-weight: 500;
+            background-color: var(--medium-gray);
+            color: var(--text-color);
+            text-align: center;
+            min-width: 80px;
         }
 
-        .actions-cell .btn {
-            padding: 0.4rem 0.6rem;
-            margin: 0 0.2rem;
+        .condition-badge.excellent {
+            background-color: var(--success-color);
+            color: var(--white);
+        }
+
+        .condition-badge.good {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .condition-badge.fair {
+            background-color: #ffc107; /* Warning Yellow */
+            color: var(--dark-gray);
+        }
+
+        .condition-badge.poor {
+            background-color: var(--danger-color);
+            color: var(--white);
         }
     </style>
 </head>
 <body>
 
-<div class="dashboard-header">
-    <div class="container-fluid">
+<div class="container-fluid py-4">
+    <div class="dashboard-header">
         <div class="row align-items-center">
-            <div class="col-md-6">
+            <div class="col-md-8">
                 <h1 class="dashboard-title">Collateral Management</h1>
                 <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
+                    <ol class="breadcrumb bg-transparent p-0 m-0">
                         <li class="breadcrumb-item"><a href="main_dashboard.php">Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Collateral Items</li>
                     </ol>
                 </nav>
             </div>
-            <div class="col-md-6 text-md-end">
-                <button class="btn btn-light" onclick="window.location.href='main_dashboard.php'">
-                    <i class="fas fa-arrow-left"></i> Back to Dashboard
-                </button>
+            <div class="col-md-4 text-md-end">
+                <a href="main_dashboard.php" class="btn btn-light">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Back to Dashboard
+                </a>
             </div>
         </div>
     </div>
-</div>
 
 <div class="container-fluid">
     
@@ -425,11 +430,7 @@ if (!$result) {
                             echo "<td><span class='fw-medium'>" . htmlspecialchars($row['item_name']) . "</span></td>";
                             echo "<td class='text-end'><span class='fw-medium'>TZS " . number_format($row['item_value'], 2) . "</span></td>";
 
-                            echo "<td class='text-center'><span class='status-badge bg-" . 
-                                 ($row['item_condition'] == 'Excellent' ? 'success' : 
-                                 ($row['item_condition'] == 'Good' ? 'info' : 
-                                 ($row['item_condition'] == 'Fair' ? 'warning' : 'danger'))) . 
-                                 " text-white'>" . htmlspecialchars($row['item_condition']) . "</span></td>";
+                            echo "<td class='text-center'><span class='condition-badge " . strtolower($row['item_condition']) . "'>" . htmlspecialchars($row['item_condition']) . "</span></td>";
                             echo "<td>" . htmlspecialchars($row['client_first_name'] . ' ' . $row['client_last_name']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['guarantor_first_name'] . ' ' . $row['guarantor_last_name']) . "</td>";
                             echo "<td>" . date('M d, Y H:i', strtotime($row['date_registered'])) . "</td>";

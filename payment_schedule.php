@@ -48,6 +48,7 @@ if (isset($_POST['search'])) {
             l.status,
             DATE_ADD(l.application_date, INTERVAL 1 DAY) as payment_start_date,
             COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as amount_paid,
+            GREATEST(0, l.total_repayment - COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)) as remaining_debt,
             EXISTS(SELECT 1 FROM payments WHERE client_id = c.Id AND DATE(payment_date) = DATE(?)) as paid_today,
             DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) as days_since_start,
             (SELECT COUNT(*) FROM payments WHERE client_id = c.Id) as total_payments,
@@ -172,7 +173,7 @@ if (isset($_POST['make_payment'])) {
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -354,19 +355,20 @@ if (isset($_POST['make_payment'])) {
         }
 
         .search-button {
-            padding: 0.875rem 1.5rem;
-            background: #1d4ed8;
+            padding: 1rem 1.75rem;
+            background: #2563eb;
             color: white;
-            border: 1px solid #1e40af;
+            border: none;
             border-radius: 12px;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 0.875rem;
+            font-weight: 700;
+            font-size: 1rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.2s ease;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
             font-family: 'Times New Roman', Times, serif;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
         }
 
         .search-button i {
@@ -374,9 +376,9 @@ if (isset($_POST['make_payment'])) {
         }
 
         .search-button:hover {
-            background: #1e40af;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 10px rgba(37, 99, 235, 0.3);
         }
 
         .results-section {
@@ -391,12 +393,12 @@ if (isset($_POST['make_payment'])) {
 
         table {
             width: 100%;
-            min-width: 1200px;
+            min-width: 1400px;
             border-collapse: separate;
             border-spacing: 0 0.75rem;
             margin: 0;
             padding: 0;
-            table-layout: fixed;
+            table-layout: auto;
         }
 
         th {
@@ -436,15 +438,7 @@ if (isset($_POST['make_payment'])) {
             transform: translateY(-1px);
         }
 
-        td:nth-child(1) { width: 40px; }   /* ID */
-        td:nth-child(2) { width: 120px; }  /* First Name */
-        td:nth-child(3) { width: 120px; }  /* Last Name */
-        td:nth-child(4) { width: 120px; }  /* Phone */
-        td:nth-child(5) { width: 100px; }  /* Amount */
-        td:nth-child(6) { width: 100px; }  /* Total */
-        td:nth-child(7) { width: 100px; }  /* Daily */
-        td:nth-child(8) { width: 100px; }  /* Status */
-        td:nth-child(9) { width: 200px; }  /* Actions */
+
 
         td.amount, td.total, td.daily {
             text-align: right;
@@ -790,6 +784,139 @@ if (isset($_POST['make_payment'])) {
             color: black;
             text-decoration: none;
         }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            color: #1e293b;
+        }
+
+        .modal-header .close-button {
+            color: #aaa;
+            background: transparent;
+            border: none;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        .modal-body p strong {
+            color: #1e293b;
+        }
+
+        .modal-body .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .modal-body .form-control {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-body .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .modal-footer {
+            text-align: right;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .modal-footer .btn-submit {
+            padding: 0.875rem 2rem;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-footer .btn-submit:hover {
+            background: #1e40af;
+            transform: translateY(-1px);
+        }
+        .client-name { white-space: nowrap; }
+
+        /* Penalty Modal Specific Styles */
+        #penalty-modal .modal-content {
+            width: 90%;
+            max-width: 950px; /* Adjusted width */
+            height: 90%; /* Increased height */
+        }
+
+        #penalty-modal .modal-body {
+            height: calc(100% - 120px); /* Adjust based on header/footer height */
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #penalty-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
     </style>
 </head>
 <body>
@@ -842,6 +969,16 @@ if (isset($_POST['make_payment'])) {
         </div>
         
         <?php if (!empty($searchResults)): ?>
+    <?php
+    // Check if any client has an outstanding balance to determine if the penalty column should be shown.
+    $showPenaltyColumn = false;
+    foreach ($searchResults as $client) {
+        if (($client['total_repayment'] - $client['amount_paid']) > 0) {
+            $showPenaltyColumn = true;
+            break;
+        }
+    }
+    ?>
             <div class="results-section">
                 <table>
                     <thead>
@@ -853,7 +990,7 @@ if (isset($_POST['make_payment'])) {
                             <th>Amount Paid</th>
                             <th>Remaining</th>
                             <th>Daily Payment</th>
-                            <th>Pay Fine</th>
+                            <?php if ($showPenaltyColumn): ?><th>Pay Fine</th><?php endif; ?>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -861,42 +998,50 @@ if (isset($_POST['make_payment'])) {
                     <tbody>
                     <?php foreach ($searchResults as $client): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?></td>
+                            <td class="client-name"><?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?></td>
                             <td><?php echo htmlspecialchars($client['phoneNumber']); ?></td>
                             <td class="amount">TSH <?php echo number_format($client['amount'], 2); ?></td>
                             <td class="total">TSH <?php echo number_format($client['total_repayment'], 2); ?></td>
                             <td>TSH <?php echo number_format($client['amount_paid'], 2); ?></td>
-                            <td>TSH <?php echo number_format($client['total_repayment'] - $client['amount_paid'], 2); ?></td>
+                            <td>TSH <?php echo number_format(max($client['total_repayment'] - $client['amount_paid'], 0), 2); ?></td>
                             <td class="daily">TSH <?php echo number_format($client['daily_payment'], 2); ?></td>
+                            <?php if ($showPenaltyColumn): ?>
                             <td>
-                                <button data-url="penalties.php?client_id=<?php echo htmlspecialchars($client['Id']); ?>" class="btn-penalties">Penalties</button>
+                                <?php if ($client['total_repayment'] - $client['amount_paid'] > 0): ?>
+                                    <button data-url="penalties.php?client_id=<?php echo htmlspecialchars($client['Id']); ?>" class="btn-penalties">Penalties</button>
+                                <?php endif; ?>
                             </td>
+                            <?php endif; ?>
                             <td>
                                 <?php if ($client['amount_paid'] >= $client['total_repayment']): ?>
                                     <span class="status-badge status-paid">Fully Paid</span>
                                 <?php elseif ($client['paid_today']): ?>
                                     <span class="status-badge status-paid">Paid Today</span>
                                 <?php else: ?>
-                                    <span class="status-badge status-pending"><?php echo $client['pending_days']; ?> Days Due</span>
+                                    <?php if ($client['pending_days'] > 0 && $client['total_repayment'] - $client['amount_paid'] > 0): ?>
+                                        <span class="status-badge status-pending"><?php echo $client['pending_days']; ?> Days Due</span>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                             </td>
                             <td>
+                                <?php if (round($client['remaining_debt'], 2) > 0): ?>
                                 <div class="action-buttons">
-                                    <?php if (!$client['paid_today'] && $client['amount_paid'] < $client['total_repayment']): ?>
-                                        <form method="POST" action="" style="display: inline;" onsubmit="return confirmPayment(<?php echo htmlspecialchars($client['daily_payment']); ?>)">
-                                            <input type="hidden" name="client_id" value="<?php echo $client['Id']; ?>">
-                                            <input type="hidden" name="amount" value="<?php echo $client['daily_payment']; ?>">
-                                            <button type="submit" name="make_payment" class="pay-button">
-                                                <i class="fas fa-money-bill-wave"></i>
-                                                <span>Make Payment</span>
-                                            </button>
-                                        </form>
+                                    <?php if (!$client['paid_today']): ?>
+                                        <button type="button" class="pay-button open-payment-modal" 
+                                            data-client-id="<?php echo $client['Id']; ?>" 
+                                            data-client-name="<?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?>"
+                                            data-daily-payment="<?php echo $client['daily_payment']; ?>"
+                                            data-remaining-debt="<?php echo $client['remaining_debt']; ?>">
+                                            <i class="fas fa-dollar-sign"></i>
+                                            <span>Make Payment</span>
+                                        </button>
                                     <?php endif; ?>
-                                    <a href="payment_history.php?client_id=<?php echo $client['Id']; ?>" class="history-button">
-                                        <i class="fas fa-history"></i>
-                                        View History
-                                    </a>
+                                    <!-- <a href="payment_history.php?client_id=<?php echo $client['Id']; ?>" class="history-button"> -->
+                                        <!-- <i class="fas fa-history"></i> -->
+                                        <!-- View History -->
+                                    <!-- </a> -->
                                 </div>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -915,11 +1060,32 @@ if (isset($_POST['make_payment'])) {
             }
             return true;
         }
-
-        function confirmPayment(amount) {
-            return confirm('You are paying TSH ' + amount.toLocaleString() + ' according to the daily payment schedule.\n\nIs this OK?');
-        }
     </script>
+
+<!-- Payment Modal -->
+<div id="payment-modal" class="modal">
+    <div class="modal-content">
+        <form method="POST" action="">
+            <div class="modal-header">
+                <h2>Make a Payment</h2>
+                <button type="button" class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Client: <strong id="modal-client-name"></strong></p>
+                <p>Remaining Debt: <strong id="modal-remaining-debt"></strong></p>
+                <input type="hidden" name="client_id" id="modal-client-id">
+                <div class="form-group">
+                    <label for="modal-amount">Payment Amount</label>
+                    <input type="number" name="amount" id="modal-amount" class="form-control" step="0.01" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" name="make_payment" class="btn-submit">Record Payment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Penalty Modal -->
 <div id="penalty-modal" class="modal">
     <div class="modal-content">
@@ -935,34 +1101,75 @@ if (isset($_POST['make_payment'])) {
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const modal = document.getElementById('penalty-modal');
-    const iframe = document.getElementById('penalty-iframe');
-    const closeButton = modal.querySelector('.close-button');
-    const closeButtonBottom = modal.querySelector('.btn-close-bottom');
+    // Penalty Modal Logic
+    const penaltyModal = document.getElementById('penalty-modal');
+    if (penaltyModal) {
+        const iframe = document.getElementById('penalty-iframe');
+        const closeButton = penaltyModal.querySelector('.close-button');
+        const closeButtonBottom = penaltyModal.querySelector('.btn-close-bottom');
 
-    document.querySelectorAll('.btn-penalties').forEach(button => {
-        button.addEventListener('click', function() {
-            const url = this.getAttribute('data-url');
-            // Add a parameter to tell penalties.php it's in a modal
-            iframe.src = url + '&view=modal';
-            modal.style.display = 'block';
+        document.querySelectorAll('.btn-penalties').forEach(button => {
+            button.addEventListener('click', function() {
+                const url = this.getAttribute('data-url');
+                iframe.src = url + '&view=modal';
+                penaltyModal.style.display = 'block';
+            });
         });
-    });
 
-    function closeModal() {
-        modal.style.display = 'none';
-        iframe.src = ''; // Clear src to stop activity
-        location.reload(); // Reload the page to reflect any changes
+        function closePenaltyModal() {
+            penaltyModal.style.display = 'none';
+            iframe.src = '';
+            location.reload();
+        }
+
+        closeButton.addEventListener('click', closePenaltyModal);
+        closeButtonBottom.addEventListener('click', closePenaltyModal);
+
+        window.addEventListener('click', function(event) {
+            if (event.target == penaltyModal) {
+                closePenaltyModal();
+            }
+        });
     }
 
-    closeButton.addEventListener('click', closeModal);
-    closeButtonBottom.addEventListener('click', closeModal);
+    // Payment Modal Logic
+    const paymentModal = document.getElementById('payment-modal');
+    if (paymentModal) {
+        const closePaymentButton = paymentModal.querySelector('.close-button');
+        const openModalButtons = document.querySelectorAll('.open-payment-modal');
 
-    window.addEventListener('click', function(event) {
-        if (event.target == modal) {
-            closeModal();
+        openModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const clientId = this.dataset.clientId;
+                const clientName = this.dataset.clientName;
+                const dailyPayment = this.dataset.dailyPayment;
+                const remainingDebt = parseFloat(this.dataset.remainingDebt);
+
+                document.getElementById('modal-client-id').value = clientId;
+                document.getElementById('modal-client-name').textContent = clientName;
+                document.getElementById('modal-remaining-debt').textContent = 'TSH ' + remainingDebt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                
+                const amountInput = document.getElementById('modal-amount');
+                amountInput.value = dailyPayment;
+                amountInput.placeholder = dailyPayment;
+                amountInput.max = remainingDebt;
+
+                paymentModal.style.display = 'block';
+            });
+        });
+
+        function closePaymentModal() {
+            paymentModal.style.display = 'none';
         }
-    });
+
+        closePaymentButton.addEventListener('click', closePaymentModal);
+
+        window.addEventListener('click', function(event) {
+            if (event.target == paymentModal) {
+                closePaymentModal();
+            }
+        });
+    }
 });
 </script>
 
