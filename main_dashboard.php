@@ -834,6 +834,42 @@ if (mysqli_num_rows($result) > 0) {
             margin-top: 6px;
             margin-bottom: 15px;
         }
+
+        /* Notification Alert Styles */
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .alert-success {
+            color: #0f5132;
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+        }
+
+        .alert-danger {
+            color: #842029;
+            background-color: #f8d7da;
+            border-color: #f5c2c7;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
     </style>
 
 </head>
@@ -852,7 +888,7 @@ if (mysqli_num_rows($result) > 0) {
 
         <h1>Loan Management System</h1>
 
-        <h2>Clients Portal</h2>
+        <h2>Staffs Portal</h2>
 
     </div>
 
@@ -955,7 +991,7 @@ if (mysqli_num_rows($result) > 0) {
 
             <li><a href="tracking_delays.php"><i class="fas fa-exclamation-circle icon"></i> Tracking Delays </a></li>
 
-            <li><a href="remaining_balance.php"><i class="fas fa-wallet icon"></i> Remaining Balance </a></li>
+            <li><a href="remaining_balance.php"><i class="fas fa-wallet icon"></i> Reports</a></li>
 
             <!-- <li><a href="generate_report.php"><i class="fas fa-print icon"></i> Generate Report</a></li> -->
 
@@ -967,6 +1003,16 @@ if (mysqli_num_rows($result) > 0) {
 
     <main class="main-content">
 
+        <?php
+        if (isset($_SESSION['success_message'])) {
+            echo '<div class="alert alert-success"><i class="fas fa-check-circle"></i> ' . htmlspecialchars($_SESSION['success_message']) . '</div>';
+            unset($_SESSION['success_message']);
+        }
+        if (isset($_SESSION['error_message'])) {
+            echo '<div class="alert alert-danger"><i class="fas fa-exclamation-triangle"></i> ' . htmlspecialchars($_SESSION['error_message']) . '</div>';
+            unset($_SESSION['error_message']);
+        }
+        ?>
         <div class="welcome-bar">
                 <div class="welcome-letter"><?php echo strtoupper(substr($first_name, 0, 1)); ?></div>
             <span class="welcome-text">Welcome, <strong><?php echo htmlspecialchars($first_name . " " . $last_name); ?></strong>!</span>

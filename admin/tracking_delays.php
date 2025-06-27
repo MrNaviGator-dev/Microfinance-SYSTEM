@@ -8,7 +8,7 @@ if (empty($_SESSION['Admin'])) {
     exit();
 }
 
-$worker_id = $_SESSION['Admin'];
+$worker_id = $_SESSION['worker'];
 $query = "SELECT fname, lname FROM team_members WHERE id = '$worker_id'";
 $result = mysqli_query($conn, $query);
 
@@ -26,49 +26,69 @@ if (mysqli_num_rows($result) > 0) {
 // 2. Tunahesabu kiasi kinachotakiwa kulipwa mpaka leo (siku * malipo_ya_kila_siku)
 // 3. Tunaangalia kiasi kilicholipwa mpaka sasa
 // 4. Tukipata tofauti kati ya kinachotakiwa na kilicholipwa
-$query = "SELECT 
+// New, corrected query to find clients with delayed payments.
+// This query correctly calculates overdue amounts only within the loan's repayment period
+// and strictly excludes clients who have already paid their loan in full.
+$query = "SELECT
     c.Id,
     c.fname,
     c.surname,
     c.phoneNumber,
     l.amount as loan_amount,
+    l.total_repayment,
     l.daily_payment,
+    l.repayment_period,
     l.application_date,
-    DATE_ADD(l.application_date, INTERVAL 1 DAY) as payment_start_date,
-    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid,
-    DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) as days_since_start,
-    (DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) * l.daily_payment) - COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as amount_overdue,
-    -- Tunaangalia malipo ya siku ya mwisho
-    (SELECT payment_date 
-     FROM payments 
-     WHERE client_id = c.Id 
-     ORDER BY payment_date DESC 
-     LIMIT 1) as last_payment_date,
-    -- Tunaangalia siku zilizopita tangu malipo ya mwisho
-    DATEDIFF(CURDATE(), 
-        COALESCE((SELECT payment_date 
-                  FROM payments 
-                  WHERE client_id = c.Id 
-                  ORDER BY payment_date DESC 
-                  LIMIT 1), 
-        DATE_ADD(l.application_date, INTERVAL 1 DAY))
-    ) as days_since_last_payment
+    COALESCE(p.total_paid, 0) as total_paid,
+    -- Correctly calculate days passed within the loan term up to today
+    GREATEST(0, DATEDIFF(
+        LEAST(CURDATE(), DATE_ADD(DATE_ADD(l.application_date, INTERVAL 1 DAY), INTERVAL l.repayment_period - 1 DAY)),
+        DATE_ADD(l.application_date, INTERVAL 1 DAY)
+    ) + 1) as days_for_calculation,
+    -- Get the last payment date
+    (SELECT payment_date FROM payments WHERE client_id = c.Id ORDER BY payment_date DESC LIMIT 1) as last_payment_date
 FROM clients1 c
 INNER JOIN loan_applications l ON c.Id = l.client_id
-WHERE l.status = 'approved'
--- Tunaonyesha tu wateja ambao:
--- 1. Wana deni (amount_overdue > 0)
--- 2. Hawajalipa kwa siku moja au zaidi
-HAVING amount_overdue > 0 AND days_since_last_payment >= 1
--- Tupange kwa kuanza na wenye madeni makubwa
-ORDER BY amount_overdue DESC";
+LEFT JOIN (
+    SELECT client_id, SUM(amount) as total_paid
+    FROM payments
+    GROUP BY client_id
+) p ON c.Id = p.client_id
+WHERE
+    l.status = 'approved'
+    -- CRITICAL: Exclude clients who have already fully paid their loan.
+    AND l.total_repayment > COALESCE(p.total_paid, 0)
+";
 
 $result = mysqli_query($conn, $query);
 $delayed_payments = [];
-while ($row = mysqli_fetch_assoc($result)) {
-    $row['days_overdue'] = floor($row['amount_overdue'] / $row['daily_payment']);
-    $delayed_payments[] = $row;
+
+if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        // Calculate amount that should have been paid up to today (within the loan term)
+        $total_due_to_date = $row['days_for_calculation'] * $row['daily_payment'];
+
+        // Calculate the actual amount overdue
+        $amount_overdue = $total_due_to_date - $row['total_paid'];
+
+        // Only consider clients with a meaningful overdue amount
+        if ($amount_overdue > 0.01) { // Using a small epsilon for float comparison
+            $row['amount_overdue'] = $amount_overdue;
+            // Calculate how many full daily payments are missing
+            $row['days_overdue'] = floor($amount_overdue / $row['daily_payment']);
+
+            // Only add them to the list if they have missed at least one full day's payment
+            if ($row['days_overdue'] >= 1) {
+                $delayed_payments[] = $row;
+            }
+        }
+    }
 }
+
+// Sort the results by the amount overdue in descending order
+usort($delayed_payments, function($a, $b) {
+    return $b['amount_overdue'] <=> $a['amount_overdue'];
+});
 ?>
 
 <!DOCTYPE html>
@@ -85,25 +105,26 @@ while ($row = mysqli_fetch_assoc($result)) {
             box-sizing: border-box;
             font-family: 'Times New Roman', Times, serif;
         }
-        
+
         body {
-            background-color: #f8fafc;
+            background-color: #f0f5ff;
+            color: #4a5568;
             min-height: 100vh;
-            font-family: 'Times New Roman', Times, serif;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 2rem;
         }
 
         .dashboard-header {
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
             color: white;
             padding: 2rem;
             margin-bottom: 2rem;
-            border-radius: 8px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         .header-content {
@@ -113,9 +134,8 @@ while ($row = mysqli_fetch_assoc($result)) {
         }
 
         .welcome-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.75rem;
+            font-weight: 600;
         }
 
         .back-button {
@@ -123,97 +143,114 @@ while ($row = mysqli_fetch_assoc($result)) {
             align-items: center;
             gap: 0.5rem;
             padding: 0.75rem 1.5rem;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.15);
             border: none;
             border-radius: 8px;
             color: white;
             text-decoration: none;
-            font-weight: 700;
-            transition: all 0.2s;
-            font-family: 'Times New Roman', Times, serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
 
         .back-button:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
         }
 
         .summary-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
 
         .summary-card {
             background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 5px solid transparent;
+            transition: all 0.3s ease;
         }
 
-        .summary-card h3 {
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-card .icon {
+            font-size: 2rem;
+            padding: 1rem;
+            border-radius: 50%;
+            color: white;
+        }
+
+        .card-clients .icon { background-color: #ef4444; }
+        .card-amount .icon { background-color: #f97316; }
+        .card-days .icon { background-color: #84cc16; }
+
+        .summary-card .info h3 {
+            font-size: 0.9rem;
             color: #64748b;
-            font-size: 0.875rem;
-            margin-bottom: 0.5rem;
-            font-family: 'Times New Roman', Times, serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
         }
 
-        .summary-card p {
-            font-size: 1.5rem;
+        .summary-card .info p {
+            font-size: 1.75rem;
             font-weight: 700;
             color: #1e293b;
-            font-family: 'Times New Roman', Times, serif;
-        }
-
-        .summary-card.warning {
-            border-left: 4px solid #dc2626;
         }
 
         table {
             width: 100%;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             border-collapse: collapse;
-            margin-top: 2rem;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         th, td {
-            padding: 1rem;
+            padding: 1rem 1.5rem;
             text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e5e7eb;
         }
 
         th {
-            background: #f8fafc;
-            color: #64748b;
-            font-weight: 900;
-            font-size: 0.875rem;
-            font-family: 'Times New Roman', Times, serif;
-            letter-spacing: 0.5px;
+            background-color: #f9fafb;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            font-weight: 600;
         }
 
-        td {
-            color: #1e293b;
-            font-family: 'Times New Roman', Times, serif;
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
         }
 
         .amount {
-            font-family: 'Times New Roman', monospace;
-            font-weight: 700;
+            font-weight: 600;
+            color: #1e293b;
         }
 
         .status-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            font-family: 'Times New Roman', Times, serif;
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
             background-color: #fee2e2;
-            color: #dc2626;
+            color: #b91c1c;
         }
 
         .action-button {
@@ -221,40 +258,39 @@ while ($row = mysqli_fetch_assoc($result)) {
             align-items: center;
             gap: 0.5rem;
             padding: 0.5rem 1rem;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
+            border: 1px solid transparent;
+            border-radius: 8px;
             text-decoration: none;
-            font-size: 0.875rem;
             font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .action-button:hover {
-            background: #1d4ed8;
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .action-button.alert {
-            background: #dc2626;
+            background-color: #fef2f2;
+            color: #ef4444;
+            border-color: #fecaca;
         }
 
         .action-button.alert:hover {
-            background: #991b1b;
+            background-color: #fee2e2;
+            border-color: #fca5a5;
         }
 
         @media (max-width: 768px) {
             .container {
                 padding: 1rem;
             }
-
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
             .summary-cards {
                 grid-template-columns: 1fr;
             }
-
-            th, td {
-                padding: 0.75rem;
-            }
+        }
+        .fa-spin {
+            animation: fa-spin 1s infinite linear;
         }
     </style>
 </head>
@@ -273,20 +309,35 @@ while ($row = mysqli_fetch_assoc($result)) {
         </div>
 
         <div class="summary-cards">
-            <div class="summary-card warning">
-                <h3>Total Delayed Payments</h3>
-                <p><?php echo count($delayed_payments); ?> clients</p>
+            <div class="summary-card card-clients">
+                <div class="icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="info">
+                    <h3>Total Delayed Payments</h3>
+                    <p><?php echo count($delayed_payments); ?> clients</p>
+                </div>
             </div>
-            <div class="summary-card warning">
-                <h3>Total Amount Overdue</h3>
-                <p>TSH <?php echo number_format(array_sum(array_column($delayed_payments, 'amount_overdue')), 2); ?></p>
+            <div class="summary-card card-amount">
+                <div class="icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div class="info">
+                    <h3>Total Amount Overdue</h3>
+                    <p>TSH <?php echo number_format(array_sum(array_column($delayed_payments, 'amount_overdue')), 2); ?></p>
+                </div>
             </div>
-            <div class="summary-card">
-                <h3>Average Days Delayed</h3>
-                <p><?php 
-                    $total_days = array_sum(array_column($delayed_payments, 'days_overdue'));
-                    echo count($delayed_payments) > 0 ? round($total_days / count($delayed_payments)) : 0;
-                ?> days</p>
+            <div class="summary-card card-days">
+                <div class="icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="info">
+                    <h3>Average Days Delayed</h3>
+                    <p><?php 
+                        $total_days = array_sum(array_column($delayed_payments, 'days_overdue'));
+                        echo count($delayed_payments) > 0 ? round($total_days / count($delayed_payments)) : 0;
+                    ?> days</p>
+                </div>
             </div>
         </div>
 
@@ -326,11 +377,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                         </td>
                         <td>
                             <div style="display: flex; gap: 0.5rem;">
-                                <a href="tracking_history.php?client_id=<?php echo $client['Id']; ?>" class="action-button">
-                                    <i class="fas fa-history"></i>
-                                    View History
-                                </a>
-                                <a href="send_sms_alert.php?client_id=<?php echo $client['Id']; ?>&days=<?php echo $client['days_overdue']; ?>&amount=<?php echo $client['amount_overdue']; ?>" class="action-button alert">
+                                <button class="action-button alert send-sms-btn" data-client-id="<?php echo $client['Id']; ?>" data-days="<?php echo $client['days_overdue']; ?>" data-amount="<?php echo $client['amount_overdue']; ?>">
                                     <i class="fas fa-sms"></i>
                                     Send SMS
                                 </a>
@@ -347,5 +394,61 @@ while ($row = mysqli_fetch_assoc($result)) {
             </div>
         <?php endif; ?>
     </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sendSmsButtons = document.querySelectorAll('.send-sms-btn');
+
+    sendSmsButtons.forEach(button => {
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+
+            const clientId = this.dataset.clientId;
+            const days = this.dataset.days;
+            const amount = this.dataset.amount;
+            const originalButtonContent = this.innerHTML;
+            const buttonElement = this;
+
+            buttonElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            buttonElement.disabled = true;
+
+            const url = `send_sms_alert.php?client_id=${clientId}&days=${days}&amount=${amount}`;
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        return response.text().then(text => { throw new Error('Network response was not ok: ' + text) });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        buttonElement.innerHTML = '<i class="fas fa-check"></i> Sent!';
+                        buttonElement.classList.remove('alert');
+                        buttonElement.style.backgroundColor = '#28a745';
+                    } else {
+                        buttonElement.innerHTML = '<i class="fas fa-times"></i> Failed';
+                        buttonElement.style.backgroundColor = '#c82333';
+                        console.error('Failed to send SMS:', data.error || 'Unknown error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch Error:', error);
+                    buttonElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error';
+                    buttonElement.style.backgroundColor = '#c82333';
+                })
+                .finally(() => {
+                    setTimeout(() => {
+                        buttonElement.innerHTML = originalButtonContent;
+                        buttonElement.disabled = false;
+                        buttonElement.style.backgroundColor = '';
+                        if (!buttonElement.classList.contains('alert')) {
+                           buttonElement.classList.add('alert');
+                        }
+                    }, 3000);
+                });
+        });
+    });
+});
+</script>
 </body>
 </html>

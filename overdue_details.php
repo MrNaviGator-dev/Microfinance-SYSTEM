@@ -16,6 +16,7 @@ $query = "SELECT
     l.amount as loan_amount,
     l.daily_payment,
     l.application_date,
+    l.repayment_period,
     l.total_repayment,
     COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid,
     l.total_repayment - COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as remaining_balance,
@@ -285,11 +286,19 @@ $result = mysqli_query($conn, $query);
                         // Application date is already fetched above
                     }
 
-                    // Show calendar from start date to current date (inclusive)
+                    // Show calendar based on repayment period, but not past today
                     if ($start_date) {
-                        $end_date = new DateTime();
+                        $repayment_days = (int)$client['repayment_period'];
+                        $loan_end_date = (clone $start_date)->modify('+' . ($repayment_days - 1) . ' days');
+                        
+                        // The calendar should not extend beyond today's date
+                        $today = new DateTime();
+                        $calendar_end_date = ($loan_end_date < $today) ? $loan_end_date : $today;
+
                         $interval = new DateInterval('P1D');
-                        $date_range = new DatePeriod($start_date, $interval, $end_date);
+                        // DatePeriod's end date is exclusive, so add one day to include the last day
+                        $period_end_date = (clone $calendar_end_date)->modify('+1 day');
+                        $date_range = new DatePeriod($start_date, $interval, $period_end_date);
                     }
 
                     $today = new DateTime();

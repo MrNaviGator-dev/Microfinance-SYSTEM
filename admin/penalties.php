@@ -20,8 +20,7 @@ if ($client_id > 0) {
     // Updated query to fetch total amount paid for a more accurate pending day calculation
     $query = "SELECT 
         c.Id, c.fname, c.surname, 
-        l.daily_payment, l.application_date,
-        GREATEST(0, DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY))) as days_since_start,
+        l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
         COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
     FROM clients1 c
     JOIN loan_applications l ON c.Id = l.client_id
@@ -34,12 +33,29 @@ if ($client_id > 0) {
         if ($row = mysqli_fetch_assoc($result)) {
             $client = $row;
 
-            // Calculate overdue amount based on total due vs total paid
-            $total_due_to_date = $client['days_since_start'] * $client['daily_payment'];
-            $overdue_amount = max(0, $total_due_to_date - $client['total_paid']);
+            // Standardized logic for calculating pending days
+            $application_date = new DateTime($client['application_date']);
+            $payment_start_date = (clone $application_date)->modify('+1 day');
+            $repayment_period = (int)$client['repayment_period'];
+            $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
+            $today = new DateTime();
 
-            // Calculate real pending days based on the overdue amount
-            $pending_days = ($client['daily_payment'] > 0) ? floor($overdue_amount / $client['daily_payment']) : 0;
+            $calculation_end_date = min($today, $loan_end_date);
+            
+            $days_for_calculation = 0;
+            if ($calculation_end_date >= $payment_start_date) {
+                $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
+            }
+
+            $total_due_to_date = $days_for_calculation * $client['daily_payment'];
+            $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
+            $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
+            $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
+            
+            $pending_days = 0;
+            if ($client['daily_payment'] > 0) {
+                $pending_days = floor($overdue_amount / $client['daily_payment']);
+            }
         } else {
             $error_message = 'Client not found or loan not approved.';
         }
@@ -97,9 +113,32 @@ if (isset($_POST['pay_penalty'])) {
             // Refresh client data to show updated status
             mysqli_stmt_execute($stmt); // Re-run the initial client query
             $result = mysqli_stmt_get_result($stmt);
-            $client = mysqli_fetch_assoc($result);
-            $pending_days = max(0, $client['days_since_start'] - $client['total_payments']);
-            $overdue_amount = $pending_days * $client['daily_payment'];
+            if ($refreshed_client = mysqli_fetch_assoc($result)) {
+                $client = $refreshed_client;
+                // Standardized logic for calculating pending days
+                $application_date = new DateTime($client['application_date']);
+                $payment_start_date = (clone $application_date)->modify('+1 day');
+                $repayment_period = (int)$client['repayment_period'];
+                $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
+                $today = new DateTime();
+
+                $calculation_end_date = min($today, $loan_end_date);
+                
+                $days_for_calculation = 0;
+                if ($calculation_end_date >= $payment_start_date) {
+                    $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
+                }
+
+                $total_due_to_date = $days_for_calculation * $client['daily_payment'];
+                $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
+                $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
+                $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
+                
+                $pending_days = 0;
+                if ($client['daily_payment'] > 0) {
+                    $pending_days = floor($overdue_amount / $client['daily_payment']);
+                }
+            }
 
         } catch (Exception $e) {
             mysqli_rollback($conn);

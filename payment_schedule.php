@@ -49,10 +49,7 @@ if (isset($_POST['search'])) {
             DATE_ADD(l.application_date, INTERVAL 1 DAY) as payment_start_date,
             COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as amount_paid,
             GREATEST(0, l.total_repayment - COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)) as remaining_debt,
-            EXISTS(SELECT 1 FROM payments WHERE client_id = c.Id AND DATE(payment_date) = DATE(?)) as paid_today,
-            DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) as days_since_start,
-            (SELECT COUNT(*) FROM payments WHERE client_id = c.Id) as total_payments,
-            DATEDIFF(CURDATE(), DATE_ADD(l.application_date, INTERVAL 1 DAY)) - (SELECT COUNT(*) FROM payments WHERE client_id = c.Id) as pending_days
+            EXISTS(SELECT 1 FROM payments WHERE client_id = c.Id AND DATE(payment_date) = DATE(?)) as paid_today
         FROM clients1 c
         INNER JOIN loan_applications l ON c.Id = l.client_id
         WHERE (c.fname LIKE ? OR c.surname LIKE ?) AND l.status = 'approved'
@@ -65,6 +62,37 @@ if (isset($_POST['search'])) {
             if (mysqli_stmt_execute($stmt)) {
                 $result = mysqli_stmt_get_result($stmt);
                 while ($row = mysqli_fetch_assoc($result)) {
+                    // Correctly calculate pending days using logic from penalties.php
+                    $application_date = new DateTime($row['application_date']);
+                    // Payments start the day after application
+                    $payment_start_date = (clone $application_date)->modify('+1 day');
+                    $repayment_period = (int)$row['repayment_period'];
+                    // The last day of the loan term
+                    $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
+                    $today = new DateTime();
+
+                    // We calculate dues up to today or the end of the loan, whichever is earlier.
+                    $calculation_end_date = min($today, $loan_end_date);
+                    
+                    $days_for_calculation = 0;
+                    if ($calculation_end_date >= $payment_start_date) {
+                        // Calculate the number of days from the start date to the calculation end date
+                        $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
+                    }
+
+                    $total_due_to_date = $days_for_calculation * $row['daily_payment'];
+                    $remaining_debt = $row['remaining_debt']; // Already calculated in SQL
+                    $amount_paid = $row['amount_paid']; // Already calculated in SQL
+
+                    $overdue_amount_calculated = max(0, $total_due_to_date - $amount_paid);
+                    $amount_overdue = min($overdue_amount_calculated, $remaining_debt);
+                    
+                    $pending_days = 0;
+                    if ($row['daily_payment'] > 0) {
+                        $pending_days = floor($amount_overdue / $row['daily_payment']);
+                    }
+                    
+                    $row['pending_days'] = $pending_days;
                     $searchResults[] = $row;
                 }
             } else {

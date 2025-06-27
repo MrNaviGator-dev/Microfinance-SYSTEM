@@ -65,17 +65,24 @@ $delayed_payments = [];
 
 if ($result) {
     while ($row = mysqli_fetch_assoc($result)) {
-        // Calculate amount that should have been paid up to today (within the loan term)
+        // This logic is borrowed from penalties.php for accuracy
+        // Total amount that should have been paid up to today, within the loan term.
         $total_due_to_date = $row['days_for_calculation'] * $row['daily_payment'];
 
-        // Calculate the actual amount overdue
-        $amount_overdue = $total_due_to_date - $row['total_paid'];
+        // The actual remaining debt on the entire loan.
+        $remaining_debt = max(0, $row['total_repayment'] - $row['total_paid']);
+
+        // Calculate the overdue amount based on what's due to date vs what's paid.
+        $overdue_amount_calculated = max(0, $total_due_to_date - $row['total_paid']);
+
+        // The final overdue amount cannot exceed the total remaining debt.
+        $amount_overdue = min($overdue_amount_calculated, $remaining_debt);
 
         // Only consider clients with a meaningful overdue amount
         if ($amount_overdue > 0.01) { // Using a small epsilon for float comparison
             $row['amount_overdue'] = $amount_overdue;
             // Calculate how many full daily payments are missing
-            $row['days_overdue'] = floor($amount_overdue / $row['daily_payment']);
+            $row['days_overdue'] = ($row['daily_payment'] > 0) ? floor($amount_overdue / $row['daily_payment']) : 0;
 
             // Only add them to the list if they have missed at least one full day's payment
             if ($row['days_overdue'] >= 1) {
