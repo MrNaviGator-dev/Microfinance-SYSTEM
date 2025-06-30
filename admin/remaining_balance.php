@@ -8,7 +8,7 @@ if (empty($_SESSION['Admin'])) {
     exit();
 }
 
-$worker_id = $_SESSION['worker'];
+$worker_id = $_SESSION['Admin'];
 $query = "SELECT fname, lname FROM team_members WHERE id = '$worker_id'";
 $result = mysqli_query($conn, $query);
 

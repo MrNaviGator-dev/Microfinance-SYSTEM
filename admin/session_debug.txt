@@ -502,3 +502,133 @@
     [Admin] => godfreyboniface11@gmail.com
 )
 
+2025-06-27 16:17:52 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:18:10 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:19:20 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:19:43 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:19:46 - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:20:06 - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:20:10 - DASHBOARD - SESSION DATA: Array
+(
+    [upload_success] => 1
+    [upload_message] => Your application has been successfully submitted! Your application status is currently PENDING. Please regularly check your application status for admin approval.
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:40:32 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:40:36 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:40:48 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:40:51 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 16:41:00 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:12 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:15 - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:38 - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:41 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:44 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:56 - VIEW_FILLED_FORMS - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:14:59 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-06-27 17:15:18 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [reset_email] => godfreyboniface11@gmail.com
+    [Admin] => godfreyboniface11@gmail.com
+)
+
