@@ -13,7 +13,7 @@ if(isset($_POST["btn"])) {
     $first = $_POST['first'];
     $middle = $_POST['middle'];
     $last = $_POST['last'];
-    $phone = '+255' . $_POST['phone'];
+    $phone = '255' . $_POST['phone'];
     $date = $_POST['date'];
     $email = $_POST['email'];
     $gender = $_POST['gender'];

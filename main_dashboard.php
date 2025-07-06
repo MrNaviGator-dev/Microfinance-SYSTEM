@@ -988,6 +988,8 @@ if (mysqli_num_rows($result) > 0) {
             <!-- </li> -->
 
             <li><a href="payment_schedule.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule </a></li>
+            <li><a href="track_payments.php"><i class="fas fa-money-check-alt icon"></i> ControlNo Payments </a></li>
+
 
             <li><a href="tracking_delays.php"><i class="fas fa-exclamation-circle icon"></i> Tracking Delays </a></li>
 

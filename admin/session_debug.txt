@@ -632,3 +632,174 @@
     [Admin] => godfreyboniface11@gmail.com
 )
 
+2025-06-30 22:40:43 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:40:46 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:41:05 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:41:08 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:45:29 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:45:31 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:52:39 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-06-30 22:56:48 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+)
+
+2025-07-01 00:40:26 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 106
+)
+
+2025-07-01 00:40:29 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 106
+)
+
+2025-07-01 00:40:36 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 106
+)
+
+2025-07-01 00:44:51 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 106
+)
+
+2025-07-06 11:50:49 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 11:50:53 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:01:25 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:02:05 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:02:40 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:03:09 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:05:14 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:05:17 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:07:03 - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-06 12:16:13 - DASHBOARD - SESSION DATA: Array
+(
+    [worker] => 10
+    [Admin] => godfreyboniface11@gmail.com
+)
+
+2025-07-07 01:18:39 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 111
+)
+
+2025-07-07 01:18:43 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 111
+)
+
+2025-07-07 01:18:54 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 111
+)
+
+2025-07-07 01:19:09 - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 111
+)
+
+2025-07-07 01:19:13 - DASHBOARD - SESSION DATA: Array
+(
+    [Admin] => godfreyboniface11@gmail.com
+    [worker] => 10
+    [last_payment_id] => 111
+)
+

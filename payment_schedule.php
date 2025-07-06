@@ -112,19 +112,32 @@ if (isset($_POST['make_payment'])) {
     $payment_date = date('Y-m-d H:i:s');
     $today_date = date('Y-m-d');
     
+    // Get client and loan details
+    $client_query = "SELECT c.fname, c.surname, c.phoneNumber, 
+                           l.amount as loan_amount,
+                           l.daily_payment,
+                           l.repayment_period,
+                           l.application_date
+                    FROM clients1 c 
+                    JOIN loan_applications l ON c.Id = l.client_id 
+                    WHERE c.Id = ?";
+    $client_stmt = mysqli_prepare($conn, $client_query);
+    mysqli_stmt_bind_param($client_stmt, 'i', $client_id);
+    mysqli_stmt_execute($client_stmt);
+    $client_result = mysqli_stmt_get_result($client_stmt);
+    $client_data = mysqli_fetch_assoc($client_result);
+    
+    if (!$client_data) {
+        $error_message = "Client not found";
+        exit;
+    }
+    
     // Check if payment already exists for this date
     $check_query = "SELECT COUNT(*) as payment_count FROM payments 
                     WHERE client_id = ? AND DATE(payment_date) = ?";
     $check_stmt = mysqli_prepare($conn, $check_query);
-    if (!$check_stmt) {
-        die('Error preparing statement: ' . mysqli_error($conn));
-    }
-    
     mysqli_stmt_bind_param($check_stmt, 'is', $client_id, $today_date);
-    if (!mysqli_stmt_execute($check_stmt)) {
-        die('Error executing statement: ' . mysqli_stmt_error($check_stmt));
-    }
-    
+    mysqli_stmt_execute($check_stmt);
     $result = mysqli_stmt_get_result($check_stmt);
     $row = mysqli_fetch_assoc($result);
     
@@ -153,10 +166,6 @@ if (isset($_POST['make_payment'])) {
         $insert_query = "INSERT INTO payments (client_id, amount, payment_date, payment_method, receipt_number) 
                          VALUES (?, ?, ?, 'At Office', ?)";
         $stmt = mysqli_prepare($conn, $insert_query);
-        if (!$stmt) {
-            throw new Exception("Error preparing statement: " . mysqli_error($conn));
-        }
-        
         mysqli_stmt_bind_param($stmt, 'idss', $client_id, $amount, $payment_date, $receipt_number);
         
         if (!mysqli_stmt_execute($stmt)) {
@@ -168,9 +177,49 @@ if (isset($_POST['make_payment'])) {
             throw new Exception("Error: Payment was not inserted properly");
         }
         
+        // Send SMS notification
+        require_once 'confirmPaymentSms.php';
+        $smsSender = new SmsSender();
+        
+        // Prepare SMS message
+        $client_name = $client_data['fname'] . ' ' . $client_data['surname'];
+        $message = "Habari $client_name,\n\n";
+        $message .= "Asante kwa malipo ya mkopo wako ya Tshs. " . number_format($amount) . "\n";
+        $message .= "Maelezo ya malipo:\n";
+        $message .= "- Malipo ya leo: Tshs. " . number_format($amount) . "\n";
+        $message .= "- Malipo ya kila siku: Tshs. " . number_format($client_data['daily_payment']) . "\n";
+        $message .= "- Namba ya slipi: $receipt_number\n";
+        $message .= "\nAsante kwa malipo yako!";
+        
+        // Send SMS using SmsSender class
+        $smsResponse = $smsSender->sendSms($client_data['phoneNumber'], $message);
+        $smsResponseData = json_decode($smsResponse, true);
+        
+        // Check if SMS was sent successfully
+        $smsStatus = isset($smsResponseData['success']) && $smsResponseData['success'] === true ? 'success' : 'failed';
+        
+        // Log SMS status
+        $log_query = "INSERT INTO payment_confirmations (client_id, payment_id, payment_amount, sms_status, sms_response) 
+                     VALUES (?, ?, ?, ?, ?)";
+        
+        if (!$stmt = mysqli_prepare($conn, $log_query)) {
+            throw new Exception("Error preparing statement: " . mysqli_error($conn));
+        }
+        
+        if (!mysqli_stmt_bind_param($stmt, "iidss", $client_id, $payment_id, $amount, 
+                                   $smsStatus, 
+                                   $smsResponse)) {
+            throw new Exception("Error binding parameters: " . mysqli_stmt_error($stmt));
+        }
+        
+        if (!mysqli_stmt_execute($stmt)) {
+            throw new Exception("Error executing statement: " . mysqli_stmt_error($stmt));
+        }
+        
         mysqli_commit($conn);
         $_SESSION['last_payment_id'] = $payment_id;
-        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number;
+        $success_message = "Payment processed successfully! Receipt number: " . $receipt_number . 
+                           "\nSMS notification sent to client.";
     } catch (Exception $e) {
         mysqli_rollback($conn);
         $error_message = "Error processing payment: " . $e->getMessage();

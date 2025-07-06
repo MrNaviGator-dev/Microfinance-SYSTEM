@@ -4,27 +4,112 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
+// Include the SmsSender class
+require_once('adminSmsApproval.php');
+
 if (isset($_POST['approve']) || isset($_POST['reject'])) {
     $client_id = $_POST['client_id'];
-    $status = isset($_POST['approve']) ? 'Approved' : 'Rejected';
-    $stmt = $conn->prepare("UPDATE loan_applications SET status = ? WHERE client_id = ?");
-    $stmt->bind_param("si", $status, $client_id);
-    $stmt->execute();
-    echo $stmt->affected_rows > 0
-        ? "<div class='alert alert-success text-center'>Loan status updated successfully.</div>"
-        : "<div class='alert alert-danger text-center'>Error updating loan status.</div>";
+    $new_status = isset($_POST['approve']) ? 'Approved' : 'Rejected';
+    $control_number = null;
+
+    if ($new_status === 'Approved') {
+        // Generate a unique control number, e.g., based on timestamp and a random component
+        $control_number = '99111102' . rand(1000, 9999);
+        
+        // Prepare the update statement to include the control number
+        $stmt = $conn->prepare("UPDATE loan_applications SET status = ?, control_number = ? WHERE client_id = ? AND status = 'Pending'");
+        $stmt->bind_param("ssi", $new_status, $control_number, $client_id);
+    } else {
+        // For rejection, just update the status
+        $stmt = $conn->prepare("UPDATE loan_applications SET status = ? WHERE client_id = ? AND status = 'Pending'");
+        $stmt->bind_param("si", $new_status, $client_id);
+    }
+
+    // Execute the update
+    if ($stmt->execute() && $stmt->affected_rows > 0) {
+        // Fetch client's phone number and name for SMS notification
+        $client_query = $conn->prepare("SELECT fname, phoneNumber FROM clients1 WHERE id = ?");
+        $client_query->bind_param("i", $client_id);
+        $client_query->execute();
+        $client_result = $client_query->get_result();
+        
+        if ($client_data = $client_result->fetch_assoc()) {
+            $client_name = htmlspecialchars($client_data['fname']);
+            $phone_number = $client_data['phoneNumber'];
+
+            // Create the SMS message based on the new status
+            if ($new_status === 'Approved') {
+                $message = "Habari {$client_name}, ombi lako la mkopo limekubaliwa. Namba yako ya malipo (Control Number) ni: {$control_number}. Tafadhali tumia namba hii kwa marejesho yote. Asante.";
+            } else {
+                $message = "Habari {$client_name}, pole. Ombi lako la mkopo limekataliwa. Tafadhali wasiliana nasi kwa maelezo zaidi.";
+            }
+
+            // Send the SMS
+            $smsSender = new SmsSender();
+            $sms_response_json = $smsSender->sendSms($phone_number, $message);
+            $sms_response = json_decode($sms_response_json, true);
+
+            $sms_status_message = ($sms_response['success']) 
+                ? " SMS imetumwa kwa mteja." 
+                : " Imeshindwa kutuma SMS: " . htmlspecialchars($sms_response['message']);
+
+            echo "<div class='alert alert-success text-center'>Hadhi ya mkopo imebadilishwa kuwa <strong>{$new_status}</strong>." . $sms_status_message . "</div>";
+            
+        } else {
+            echo "<div class='alert alert-warning text-center'>Hadhi ya mkopo imebadilishwa, lakini imeshindwa kupata namba ya simu ya mteja kutuma SMS.</div>";
+        }
+        $client_query->close();
+    } else {
+        echo "<div class='alert alert-danger text-center'>Imeshindwa kubadilisha hadhi ya mkopo au tayari imeshughulikiwa.</div>";
+    }
     $stmt->close();
 }
 
 if (isset($_POST['update_status'])) {
     $client_id = $_POST['client_id'];
     $new_status = $_POST['new_status'];
+
     $stmt = $conn->prepare("UPDATE loan_applications SET status = ? WHERE client_id = ?");
     $stmt->bind_param("si", $new_status, $client_id);
-    $stmt->execute();
-    echo $stmt->affected_rows > 0
-        ? "<div class='alert alert-success text-center'>Status updated to <strong>$new_status</strong>.</div>"
-        : "<div class='alert alert-warning text-center'>No changes made or error occurred.</div>";
+
+    if ($stmt->execute() && $stmt->affected_rows > 0) {
+        // Fetch client's phone number and name for SMS notification
+        $client_query = $conn->prepare("SELECT fname, phoneNumber FROM clients1 WHERE id = ?");
+        $client_query->bind_param("i", $client_id);
+        $client_query->execute();
+        $client_result = $client_query->get_result();
+        
+        if ($client_data = $client_result->fetch_assoc()) {
+            $client_name = htmlspecialchars($client_data['fname']);
+            $phone_number = $client_data['phoneNumber'];
+
+            $message = '';
+            if ($new_status === 'Approved') {
+                $message = "Habari {$client_name}, ombi lako la mkopo limekubaliwa. Tafadhali wasiliana nasi kwa hatua zinazofuata. Asante.";
+            } else if ($new_status === 'Rejected') {
+                $message = "Habari {$client_name}, pole. Ombi lako la mkopo limekataliwa. Tafadhali wasiliana nasi kwa maelezo zaidi.";
+            }
+
+            if (!empty($message)) {
+                $smsSender = new SmsSender();
+                $sms_response_json = $smsSender->sendSms($phone_number, $message);
+                $sms_response = json_decode($sms_response_json, true);
+                
+                $sms_status_message = ($sms_response['success']) 
+                    ? " SMS imetumwa kwa mteja." 
+                    : " Imeshindwa kutuma SMS: " . htmlspecialchars($sms_response['message']);
+                
+                echo "<div class='alert alert-success text-center'>Hadhi ya mkopo imebadilishwa kuwa <strong>{$new_status}</strong>." . $sms_status_message . "</div>";
+            } else {
+                 echo "<div class='alert alert-success text-center'>Hadhi ya mkopo imebadilishwa kuwa <strong>{$new_status}</strong>. (Hakuna SMS iliyotumwa kwa hadhi hii)</div>";
+            }
+        } else {
+            echo "<div class='alert alert-warning text-center'>Hadhi ya mkopo imebadilishwa, lakini imeshindwa kupata namba ya simu ya mteja kutuma SMS.</div>";
+        }
+        $client_query->close();
+    } else {
+        echo "<div class='alert alert-warning text-center'>Hakuna mabadiliko yaliyofanyika au kosa limetokea.</div>";
+    }
     $stmt->close();
 }
 
@@ -338,6 +423,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
                         <td><?= number_format($row['total_repayment'], 2) ?></td>
                         <td><?= number_format($row['daily_payment'], 2) ?></td>
                         <td><span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> <?= $row['status'] ?></span></td>
+                        <td><?= htmlspecialchars($row['control_number'] ?? 'N/A') ?></td>
                         <td>
                             <form method="POST" class="d-grid gap-1">
                                 <input type="hidden" name="client_id" value="<?= $row['client_id'] ?>">
@@ -437,6 +523,7 @@ $non_pending = $conn->query("SELECT loan_applications.*, clients1.fname AS clien
                     <td><?= htmlspecialchars($row['repayment_period']) ?> days</td>
                     <td><?= number_format($row['total_repayment'], 2) ?></td>
                     <td><?= number_format($row['daily_payment'], 2) ?></td>
+                    <td><?= htmlspecialchars($row['control_number'] ?? 'N/A') ?></td>
                     <td>
                         <span class="badge 
                             <?= $row['status'] == 'Approved' ? 'bg-success' : 

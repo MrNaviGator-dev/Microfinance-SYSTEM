@@ -56,12 +56,10 @@ if ($client_id > 0) {
             if ($client['daily_payment'] > 0) {
                 $pending_days = floor($overdue_amount / $client['daily_payment']);
             }
-        } else {
-            $error_message = 'Client not found or loan not approved.';
         }
         mysqli_stmt_close($stmt);
     } else {
-        $error_message = 'Error preparing client data query.';
+        $error_message = 'Client not found or loan not approved.';
     }
 } else {
     $error_message = 'No client ID provided.';
@@ -111,39 +109,90 @@ if (isset($_POST['pay_penalty'])) {
             }
             mysqli_commit($conn);
             // Refresh client data to show updated status
-            mysqli_stmt_execute($stmt); // Re-run the initial client query
-            $result = mysqli_stmt_get_result($stmt);
-            if ($refreshed_client = mysqli_fetch_assoc($result)) {
-                $client = $refreshed_client;
-                // Standardized logic for calculating pending days
-                $application_date = new DateTime($client['application_date']);
-                $payment_start_date = (clone $application_date)->modify('+1 day');
-                $repayment_period = (int)$client['repayment_period'];
-                $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
-                $today = new DateTime();
+            // Re-run the initial client query with proper statement handling
+            $refresh_query = "SELECT 
+                c.Id, c.fname, c.surname, 
+                l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
+                COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
+            FROM clients1 c
+            JOIN loan_applications l ON c.Id = l.client_id
+            WHERE c.Id = ? AND l.status = 'approved'";
+            
+            if ($refresh_stmt = mysqli_prepare($conn, $refresh_query)) {
+                mysqli_stmt_bind_param($refresh_stmt, 'i', $client_id);
+                mysqli_stmt_execute($refresh_stmt);
+                $result = mysqli_stmt_get_result($refresh_stmt);
+                if ($refreshed_client = mysqli_fetch_assoc($result)) {
+                    $client = $refreshed_client;
+                    // Standardized logic for calculating pending days
+                    $application_date = new DateTime($client['application_date']);
+                    $payment_start_date = (clone $application_date)->modify('+1 day');
+                    $repayment_period = (int)$client['repayment_period'];
+                    $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
+                    $today = new DateTime();
 
-                $calculation_end_date = min($today, $loan_end_date);
-                
-                $days_for_calculation = 0;
-                if ($calculation_end_date >= $payment_start_date) {
-                    $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
-                }
+                    $calculation_end_date = min($today, $loan_end_date);
+                    
+                    $days_for_calculation = 0;
+                    if ($calculation_end_date >= $payment_start_date) {
+                        $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
+                    }
 
-                $total_due_to_date = $days_for_calculation * $client['daily_payment'];
-                $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
-                $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
-                $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
-                
-                $pending_days = 0;
-                if ($client['daily_payment'] > 0) {
-                    $pending_days = floor($overdue_amount / $client['daily_payment']);
+                    $total_due_to_date = $days_for_calculation * $client['daily_payment'];
+                    $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
+                    $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
+                    $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
+                    
+                    $pending_days = 0;
+                    if ($client['daily_payment'] > 0) {
+                        $pending_days = floor($overdue_amount / $client['daily_payment']);
+                    }
+                    
+                    // Send SMS notification only after successful payment
+                    if (isset($amount_to_pay) && isset($receipt_number)) {
+                        require_once 'confirmPaymentSms.php';
+                        $smsSender = new SmsSender();
+                        
+                        // Prepare SMS message
+                        $client_name = $client['fname'] . ' ' . $client['surname'];
+                        $message = "Habari $client_name,\n\n";
+                        $message .= "Asante kwa malipo ya mkopo wako ya Tshs. " . number_format($amount_to_pay) . "\n";
+                        $message .= "Maelezo ya malipo:\n";
+                        $message .= "- Malipo ya leo: Tshs. " . number_format($amount_to_pay) . "\n";
+                        $message .= "- Malipo ya kila siku: Tshs. " . number_format($client['daily_payment']) . "\n";
+                        $message .= "- Namba ya slipi: $receipt_number\n";
+                        $message .= "\nAsante kwa malipo yako!";
+                        
+                        // Send SMS
+                        $smsResponse = $smsSender->sendSms($client['phoneNumber'], $message);
+                        $smsResponseData = json_decode($smsResponse, true);
+                        
+                        // Log SMS status
+                        $log_query = "INSERT INTO payment_confirmations (client_id, payment_id, payment_amount, sms_status, sms_response) 
+                                     VALUES (?, ?, ?, ?, ?)";
+                        
+                        $stmt = mysqli_prepare($conn, $log_query);
+                        $payment_id = mysqli_insert_id($conn);
+                        $sms_status = isset($smsResponseData['success']) && $smsResponseData['success'] === true ? 'success' : 'failed';
+                        mysqli_stmt_bind_param($stmt, "iidss", $client_id, $payment_id, $amount_to_pay, $sms_status, $smsResponse);
+                        mysqli_stmt_execute($stmt);
+                        mysqli_stmt_close($stmt);
+                    }
                 }
+                mysqli_stmt_close($refresh_stmt);
             }
-
         } catch (Exception $e) {
             mysqli_rollback($conn);
             $error_message = 'Error processing payment: ' . $e->getMessage();
         }
+        
+        // Close statements only if they were initialized
+        if (isset($check_stmt)) mysqli_stmt_close($check_stmt);
+        if (isset($update_stmt)) mysqli_stmt_close($update_stmt);
+        if (isset($stmt_last_num)) mysqli_stmt_close($stmt_last_num);
+        if (isset($insert_stmt)) mysqli_stmt_close($insert_stmt);
+    } else {
+        $error_message = 'Amount must be greater than 0.';
     }
 }
 ?>

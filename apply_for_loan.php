@@ -4,8 +4,8 @@ require_once("connect.php");
 // Initialize error message variable
 $error_message = '';
 
-// Fetch all clients from clients1 table
-$query = "SELECT id, fname, surname FROM clients1 ORDER BY fname, surname";
+// Fetch all approved clients from clients1 table
+$query = "SELECT id, fname, surname FROM clients1 WHERE status = 'Approved' ORDER BY fname, surname";
 $result = mysqli_query($conn, $query);
 $clients = [];
 
@@ -21,7 +21,7 @@ if ($result) {
 $selectedClient = null;
 if (isset($_GET['client_id']) && !empty($_GET['client_id'])) {
     $client_id = mysqli_real_escape_string($conn, $_GET['client_id']);
-    $query = "SELECT * FROM clients1 WHERE id = '$client_id'";
+    $query = "SELECT * FROM clients1 WHERE id = '$client_id' AND status = 'Approved'";
     $result = mysqli_query($conn, $query);
     
     if ($result) {

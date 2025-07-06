@@ -3,7 +3,7 @@
 $db_host = 'localhost';
 $db_user = 'root';
 $db_pass = '';
-$db_name = 'year';
+$db_name = '2025';
 
 // Create connection
 $conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
