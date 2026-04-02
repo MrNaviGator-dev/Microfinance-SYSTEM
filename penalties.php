@@ -111,7 +111,7 @@ if (isset($_POST['pay_penalty'])) {
             // Refresh client data to show updated status
             // Re-run the initial client query with proper statement handling
             $refresh_query = "SELECT 
-                c.Id, c.fname, c.surname, 
+                c.Id, c.fname, c.surname, c.phone,
                 l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
                 COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
             FROM clients1 c
@@ -164,7 +164,7 @@ if (isset($_POST['pay_penalty'])) {
                         $message .= "\nAsante kwa malipo yako!";
                         
                         // Send SMS
-                        $smsResponse = $smsSender->sendSms($client['phoneNumber'], $message);
+                        $smsResponse = $smsSender->sendSms($client['phone'], $message);
                         $smsResponseData = json_decode($smsResponse, true);
                         
                         // Log SMS status

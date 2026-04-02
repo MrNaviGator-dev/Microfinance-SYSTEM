@@ -1,13 +1,18 @@
 <?php
+
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+
+
 session_start();
 
-if (empty($_SESSION['worker'])) {
-
+// Check kama user yupo kwenye session
+if (!isset($_SESSION['worker'])) {
     header("Location: home_loan_dashboard.php");
-
     exit();
-
 }
+
 
 
 
@@ -988,7 +993,7 @@ if (mysqli_num_rows($result) > 0) {
             <!-- </li> -->
 
             <li><a href="payment_schedule.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule </a></li>
-            <li><a href="track_payments.php"><i class="fas fa-money-check-alt icon"></i> ControlNo Payments </a></li>
+            <!-- <li><a href="track_payments.php"><i class="fas fa-money-check-alt icon"></i> ControlNo Payments </a></li> -->
 
 
             <li><a href="tracking_delays.php"><i class="fas fa-exclamation-circle icon"></i> Tracking Delays </a></li>

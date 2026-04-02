@@ -46,6 +46,7 @@ if (isset($_POST['search'])) {
             l.daily_payment,
             l.application_date,
             l.status,
+            l.control_number,
             DATE_ADD(l.application_date, INTERVAL 1 DAY) as payment_start_date,
             COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as amount_paid,
             GREATEST(0, l.total_repayment - COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0)) as remaining_debt,
@@ -53,7 +54,7 @@ if (isset($_POST['search'])) {
         FROM clients1 c
         INNER JOIN loan_applications l ON c.Id = l.client_id
         WHERE (c.fname LIKE ? OR c.surname LIKE ?) AND l.status = 'approved'
-        GROUP BY c.Id, c.fname, c.surname, c.phoneNumber, l.client_id, l.amount, l.repayment_period, l.total_repayment, l.daily_payment, l.application_date, l.status";
+        GROUP BY c.Id, c.fname, c.surname, c.phoneNumber, l.client_id, l.amount, l.repayment_period, l.total_repayment, l.daily_payment, l.application_date, l.status, l.control_number";
         
         if ($stmt = mysqli_prepare($conn, $query)) {
             $searchParam = "%$search%";
@@ -1061,7 +1062,8 @@ if (isset($_POST['make_payment'])) {
                     <thead>
                         <tr>
                             <th>Client Name</th>
-                            <th>Phone Number</th>
+                            <th>PHONE NUMBER</th>
+                            <th>CONTROL NUMBER</th>
                             <th>Loan Amount</th>
                             <th>Total Repayment</th>
                             <th>Amount Paid</th>
@@ -1077,6 +1079,7 @@ if (isset($_POST['make_payment'])) {
                         <tr>
                             <td class="client-name"><?php echo htmlspecialchars($client['fname'] . ' ' . $client['surname']); ?></td>
                             <td><?php echo htmlspecialchars($client['phoneNumber']); ?></td>
+                            <td><?php echo htmlspecialchars($client['control_number'] ?? ''); ?></td>
                             <td class="amount">TSH <?php echo number_format($client['amount'], 2); ?></td>
                             <td class="total">TSH <?php echo number_format($client['total_repayment'], 2); ?></td>
                             <td>TSH <?php echo number_format($client['amount_paid'], 2); ?></td>

@@ -419,7 +419,7 @@ if (!empty($_SESSION['Admin'])) {
 
 
                 <li><a href="payment_schedule1.php"><i class="fas fa-calendar-alt icon"></i> Payment Schedule</a></li>
-                <li><a href="track_payments.php"><i class="fas fa-receipt icon"></i> ControlNo Payments</a></li>
+                <!-- <li><a href="track_payments.php"><i class="fas fa-receipt icon"></i> ControlNo Payments</a></li> -->
 
                 <li><a href="tracking_delays.php"><i class="fas fa-clock icon"></i> Tracking Delays</a></li>
                 <li><a href="remaining_balance.php"><i class="fas fa-money-bill-wave icon"></i> Reports</a></li>

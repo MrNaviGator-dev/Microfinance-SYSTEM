@@ -9,34 +9,35 @@ if (empty($_SESSION['Admin'])) {
     exit();
 }
 
-$worker_id = $_SESSION['worker'];
+$worker_id = $_SESSION['Admin'];
 $client_id = isset($_GET['client_id']) ? intval($_GET['client_id']) : 0;
 
 $client = null;
 $error_message = '';
 $success_message = '';
 
-if ($client_id > 0) {
-    // Updated query to fetch total amount paid for a more accurate pending day calculation
-    $query = "SELECT 
-        c.Id, c.fname, c.surname, 
-        l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
-        COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
-    FROM clients1 c
-    JOIN loan_applications l ON c.Id = l.client_id
-    WHERE c.Id = ? AND l.status = 'approved'";
+// Define the query to fetch client data
+$client_query = "SELECT 
+    c.Id, c.fname, c.surname, 
+    l.daily_payment, l.application_date, l.repayment_period, l.total_repayment,
+    COALESCE((SELECT SUM(amount) FROM payments WHERE client_id = c.Id), 0) as total_paid
+FROM clients1 c
+JOIN loan_applications l ON c.Id = l.client_id
+WHERE c.Id = ? AND l.status = 'approved'";
 
+// Function to fetch and process client data
+function getClientData($conn, $query, $client_id) {
+    $client_data = ['client' => null, 'pending_days' => 0, 'overdue_amount' => 0];
     if ($stmt = mysqli_prepare($conn, $query)) {
         mysqli_stmt_bind_param($stmt, 'i', $client_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
         if ($row = mysqli_fetch_assoc($result)) {
-            $client = $row;
+            $client_data['client'] = $row;
 
-            // Standardized logic for calculating pending days
-            $application_date = new DateTime($client['application_date']);
+            $application_date = new DateTime($row['application_date']);
             $payment_start_date = (clone $application_date)->modify('+1 day');
-            $repayment_period = (int)$client['repayment_period'];
+            $repayment_period = (int)$row['repayment_period'];
             $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
             $today = new DateTime();
 
@@ -47,21 +48,27 @@ if ($client_id > 0) {
                 $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
             }
 
-            $total_due_to_date = $days_for_calculation * $client['daily_payment'];
-            $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
-            $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
-            $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
+            $total_due_to_date = $days_for_calculation * $row['daily_payment'];
+            $remaining_debt = max(0, $row['total_repayment'] - $row['total_paid']);
+            $overdue_amount_calculated = max(0, $total_due_to_date - $row['total_paid']);
+            $client_data['overdue_amount'] = min($overdue_amount_calculated, $remaining_debt);
             
-            $pending_days = 0;
-            if ($client['daily_payment'] > 0) {
-                $pending_days = floor($overdue_amount / $client['daily_payment']);
+            if ($row['daily_payment'] > 0) {
+                $client_data['pending_days'] = floor($client_data['overdue_amount'] / $row['daily_payment']);
             }
-        } else {
-            $error_message = 'Client not found or loan not approved.';
         }
         mysqli_stmt_close($stmt);
-    } else {
-        $error_message = 'Error preparing client data query.';
+    }
+    return $client_data;
+}
+
+if ($client_id > 0) {
+    $data = getClientData($conn, $client_query, $client_id);
+    $client = $data['client'];
+    $pending_days = $data['pending_days'];
+    $overdue_amount = $data['overdue_amount'];
+    if (!$client) {
+        $error_message = 'Client not found or loan not approved.';
     }
 } else {
     $error_message = 'No client ID provided.';
@@ -69,7 +76,7 @@ if ($client_id > 0) {
 
 if (isset($_POST['pay_penalty'])) {
     $amount_to_pay = floatval($_POST['amount']);
-    if ($amount_to_pay > 0) {
+    if ($amount_to_pay > 0 && $client_id > 0) {
         mysqli_begin_transaction($conn);
         try {
             $today_date = date('Y-m-d');
@@ -80,7 +87,6 @@ if (isset($_POST['pay_penalty'])) {
             $existing_payment = mysqli_stmt_get_result($check_stmt)->fetch_assoc();
 
             if ($existing_payment) {
-                // Update existing payment for today
                 $new_amount = $existing_payment['amount'] + $amount_to_pay;
                 $update_query = "UPDATE payments SET amount = ? WHERE id = ?";
                 $update_stmt = mysqli_prepare($conn, $update_query);
@@ -90,7 +96,6 @@ if (isset($_POST['pay_penalty'])) {
                 }
                 $success_message = 'Overdue amount added to today\'s payment successfully.';
             } else {
-                // Insert new payment record
                 $date_part = date('Ymd');
                 $query_last_num = "SELECT MAX(CAST(SUBSTRING_INDEX(receipt_number, '-', -1) AS UNSIGNED)) as last_num FROM payments WHERE receipt_number LIKE ?";
                 $stmt_last_num = mysqli_prepare($conn, $query_last_num);
@@ -110,35 +115,12 @@ if (isset($_POST['pay_penalty'])) {
                 $success_message = 'Overdue payment recorded successfully. Receipt: ' . $receipt_number;
             }
             mysqli_commit($conn);
+
             // Refresh client data to show updated status
-            mysqli_stmt_execute($stmt); // Re-run the initial client query
-            $result = mysqli_stmt_get_result($stmt);
-            if ($refreshed_client = mysqli_fetch_assoc($result)) {
-                $client = $refreshed_client;
-                // Standardized logic for calculating pending days
-                $application_date = new DateTime($client['application_date']);
-                $payment_start_date = (clone $application_date)->modify('+1 day');
-                $repayment_period = (int)$client['repayment_period'];
-                $loan_end_date = (clone $payment_start_date)->modify('+' . ($repayment_period - 1) . ' days');
-                $today = new DateTime();
-
-                $calculation_end_date = min($today, $loan_end_date);
-                
-                $days_for_calculation = 0;
-                if ($calculation_end_date >= $payment_start_date) {
-                    $days_for_calculation = $calculation_end_date->diff($payment_start_date)->days + 1;
-                }
-
-                $total_due_to_date = $days_for_calculation * $client['daily_payment'];
-                $remaining_debt = max(0, $client['total_repayment'] - $client['total_paid']);
-                $overdue_amount_calculated = max(0, $total_due_to_date - $client['total_paid']);
-                $overdue_amount = min($overdue_amount_calculated, $remaining_debt);
-                
-                $pending_days = 0;
-                if ($client['daily_payment'] > 0) {
-                    $pending_days = floor($overdue_amount / $client['daily_payment']);
-                }
-            }
+            $refreshed_data = getClientData($conn, $client_query, $client_id);
+            $client = $refreshed_data['client'];
+            $pending_days = $refreshed_data['pending_days'];
+            $overdue_amount = $refreshed_data['overdue_amount'];
 
         } catch (Exception $e) {
             mysqli_rollback($conn);
